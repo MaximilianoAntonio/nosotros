@@ -502,9 +502,7 @@ FORM: Typographic specimen sheet / printed engineering dossier.
 
   /* ============ FILTER BAR ============ */
   .filter-bar {
-    position: sticky;
-    top: var(--masthead-h);
-    z-index: 300;
+    position: relative;
     background: rgba(250, 247, 241, 0.94);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -864,7 +862,7 @@ FORM: Typographic specimen sheet / printed engineering dossier.
     transition: background 0.3s var(--ease);
   }
   .cert-card:hover { background: var(--accent-deep); }
-  .cert-card:nth-child(5) { grid-column: 1 / -1; }
+  .cert-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .cert-platform {
     font-family: var(--mono);
     font-size: 10px;
@@ -1211,13 +1209,12 @@ FORM: Typographic specimen sheet / printed engineering dossier.
 
   @media (max-width: 700px) {
     .certs-grid { grid-template-columns: 1fr; }
-    .cert-card:nth-child(5) { grid-column: auto; }
+    .cert-card:last-child:nth-child(odd) { grid-column: auto; }
     .courses-grid { grid-template-columns: 1fr; }
     .add-grid { grid-template-columns: 1fr; }
     .skill-row { grid-template-columns: 1fr; gap: 0.6rem; }
     .exp-entry { grid-template-columns: 1fr; }
     .exp-entry .entry-date { grid-row: auto; grid-column: 1; padding-top: 0; order: -1; }
-    .filter-bar { top: var(--masthead-h); }
     .filter-buttons { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.35rem; scrollbar-width: none; }
     .filter-buttons::-webkit-scrollbar { display: none; }
     .filter-btn { flex-shrink: 0; }
@@ -1580,7 +1577,8 @@ FORM: Typographic specimen sheet / printed engineering dossier.
           software: "Software / Backend",
           clinica: "Ingeniería Clínica",
           hardware: "Fabricación Digital",
-          investigacion: "Investigación / I+D"
+          investigacion: "Investigación / I+D",
+          pm: "Gestión de Proyectos / Product Owner"
         },
         profile: {
           title: "Perfil Profesional",
@@ -1594,13 +1592,14 @@ FORM: Typographic specimen sheet / printed engineering dossier.
           tail: "Enfoque proactivo orientado al desarrollo de sistemas bioingenieriles con alta escalabilidad, optimización algorítmica y un profundo impacto social en la asistencia clínica y de investigación."
         },
         profileLeads: {
-          all: "Estudiante de último año en Ingeniería Civil Biomédica con sólida formación técnica inicial en Electrónica Industrial y experiencia académica internacional en IA aplicada al entorno médico mediante una estancia en la Università di Bologna.",
-          data: "Estudiante de último año en Ingeniería Civil Biomédica con enfoque en Ciencia de Datos y BI para el sector salud. Especializado en pipelines analísticos complexes (ETL), normalización de bases de datos clínicas y reportería interactiva.",
-          ml: "Especialización internacional en IA y Machine Learning aplicado al entorno médico en la Università di Bologna. Experiencia en el preprocesamiento automatizado de neuroimágenes masivas (fMRI, dTI) y models neuronales profundos.",
-          software: "Desarrollador enfocado en arquitectura de software de salud, APIs REST robustas, sincronización en tiempo real vía WebSockets e integraciones seguras en entornos web distribuidos utilizando Python, TypeScript y bases de datos.",
-          clinica: "Orientado a la gestión de tecnologías sanitarias, planificación de mantenimiento predictivo/correctivo en infraestructura crítica y optimización sistémica de recursos operativos hospitalarios.",
-          hardware: "Especializado en el desarrollo de hardware médico, robótica de asistencia motora, instrumentación bioeléctrica (sensores EMG/ECG) y flujos avanzados de diseño paramétrico CAD/CAM en entornos FabLab.",
-          investigacion: "Enfoque científico e investigativo en el modelamiento de sistemas bioingenieriles complejos, conectividad estructural de redes neuronales, e ingeniería inversa aplicada al diseño de dispositivos médicos."
+          all: "Estudiante de último año de Ingeniería Civil Biomédica, con formación previa como Técnico en Electrónica Industrial y especialización internacional en inteligencia artificial aplicada a la salud mediante una estancia Erasmus+ en la Università di Bologna. Perfil híbrido que integra hardware, software y análisis de datos para desarrollar soluciones tecnológicas con impacto real en el sector salud.",
+          data: "Perfil enfocado en Ciencia de Datos e Inteligencia de Negocios aplicadas al sector salud: diseño e implementación de pipelines analíticos complejos (ETL), normalización de bases de datos clínicas y reportería interactiva que transforma datos crudos en información accionable para la toma de decisiones.",
+          ml: "Especialización internacional en Inteligencia Artificial y Machine Learning aplicados a la medicina en la Università di Bologna, con experiencia en el preprocesamiento automatizado de neuroimágenes masivas (fMRI, dTI) y en el desarrollo de modelos neuronales profundos para el diagnóstico asistido por imagen médica.",
+          software: "Perfil de desarrollo orientado a la arquitectura de software para el sector salud: APIs REST robustas, sincronización en tiempo real mediante WebSockets e integraciones seguras en entornos web distribuidos, con dominio de Python, TypeScript y bases de datos relacionales.",
+          clinica: "Orientado a la gestión de tecnologías sanitarias: planificación de mantenimiento preventivo, predictivo y correctivo de infraestructura crítica, cumplimiento de estrictos protocolos de seguridad institucional y optimización de los recursos operativos en entornos hospitalarios.",
+          hardware: "Especializado en el desarrollo de hardware médico, robótica de asistencia motora e instrumentación bioeléctrica (sensores EMG/ECG), con dominio de flujos avanzados de diseño paramétrico CAD/CAM y fabricación digital en entornos FabLab.",
+          investigacion: "Perfil científico e investigativo orientado al modelamiento de sistemas bioingenieriles complejos, al análisis de la conectividad estructural y funcional de redes cerebrales, y a la ingeniería inversa aplicada al diseño de dispositivos médicos.",
+          pm: "Formado en gestión de proyectos tecnológicos y metodologías ágiles (Scrum), con estudios de Project Management en la Università di Bologna y certificación Google Project Management. Experiencia en liderazgo de capacitaciones técnicas, coordinación de planes de mantenimiento para infraestructura crítica y gestión de licitaciones de ingeniería en plataformas de compras públicas."
         },
         experiencia: {
           title: "Experiencia Laboral",
@@ -1626,21 +1625,23 @@ FORM: Typographic specimen sheet / printed engineering dossier.
               ]
             },
             {
-              title: "Instructor de Laboratorio & Especialista de Equipos",
+              title: "Ayudante de Laboratorio",
               org: "FabLab UV — Universidad de Valparaíso · Chile",
               date: "Mar 2023 — Presente",
-              profiles: "hardware investigacion",
+              profiles: "hardware investigacion pm",
               bullets: [
-                "Encargado técnico del mantenimiento correctivo y <strong>calibración micrométrica</strong> de maquinaria industrial: impresoras 3D (FDM/SLA), fresadoras CNC, cortadoras láser CO2 y enrutadores.",
-                "Líder de capacitación técnica y metodológica a estudiantes en diseño paramétrico y <strong>flujos avanzados de fabricación digital</strong>.",
-                "Desarrollador de proyectos de <strong>ingeniería inversa</strong> aplicados al diseño de carcasas, fijaciones y chasis para hardware biomédico."
+                "Liderazgo técnico del <strong>ciclo de vida completo de proyectos universitarios</strong> de estudiantes y docentes: levantamiento de requerimientos, diseño, prototipado, validación y entrega.",
+                "Capacitación y mentoría a estudiantes y académicos en <strong>tecnologías de fabricación digital</strong>: impresión 3D (FDM/SLA), fresado CNC, corte láser CO2 y diseño paramétrico CAD/CAM.",
+                "Coordinación y <strong>liderazgo de equipos de trabajo</strong> multidisciplinarios en proyectos de innovación, gestionando recursos del laboratorio, plazos y estándares de seguridad.",
+                "Encargado técnico del mantenimiento correctivo y <strong>calibración micrométrica</strong> de la maquinaria industrial del laboratorio.",
+                "Desarrollo de proyectos de <strong>ingeniería inversa</strong> aplicados al diseño de carcasas, fijaciones y chasis para hardware biomédico."
               ]
             },
             {
               title: "Practicante — Departamento de Mantenimiento",
               org: "Cámara de Diputadas y Diputados de Chile · Valparaíso, Chile",
               date: "Ago 2024 — Sep 2024",
-              profiles: "clinica",
+              profiles: "clinica pm",
               bullets: [
                 "Planificación técnica y supervisión de los planes de mantenimiento preventivo aplicados al equipamiento audiovisual y de climatización en las salas legislativas principales.",
                 "Gestión administrativa técnica y licitación de insumos de ingeniería mediante la plataforma oficial de compras públicas del Estado chileno (<strong>Mercado Público</strong>)."
@@ -1730,6 +1731,38 @@ FORM: Typographic specimen sheet / printed engineering dossier.
               link: "https://www.coursera.org/account/accomplishments/specialization/Y62SPQVRY19Z",
               type: "online",
               profiles: "ml investigacion"
+            },
+            {
+              platform: "Google — Coursera",
+              title: "Google Advanced Data Analytics",
+              desc: "Análisis estadístico avanzado, modelado predictivo y <strong>machine learning aplicado en Python</strong>, con visualización de datos a nivel profesional.",
+              link: "https://www.coursera.org/account/accomplishments/specialization/J2EY5Q4FB43Q",
+              type: "online",
+              profiles: "data ml"
+            },
+            {
+              platform: "Google — Coursera",
+              title: "Google Digital Marketing & E-commerce",
+              desc: "Estrategias de marketing digital, <strong>SEO/SEM</strong>, analítica de comercio electrónico y gestión de campañas con <strong>Google Ads y Analytics</strong>.",
+              link: "https://www.coursera.org/account/accomplishments/specialization/HZVHA6I550B2",
+              type: "online",
+              profiles: "data"
+            },
+            {
+              platform: "Google — Coursera",
+              title: "Google Project Management",
+              desc: "Gestión integral de proyectos bajo metodologías <strong>ágiles y tradicionales (Scrum)</strong>, planificación estratégica y gestión de riesgos y stakeholders.",
+              link: "https://www.coursera.org/account/accomplishments/specialization/AH11XPFNI02W",
+              type: "online",
+              profiles: "data software pm"
+            },
+            {
+              platform: "Google — Coursera",
+              title: "Google People Management Essentials",
+              desc: "Fundamentos de liderazgo de equipos, <strong>gestión del talento</strong>, comunicación efectiva y desarrollo organizacional.",
+              link: "https://www.coursera.org/account/accomplishments/specialization/ZR4IS9LADJN4",
+              type: "online",
+              profiles: "software investigacion pm"
             }
           ]
         },
@@ -1896,7 +1929,7 @@ FORM: Typographic specimen sheet / printed engineering dossier.
           courses: [
             { title: "Copilot y GitHub", date: "Jun 2026", org: "Academia RED & Microsoft", profiles: "ml data software", desc: "Integración de herramientas de IA generativa para aceleración de software y control de versiones distribuido. Folio: 9095932737MG." },
             { title: "ExperiencIA LATAM", date: "Jun 2026", org: "Academia RED & Microsoft", profiles: "ml", desc: "Impacto socioeconómico de la Inteligencia Artificial, despliegue en la nube y adopción de arquitecturas cognitivas. Folio: 3553359018MG." },
-            { title: "IA para Líderes de Proyecto", date: "Jun 2026", org: "Academia RED & Microsoft", profiles: "ml data", desc: "Gobernanza y dirección de proyectos ingenieriles complejos utilizando modelos predictivos inteligentes. Folio: 8334574810MG." },
+            { title: "IA para Líderes de Proyecto", date: "Jun 2026", org: "Academia RED & Microsoft", profiles: "ml data pm", desc: "Gobernanza y dirección de proyectos ingenieriles complejos utilizando modelos predictivos inteligentes. Folio: 8334574810MG." },
             { title: "IA para Ejecutivos de TI", date: "Jun 2026", org: "Academia RED & Microsoft", profiles: "ml data software", desc: "Modernización de infraestructuras tecnológicas, escalabilidad y orquestación de servicios cloud. Folio: 7866165207MG." },
             { title: "IA para Directores de PYMES", date: "Jun 2026", org: "Academia RED & Microsoft", profiles: "data", desc: "Flujos ágiles de transformación digital e integración de herramientas analíticas predictivas operativas. Folio: 0877919322MG." },
             { title: "Protección de Datos Personales", date: "Jun 2026", org: "Academia RED — Ciberseguridad", profiles: "clinica data", desc: "Marcos éticos y regulatorios aplicables a la gobernanza de datos clínicos e historiales médicos privados. Folio: 3078213461MG." },
@@ -1905,7 +1938,7 @@ FORM: Typographic specimen sheet / printed engineering dossier.
             { title: "IA para Marketing y Ventas", date: "Jun 2026", org: "Academia RED & Microsoft", profiles: "data", desc: "Análisis predictivo del comportamiento de datos comerciales y segmentación algorítmica de bases. Folio: 7265359589MG." },
             { title: "IA para Recursos Humanos", date: "Jun 2026", org: "Academia RED & Microsoft", profiles: "data", desc: "Arquitecturas analíticas para gestión de talento, auditoría predictiva y diseño organizacional optimizado. Folio: 5206747675MG." },
             { title: "IA para Docentes", date: "Jun 2026", org: "Academia RED & Microsoft", profiles: "ml investigacion", desc: "Diseño instruccional técnico, transferencia de conocimiento e ingeniería y talleres didácticos. Folio: 9394018456MG." },
-            { title: "Organización Moderna", date: "Jun 2026", org: "Academia RED — Ciberseguridad", profiles: "data software", desc: "Optimización sistémica de procesos informáticos, marcos ágiles e integración de pipelines de datos. Folio: 7010164484MG." }
+            { title: "Organización Moderna", date: "Jun 2026", org: "Academia RED — Ciberseguridad", profiles: "data software pm", desc: "Optimización sistémica de procesos informáticos, marcos ágiles e integración de pipelines de datos. Folio: 7010164484MG." }
           ]
         },
         habilidades: {
@@ -1979,7 +2012,8 @@ FORM: Typographic specimen sheet / printed engineering dossier.
           software: "Software / Backend",
           clinica: "Clinical Engineering",
           hardware: "Digital Fabrication",
-          investigacion: "Research / R&D"
+          investigacion: "Research / R&D",
+          pm: "Project Management / Product Owner"
         },
         profile: {
           title: "Professional Profile",
@@ -1993,13 +2027,14 @@ FORM: Typographic specimen sheet / printed engineering dossier.
           tail: "Proactive approach focused on building highly scalable bio-engineering systems, algorithmic optimization, and delivering a profound social impact on clinical care and medical research."
         },
         profileLeads: {
-          all: "Final-year Biomedical Engineering student with a solid foundational background in Industrial Electronics and international academic experience in AI and Machine Learning applied to medicine through an Erasmus+ stay at the Università di Bologna.",
-          data: "Final-year Biomedical Engineering student focusing on Data Science and BI for the healthcare sector. Specialized in complex analytical pipelines (ETL), clinical database normalization, and interactive reporting.",
-          ml: "International specialization in AI and Machine Learning applied to healthcare environments at the Università di Bologna. Experience in the automated preprocessing of massive neuroimaging datasets (fMRI, dTI) and deep neural models.",
-          software: "Developer focused on healthcare software architecture, robust REST APIs, real-time synchronization via WebSockets, and secure integrations in distributed web environments using Python, TypeScript, and databases.",
-          clinica: "Oriented toward healthcare technology management, planning predictive/corrective maintenance for critical infrastructure, and systemic optimization of hospital operational resources.",
-          hardware: "Specialized in medical hardware development, motor-assist robotics, bioelectric instrumentation (EMG/ECG sensors), and advanced CAD/CAM parametric design workflows in FabLab environments.",
-          investigacion: "Scientific and investigative approach to modeling complex bio-engineering systems, structural connectivity of neural networks, and reverse engineering applied to medical device design."
+          all: "Final-year Biomedical Engineering student with prior training as an Industrial Electronics Technician and international specialization in AI applied to healthcare through an Erasmus+ stay at the Università di Bologna. A hybrid profile that integrates hardware, software, and data analysis to develop technology solutions with real impact on the healthcare sector.",
+          data: "Profile focused on Data Science and Business Intelligence for the healthcare sector: design and implementation of complex analytical pipelines (ETL), clinical database normalization, and interactive reporting that turns raw data into actionable insights for decision-making.",
+          ml: "International specialization in Artificial Intelligence and Machine Learning applied to medicine at the Università di Bologna, with experience in the automated preprocessing of massive neuroimaging datasets (fMRI, dTI) and the development of deep neural models for computer-aided medical diagnosis.",
+          software: "Development profile oriented toward software architecture for the healthcare sector: robust REST APIs, real-time synchronization via WebSockets, and secure integrations in distributed web environments, with proficiency in Python, TypeScript, and relational databases.",
+          clinica: "Oriented toward healthcare technology management: planning of preventive, predictive, and corrective maintenance for critical infrastructure, compliance with strict institutional safety protocols, and optimization of operational resources in hospital environments.",
+          hardware: "Specialized in medical hardware development, motor-assist robotics, and bioelectric instrumentation (EMG/ECG sensors), with command of advanced parametric CAD/CAM design workflows and digital fabrication in FabLab environments.",
+          investigacion: "Scientific, research-oriented profile focused on modeling complex bioengineering systems, analyzing structural and functional brain network connectivity, and applying reverse engineering to medical device design.",
+          pm: "Trained in technology project management and agile methodologies (Scrum), with Project Management coursework at the Università di Bologna and Google Project Management certification. Experienced in leading technical training programs, coordinating maintenance plans for critical infrastructure, and managing engineering tenders through public procurement platforms."
         },
         experiencia: {
           title: "Work Experience",
@@ -2025,13 +2060,15 @@ FORM: Typographic specimen sheet / printed engineering dossier.
               ]
             },
             {
-              title: "Laboratory Instructor & Equipment Specialist",
+              title: "Laboratory Assistant",
               org: "FabLab UV — University of Valparaíso · Chile",
               date: "Mar 2023 — Present",
-              profiles: "hardware investigacion",
+              profiles: "hardware investigacion pm",
               bullets: [
-                "Technical lead for corrective maintenance and <strong>micrometric calibration</strong> of industrial machinery: 3D printers (FDM/SLA), CNC milling machines, CO2 laser cutters, and routers.",
-                "Led technical and methodological training for students in parametric design and <strong>advanced digital fabrication workflows</strong>.",
+                "Technical leadership of the <strong>full lifecycle of university projects</strong> for students and faculty: requirements gathering, design, prototyping, validation, and delivery.",
+                "Training and mentoring of students and academics in <strong>digital fabrication technologies</strong>: 3D printing (FDM/SLA), CNC milling, CO2 laser cutting, and parametric CAD/CAM design.",
+                "Coordination and <strong>leadership of multidisciplinary work teams</strong> in innovation projects, managing lab resources, deadlines, and safety standards.",
+                "Technical lead for corrective maintenance and <strong>micrometric calibration</strong> of the laboratory's industrial machinery.",
                 "Developed <strong>reverse engineering</strong> projects applied to designing enclosures, fixtures, and chassis for biomedical hardware."
               ]
             },
@@ -2039,7 +2076,7 @@ FORM: Typographic specimen sheet / printed engineering dossier.
               title: "Intern — Maintenance Department",
               org: "Chamber of Deputies of Chile · Valparaíso, Chile",
               date: "Aug 2024 — Sep 2024",
-              profiles: "clinica",
+              profiles: "clinica pm",
               bullets: [
                 "Technical planning and supervision of preventive maintenance strategies applied to audiovisual and HVAC equipment in the primary legislative chambers.",
                 "Technical administrative management and bidding for engineering supplies via the official public procurement platform of the Chilean State (<strong>Mercado Público</strong>)."
@@ -2129,6 +2166,38 @@ FORM: Typographic specimen sheet / printed engineering dossier.
               link: "https://www.coursera.org/account/accomplishments/specialization/Y62SPQVRY19Z",
               type: "online",
               profiles: "ml investigacion"
+            },
+            {
+              platform: "Google — Coursera",
+              title: "Google Advanced Data Analytics",
+              desc: "Advanced statistical analysis, predictive modeling, and <strong>applied machine learning in Python</strong>, with professional-grade data visualization.",
+              link: "https://www.coursera.org/account/accomplishments/specialization/J2EY5Q4FB43Q",
+              type: "online",
+              profiles: "data ml"
+            },
+            {
+              platform: "Google — Coursera",
+              title: "Google Digital Marketing & E-commerce",
+              desc: "Digital marketing strategies, <strong>SEO/SEM</strong>, e-commerce analytics, and campaign management with <strong>Google Ads and Analytics</strong>.",
+              link: "https://www.coursera.org/account/accomplishments/specialization/HZVHA6I550B2",
+              type: "online",
+              profiles: "data"
+            },
+            {
+              platform: "Google — Coursera",
+              title: "Google Project Management",
+              desc: "End-to-end project management under <strong>agile and traditional methodologies (Scrum)</strong>, strategic planning, and risk and stakeholder management.",
+              link: "https://www.coursera.org/account/accomplishments/specialization/AH11XPFNI02W",
+              type: "online",
+              profiles: "data software pm"
+            },
+            {
+              platform: "Google — Coursera",
+              title: "Google People Management Essentials",
+              desc: "Team leadership fundamentals, <strong>talent management</strong>, effective communication, and organizational development.",
+              link: "https://www.coursera.org/account/accomplishments/specialization/ZR4IS9LADJN4",
+              type: "online",
+              profiles: "software investigacion pm"
             }
           ]
         },
@@ -2295,7 +2364,7 @@ FORM: Typographic specimen sheet / printed engineering dossier.
           courses: [
             { title: "Copilot and GitHub", date: "Jun 2026", org: "RED Academy & Microsoft", profiles: "ml data software", desc: "Integrating generative AI engines for accelerated programming lifecycles and source code architecture loops. Id: 9095932737MG." },
             { title: "ExperiencIA LATAM", date: "Jun 2026", org: "RED Academy & Microsoft", profiles: "ml", desc: "Socioeconomic disruptions of Artificial Intelligence engines, cloud scaling systems, and cognitive asset matrices. Id: 3553359018MG." },
-            { title: "AI for Project Managers", date: "Jun 2026", org: "RED Academy & Microsoft", profiles: "ml data", desc: "Project lifecycle governance and technical management of engineering structures using intelligent algorithms. Id: 8334574810MG." },
+            { title: "AI for Project Managers", date: "Jun 2026", org: "RED Academy & Microsoft", profiles: "ml data pm", desc: "Project lifecycle governance and technical management of engineering structures using intelligent algorithms. Id: 8334574810MG." },
             { title: "AI for IT Executives", date: "Jun 2026", org: "RED Academy & Microsoft", profiles: "ml data software", desc: "Modernizing corporate technical structures, computational scalability, and cloud microservices orchestration. Id: 7866165207MG." },
             { title: "AI for SMB Directors", date: "Jun 2026", org: "RED Academy & Microsoft", profiles: "data", desc: "Agile digital transformation tracks and automated onboarding layouts parsing predictive asset fields. Id: 0877919322MG." },
             { title: "Personal Data Protection", date: "Jun 2026", org: "RED Academy — Cybersecurity", profiles: "clinica data", desc: "Ethical frameworks, statutory directives, and compliance protocols governing clinical data structures and patient privacy. Id: 3078213461MG." },
@@ -2304,7 +2373,7 @@ FORM: Typographic specimen sheet / printed engineering dossier.
             { title: "AI for Marketing and Sales", date: "Jun 2026", org: "RED Academy & Microsoft", profiles: "data", desc: "Predictive modelling indexing commercial consumer metrics and database profiling matrices. Id: 7265359589MG." },
             { title: "AI for Human Resources", date: "Jun 2026", org: "RED Academy & Microsoft", profiles: "data", desc: "Analytical frameworks modeling talent assessment structures, predictive analysis, and structural designs. Id: 5206747675MG." },
             { title: "AI for Educators", date: "Jun 2026", org: "RED Academy & Microsoft", profiles: "ml investigacion", desc: "Technical instructional design layout, systemic knowledge transfer loops, and practical developer tracks. Id: 9394018456MG." },
-            { title: "The Modern Organization", date: "Jun 2026", org: "RED Academy — Cybersecurity", profiles: "data software", desc: "Systemic optimization workflows across IT networks, agile execution, and scalable data pipeline configurations. Id: 7010164484MG." }
+            { title: "The Modern Organization", date: "Jun 2026", org: "RED Academy — Cybersecurity", profiles: "data software pm", desc: "Systemic optimization workflows across IT networks, agile execution, and scalable data pipeline configurations. Id: 7010164484MG." }
           ]
         },
         habilidades: {
