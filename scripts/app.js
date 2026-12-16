@@ -56,6 +56,7 @@ function formatDateEs(iso) {
   if (parts.length !== 3 || parts.some(Number.isNaN)) return iso;
   const d = new Date(parts[0], parts[1] - 1, parts[2]);
   return new Intl.DateTimeFormat('es-CL', {
+    weekday: 'long',
     day: 'numeric',
     month: 'short',
     year: 'numeric'
@@ -100,14 +101,18 @@ async function loadData() {
 
   const local = loadLocalBackup();
   if (local && Array.isArray(local.entries)) {
-    local.entries = local.entries.filter((e) => e.id !== 'primera-carta');
-    if (remote && Array.isArray(remote.entries)) {
-      const localIds = new Set(local.entries.map((e) => e.id));
-      const missingFromLocal = remote.entries.filter((e) => !localIds.has(e.id));
-      if (missingFromLocal.length > 0) {
-        const alasFirst = local.entries[0]?.id === 'alas' ? 1 : 0;
-        local.entries.splice(alasFirst, 0, ...missingFromLocal);
-      }
+    const remoteList = remote && Array.isArray(remote.entries) ? remote.entries : [];
+    const remoteById = new Map(remoteList.map((e) => [e.id, e]));
+    // Conservar solo borradores nuevos creados localmente que no existan en remoto
+    const extraLocal = local.entries.filter((e) => e.id !== 'primera-carta' && !remoteById.has(e.id));
+    if (extraLocal.length > 0 && remoteList.length > 0) {
+      const merged = [...remoteList];
+      const insertAt = merged[0]?.id === 'alas' ? 1 : 0;
+      merged.splice(insertAt, 0, ...extraLocal);
+      return { ...remote, entries: merged };
+    }
+    if (remoteList.length > 0) {
+      return remote;
     }
     return local;
   }
@@ -359,10 +364,26 @@ function openLetter(entry) {
       const canvasEl = $('canvas', item);
       const toggleBtn = $('[data-ascii-toggle]', item);
 
-      toggleBtn.addEventListener('click', () => {
+      let asciiRendered = false;
+      toggleBtn.addEventListener('click', async () => {
         const showAscii = canvasEl.hidden;
         if (showAscii) {
-          renderImageToAsciiCanvas(imgEl, canvasEl, 7);
+          if (!asciiRendered) {
+            if (imgObj.asciiPath) {
+              toggleBtn.textContent = 'Cargando...';
+              const maskImg = new Image();
+              maskImg.crossOrigin = 'anonymous';
+              await new Promise((resolve) => {
+                maskImg.onload = resolve;
+                maskImg.onerror = resolve;
+                maskImg.src = imgObj.asciiPath;
+              });
+              renderImageToAsciiCanvas(maskImg.naturalWidth ? maskImg : imgEl, canvasEl);
+            } else {
+              renderImageToAsciiCanvas(imgEl, canvasEl);
+            }
+            asciiRendered = true;
+          }
           imgEl.hidden = true;
           canvasEl.hidden = false;
           toggleBtn.textContent = 'Ver foto';

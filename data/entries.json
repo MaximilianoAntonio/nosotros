@@ -4,7 +4,7 @@
     {
       "id": "alas",
       "title": "Alas",
-      "date": "2026-12-16",
+      "date": "2026-11-19",
       "kind": "alas",
       "excerpt": "Toca la pantalla para mover las alas",
       "embedUrl": "./alas/index.html",
@@ -17,11 +17,12 @@
       "title": "Nuestra primera salida y la primera vez que nos vimos",
       "date": "2026-12-10",
       "kind": "carta",
-      "excerpt": "10/12 · Nuestra primera salida y la invitacion",
+      "excerpt": "Jueves en el museo y la primera vez que nos vimos",
       "body": "",
       "images": [
         {
           "path": "./media/primera-salida.jpg",
+          "asciiPath": "./media/primera-salida-ascii-src.webp",
           "caption": "La primera vez que nos vimos"
         }
       ],

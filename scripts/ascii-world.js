@@ -415,22 +415,23 @@ function drawMoon(ctx, w, h) {
 }
 
 const SHAPE_DRAWERS = {
-  hortensiaBlue: { draw: drawHydrangeaBlue, cols: 38, rows: 36, label: 'hortensias' },
-  hortensiaLilac: { draw: drawHydrangeaLilac, cols: 34, rows: 32, label: 'hortensias' },
-  snoopy: { draw: drawSnoopy, cols: 44, rows: 30, label: 'snoopy' },
-  manzana: { draw: drawApple, cols: 32, rows: 32, label: 'manzana' },
-  radioheadBear: { draw: drawRadioheadBear, cols: 36, rows: 34, label: 'radiohead' },
-  radioheadAlbum: { draw: drawRadioheadAlbum, cols: 40, rows: 30, label: 'in rainbows' },
-  casete: { draw: drawCassette, cols: 38, rows: 24, label: 'casete' },
-  luna: { draw: drawMoon, cols: 30, rows: 30, label: 'luna' }
+  hortensiaBlue: { draw: drawHydrangeaBlue, cols: 56, rows: 42, label: 'hortensias' },
+  hortensiaLilac: { draw: drawHydrangeaLilac, cols: 52, rows: 38, label: 'hortensias' },
+  snoopy: { draw: drawSnoopy, cols: 64, rows: 34, label: 'snoopy' },
+  manzana: { draw: drawApple, cols: 48, rows: 36, label: 'manzana' },
+  radioheadBear: { draw: drawRadioheadBear, cols: 54, rows: 40, label: 'radiohead' },
+  radioheadAlbum: { draw: drawRadioheadAlbum, cols: 58, rows: 34, label: 'in rainbows' },
+  casete: { draw: drawCassette, cols: 56, rows: 28, label: 'casete' },
+  luna: { draw: drawMoon, cols: 44, rows: 34, label: 'luna' }
 };
 
-/* ==================== PRE-HORNEADO DE SPRITES ASCII LUMINOSOS ==================== */
+/* ==================== PRE-HORNEADO DE SPRITES ASCII NITIDOS ==================== */
 
-function bakeAsciiSprite(shapeKey, cellSize = 6) {
+function bakeAsciiSprite(shapeKey, cellW = 5.2) {
   const spec = SHAPE_DRAWERS[shapeKey];
   if (!spec) return null;
 
+  const cellH = Math.round(cellW * 1.42 * 10) / 10;
   const sample = document.createElement('canvas');
   sample.width = spec.cols;
   sample.height = spec.rows;
@@ -438,17 +439,17 @@ function bakeAsciiSprite(shapeKey, cellSize = 6) {
   spec.draw(sctx, spec.cols, spec.rows);
   const data = sctx.getImageData(0, 0, spec.cols, spec.rows).data;
 
-  const pad = 12;
+  const pad = 6;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const logicalW = spec.cols * cellSize + pad * 2;
-  const logicalH = spec.rows * cellSize + pad * 2;
+  const logicalW = Math.round(spec.cols * cellW + pad * 2);
+  const logicalH = Math.round(spec.rows * cellH + pad * 2);
 
   const sprite = document.createElement('canvas');
   sprite.width = Math.round(logicalW * dpr);
   sprite.height = Math.round(logicalH * dpr);
   const ctx = sprite.getContext('2d');
   ctx.scale(dpr, dpr);
-  ctx.font = `500 ${cellSize + 1}px ${FONT_FAMILY}`;
+  ctx.font = `600 ${Math.round(cellH + 0.5)}px ${FONT_FAMILY}`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
@@ -456,18 +457,16 @@ function bakeAsciiSprite(shapeKey, cellSize = 6) {
     for (let x = 0; x < spec.cols; x += 1) {
       const i = (y * spec.cols + x) * 4;
       const a = data[i + 3] / 255;
-      if (a < 0.16) continue;
+      if (a < 0.2) continue;
       const r = data[i];
       const g = data[i + 1];
       const b = data[i + 2];
       const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
       const idx = Math.min(RAMP.length - 1, Math.max(0, Math.floor(lum * RAMP.length)));
       const ch = RAMP[idx];
-      const px = pad + x * cellSize + cellSize / 2;
-      const py = pad + y * cellSize + cellSize / 2;
+      const px = pad + x * cellW + cellW / 2;
+      const py = pad + y * cellH + cellH / 2;
 
-      ctx.shadowColor = `rgba(${r}, ${g}, ${b}, 0.55)`;
-      ctx.shadowBlur = lum > 0.55 ? 6 : 2;
       ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${Math.min(1, a).toFixed(2)})`;
       ctx.fillText(ch, px, py);
     }
@@ -507,14 +506,14 @@ export function initAsciiWorld(canvas) {
   resize();
 
   const layoutPlan = [
-    { key: 'hortensiaBlue', lane: 'left', rx: 0.1, ry: 0.17, vx: 0.07, vy: -0.09, cell: 5.8 },
-    { key: 'snoopy', lane: 'right', rx: 0.89, ry: 0.19, vx: -0.07, vy: 0.07, cell: 5.5 },
-    { key: 'radioheadAlbum', lane: 'left', rx: 0.13, ry: 0.49, vx: 0.06, vy: 0.07, cell: 5.4 },
-    { key: 'manzana', lane: 'right', rx: 0.88, ry: 0.5, vx: -0.06, vy: -0.08, cell: 5.7 },
-    { key: 'hortensiaLilac', lane: 'left', rx: 0.11, ry: 0.82, vx: 0.08, vy: -0.06, cell: 5.5 },
-    { key: 'radioheadBear', lane: 'right', rx: 0.87, ry: 0.82, vx: -0.06, vy: 0.06, cell: 5.4 },
-    { key: 'casete', lane: 'left', rx: 0.21, ry: 0.68, vx: 0.05, vy: 0.05, cell: 4.8 },
-    { key: 'luna', lane: 'right', rx: 0.78, ry: 0.09, vx: -0.04, vy: 0.04, cell: 4.9 }
+    { key: 'hortensiaBlue', lane: 'left', rx: 0.1, ry: 0.17, vx: 0.07, vy: -0.09, cell: 4.5 },
+    { key: 'snoopy', lane: 'right', rx: 0.89, ry: 0.19, vx: -0.07, vy: 0.07, cell: 4.3 },
+    { key: 'radioheadAlbum', lane: 'left', rx: 0.13, ry: 0.49, vx: 0.06, vy: 0.07, cell: 4.4 },
+    { key: 'manzana', lane: 'right', rx: 0.88, ry: 0.5, vx: -0.06, vy: -0.08, cell: 4.6 },
+    { key: 'hortensiaLilac', lane: 'left', rx: 0.11, ry: 0.82, vx: 0.08, vy: -0.06, cell: 4.4 },
+    { key: 'radioheadBear', lane: 'right', rx: 0.87, ry: 0.82, vx: -0.06, vy: 0.06, cell: 4.3 },
+    { key: 'casete', lane: 'left', rx: 0.21, ry: 0.68, vx: 0.05, vy: 0.05, cell: 4.0 },
+    { key: 'luna', lane: 'right', rx: 0.78, ry: 0.09, vx: -0.04, vy: 0.04, cell: 4.2 }
   ];
 
   const sprites = layoutPlan
@@ -660,17 +659,55 @@ export function initAsciiWorld(canvas) {
   };
 }
 
-/* ==================== CONVERTIDOR FOTO -> GLIFOS ASCII ==================== */
+/* ==================== CONVERTIDOR FOTO -> GLIFOS ASCII EN ALTA DEFINICION ==================== */
 
-export function renderImageToAsciiCanvas(imgEl, canvasEl, cell = 7) {
+function boxBlur2D(src, cols, rows, radius) {
+  const tmp = new Float32Array(cols * rows);
+  const dst = new Float32Array(cols * rows);
+
+  for (let y = 0; y < rows; y += 1) {
+    const rowOff = y * cols;
+    for (let x = 0; x < cols; x += 1) {
+      let sum = 0;
+      let cnt = 0;
+      const x0 = Math.max(0, x - radius);
+      const x1 = Math.min(cols - 1, x + radius);
+      for (let ix = x0; ix <= x1; ix += 1) {
+        sum += src[rowOff + ix];
+        cnt += 1;
+      }
+      tmp[rowOff + x] = sum / cnt;
+    }
+  }
+
+  for (let x = 0; x < cols; x += 1) {
+    for (let y = 0; y < rows; y += 1) {
+      let sum = 0;
+      let cnt = 0;
+      const y0 = Math.max(0, y - radius);
+      const y1 = Math.min(rows - 1, y + radius);
+      for (let iy = y0; iy <= y1; iy += 1) {
+        sum += tmp[iy * cols + x];
+        cnt += 1;
+      }
+      dst[y * cols + x] = sum / cnt;
+    }
+  }
+  return dst;
+}
+
+/**
+ * Renderiza una foto en ASCII de alta definicion (148 columnas, proporcion monoespaciada 8x11,
+ * realce de contraste local multi-escala y soporte de mascara transparente sobre negro puro).
+ */
+export function renderImageToAsciiCanvas(imgEl, canvasEl) {
   if (!imgEl || !canvasEl || !imgEl.naturalWidth) return;
-  const maxW = Math.min(540, imgEl.clientWidth || 520);
-  const ratio = imgEl.naturalHeight / imgEl.naturalWidth;
-  const targetW = Math.max(240, Math.round(maxW));
-  const targetH = Math.max(160, Math.round(targetW * ratio));
 
-  const cols = Math.floor(targetW / cell);
-  const rows = Math.floor(targetH / cell);
+  const HD_RAMP = ' .:-=+*#%@';
+  const cellW = 8;
+  const cellH = 11;
+  const cols = 148;
+  const rows = Math.max(40, Math.round(cols * (imgEl.naturalHeight / imgEl.naturalWidth) * (cellW / cellH)));
 
   const sample = document.createElement('canvas');
   sample.width = cols;
@@ -679,31 +716,92 @@ export function renderImageToAsciiCanvas(imgEl, canvasEl, cell = 7) {
   sctx.drawImage(imgEl, 0, 0, cols, rows);
   const pixels = sctx.getImageData(0, 0, cols, rows).data;
 
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvasEl.width = Math.round(targetW * dpr);
-  canvasEl.height = Math.round(targetH * dpr);
-  canvasEl.style.width = '100%';
-  canvasEl.style.height = 'auto';
+  // Extraer luminancia y detectar si la imagen trae fondo transparente (sujeto aislado)
+  const rawLum = new Float32Array(cols * rows);
+  let hasTransparency = false;
+  for (let i = 0; i < cols * rows; i += 1) {
+    const p = i * 4;
+    if (pixels[p + 3] < 40) hasTransparency = true;
+    rawLum[i] = (0.2126 * pixels[p] + 0.7152 * pixels[p + 1] + 0.0722 * pixels[p + 2]) / 255;
+  }
+
+  const blurFine = boxBlur2D(rawLum, cols, rows, 1);
+  const blurMed = boxBlur2D(rawLum, cols, rows, 4);
+
+  const outW = cols * cellW;
+  const outH = rows * cellH;
+  canvasEl.width = outW;
+  canvasEl.height = outH;
+  canvasEl.style.aspectRatio = `${outW} / ${outH}`;
 
   const ctx = canvasEl.getContext('2d');
-  ctx.scale(dpr, dpr);
   ctx.fillStyle = '#000000';
-  ctx.fillRect(0, 0, targetW, targetH);
-  ctx.font = `500 ${cell + 1}px ${FONT_FAMILY}`;
+  ctx.fillRect(0, 0, outW, outH);
+  ctx.font = `700 11.5px ${FONT_FAMILY}`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
   for (let y = 0; y < rows; y += 1) {
+    const ny = (y / rows) * 2 - 1;
     for (let x = 0; x < cols; x += 1) {
-      const i = (y * cols + x) * 4;
-      const r = pixels[i];
-      const g = pixels[i + 1];
-      const b = pixels[i + 2];
-      const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-      if (lum < 0.05) continue;
-      const ch = RAMP[Math.min(RAMP.length - 1, Math.floor(lum * RAMP.length))];
-      ctx.fillStyle = `rgb(${r}, ${g}, ${b})`;
-      ctx.fillText(ch, x * cell + cell / 2, y * cell + cell / 2);
+      const idx = y * cols + x;
+      const p = idx * 4;
+      const a = pixels[p + 3] / 255;
+      if (a < 0.18) continue;
+
+      const r = pixels[p];
+      const g = pixels[p + 1];
+      const b = pixels[p + 2];
+      const lum = rawLum[idx];
+      const detail = (lum - blurFine[idx]) * 2.4 + (blurFine[idx] - blurMed[idx]) * 1.85;
+
+      let val;
+      if (lum < 0.17) {
+        val = (0.14 + Math.pow(Math.max(0, lum), 0.65) * 0.85 + detail * 1.5) * a;
+      } else {
+        val = (Math.pow(lum, 0.74) * 1.06 + detail) * a;
+      }
+
+      // En fotos completas sin mascara transparente, suavizar fondos neutros quemados en bordes
+      if (!hasTransparency) {
+        const nx = (x / cols) * 2 - 1;
+        const maxc = Math.max(r, g, b) / 255;
+        const minc = Math.min(r, g, b) / 255;
+        const sat = (maxc - minc) / (maxc + 1e-5);
+        if (lum > 0.64 && sat < 0.2) {
+          const border = Math.min(1, nx * nx * 0.9 + Math.max(0, -ny) * 0.55);
+          val *= 1 - 0.58 * border;
+        }
+      }
+
+      val = Math.max(0, Math.min(1, val));
+      if (val < 0.07) continue;
+
+      const ch = HD_RAMP[Math.min(HD_RAMP.length - 1, Math.max(1, Math.floor(val * HD_RAMP.length)))];
+
+      const avg = (r + g + b) / 3;
+      const cr = r + (r - avg) * 0.55;
+      const cg = g + (g - avg) * 0.55;
+      const cb = b + (b - avg) * 0.55;
+      const cmax = Math.max(cr, cg, cb, 1);
+
+      let dr;
+      let dg;
+      let db;
+      if (lum < 0.15 && Math.max(r, g, b) - Math.min(r, g, b) < 22) {
+        dr = Math.max(48, Math.min(190, Math.round(62 + val * 165)));
+        dg = dr;
+        db = Math.max(56, Math.min(205, Math.round(72 + val * 180)));
+      } else {
+        const tv = Math.max(72, Math.min(255, (0.22 + 0.88 * val) * 255));
+        const sc = tv / cmax;
+        dr = Math.max(0, Math.min(255, Math.round(cr * sc)));
+        dg = Math.max(0, Math.min(255, Math.round(cg * sc)));
+        db = Math.max(0, Math.min(255, Math.round(cb * sc)));
+      }
+
+      ctx.fillStyle = `rgb(${dr}, ${dg}, ${db})`;
+      ctx.fillText(ch, x * cellW + cellW / 2, y * cellH + cellH / 2);
     }
   }
 }
