@@ -1,196 +1,208 @@
 /**
  * ascii-world.js
- * Motor de figuras ASCII flotantes en densidad de caracteres (.:-=+*#%) estilo "Alas"
- * para el fondo negro de Nosotros: hortensias, Snoopy, manzana, Radiohead, casete y luna.
- * Incluye ademas conversor en vivo de foto a glifos ASCII (inspirado en unslop/effects.md).
+ * Motor de figuras ASCII luminosas y coloridas en densidad de caracteres (.:-=+*#%)
+ * estilo "Alas" sobre fondo negro puro: hortensias (azul y lila), Snoopy + Woodstock,
+ * manzana roja, Radiohead (Modified Bear e In Rainbows), casete, luna y polvo de glifos.
  */
 
 const RAMP = '.:-=+*#%';
 const FONT_FAMILY = "'JetBrains Mono', ui-monospace, SFMono-Regular, monospace";
 
-/* ==================== DIBUJADORES VECTORIALES PARA MUESTREO ASCII ==================== */
+/* ==================== DIBUJADORES VECTORIALES COLORIDOS ==================== */
 
-function drawHydrangea(ctx, w, h) {
+function drawHydrangeaVariant(ctx, w, h, palette) {
   const cx = w * 0.5;
-  const cy = h * 0.44;
-  const r = Math.min(w, h) * 0.31;
+  const cy = h * 0.43;
+  const r = Math.min(w, h) * 0.32;
 
-  // Tallo y dos hojas botanicas debajo del ramo
-  ctx.strokeStyle = 'rgb(108, 146, 118)';
-  ctx.lineWidth = Math.max(2, w * 0.045);
+  // Tallo y hojas esmeralda vivas
+  ctx.strokeStyle = 'rgb(56, 204, 126)';
+  ctx.lineWidth = Math.max(2, w * 0.048);
   ctx.beginPath();
-  ctx.moveTo(cx, cy + r * 0.55);
-  ctx.quadraticCurveTo(cx - w * 0.02, h * 0.8, cx + w * 0.01, h * 0.94);
+  ctx.moveTo(cx, cy + r * 0.52);
+  ctx.quadraticCurveTo(cx - w * 0.02, h * 0.78, cx + w * 0.01, h * 0.94);
   ctx.stroke();
 
   const drawLeaf = (dir) => {
     ctx.save();
     ctx.translate(cx, h * 0.72);
     ctx.rotate(dir * 0.65);
-    const lg = ctx.createRadialGradient(dir * w * 0.12, 0, 1, dir * w * 0.14, 0, w * 0.24);
-    lg.addColorStop(0, 'rgb(142, 184, 152)');
-    lg.addColorStop(1, 'rgb(64, 92, 72)');
+    const lg = ctx.createRadialGradient(dir * w * 0.12, 0, 1, dir * w * 0.14, 0, w * 0.25);
+    lg.addColorStop(0, 'rgb(88, 232, 152)');
+    lg.addColorStop(1, 'rgb(30, 118, 72)');
     ctx.fillStyle = lg;
     ctx.beginPath();
     ctx.moveTo(0, 0);
-    ctx.quadraticCurveTo(dir * w * 0.14, -h * 0.12, dir * w * 0.28, -h * 0.02);
-    ctx.quadraticCurveTo(dir * w * 0.14, h * 0.1, 0, 0);
+    ctx.quadraticCurveTo(dir * w * 0.14, -h * 0.13, dir * w * 0.29, -h * 0.02);
+    ctx.quadraticCurveTo(dir * w * 0.14, h * 0.11, 0, 0);
     ctx.fill();
     ctx.restore();
   };
   drawLeaf(-1);
   drawLeaf(1);
 
-  // Ramo esferico de 15 florecillas de hortensia (4 petalos cada una)
   const florets = [
-    [0, -0.72, 1.0, 0], [-0.52, -0.52, 0.95, 1], [0.52, -0.52, 0.95, 0],
-    [-0.82, -0.05, 0.92, 0], [-0.32, -0.18, 1.05, 1], [0.28, -0.2, 1.05, 0], [0.8, -0.06, 0.92, 1],
-    [-0.68, 0.42, 0.92, 1], [-0.18, 0.26, 1.08, 0], [0.36, 0.28, 1.02, 1], [0.72, 0.4, 0.9, 0],
-    [-0.36, 0.68, 0.92, 0], [0.18, 0.66, 0.94, 1], [0, 0.02, 1.12, 1], [0.02, -0.44, 0.96, 0]
+    [0, -0.74, 1.0, 0], [-0.54, -0.52, 0.95, 1], [0.54, -0.52, 0.95, 0],
+    [-0.84, -0.05, 0.94, 0], [-0.32, -0.18, 1.06, 1], [0.28, -0.2, 1.06, 0], [0.82, -0.06, 0.94, 1],
+    [-0.68, 0.42, 0.94, 1], [-0.18, 0.26, 1.08, 0], [0.36, 0.28, 1.04, 1], [0.72, 0.4, 0.92, 0],
+    [-0.36, 0.68, 0.94, 0], [0.18, 0.66, 0.96, 1], [0, 0.02, 1.14, 1], [0.02, -0.44, 0.98, 0]
   ];
 
   for (const [fx, fy, scale, tone] of florets) {
     const x = cx + fx * r;
     const y = cy + fy * r;
-    const pr = r * 0.25 * scale;
-    const baseColor = tone === 0 ? [146, 174, 238] : [172, 158, 236];
-    const darkColor = tone === 0 ? [78, 102, 166] : [102, 88, 168];
+    const pr = r * 0.26 * scale;
+    const light = tone === 0 ? palette.aLight : palette.bLight;
+    const dark = tone === 0 ? palette.aDark : palette.bDark;
 
     for (let p = 0; p < 4; p += 1) {
       const ang = (p * Math.PI) / 2 + 0.35;
       const px = x + Math.cos(ang) * pr * 0.62;
       const py = y + Math.sin(ang) * pr * 0.62;
-      const pg = ctx.createRadialGradient(px, py, 0.5, px, py, pr * 0.72);
-      pg.addColorStop(0, `rgb(${baseColor[0]}, ${baseColor[1]}, ${baseColor[2]})`);
-      pg.addColorStop(1, `rgb(${darkColor[0]}, ${darkColor[1]}, ${darkColor[2]})`);
+      const pg = ctx.createRadialGradient(px, py, 0.4, px, py, pr * 0.74);
+      pg.addColorStop(0, light);
+      pg.addColorStop(1, dark);
       ctx.fillStyle = pg;
       ctx.beginPath();
-      ctx.ellipse(px, py, pr * 0.58, pr * 0.44, ang, 0, Math.PI * 2);
+      ctx.ellipse(px, py, pr * 0.6, pr * 0.46, ang, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    // Centro luminoso de cada flor
-    ctx.fillStyle = 'rgb(236, 240, 255)';
+    ctx.fillStyle = 'rgb(245, 248, 255)';
     ctx.beginPath();
-    ctx.arc(x, y, Math.max(1.2, pr * 0.2), 0, Math.PI * 2);
+    ctx.arc(x, y, Math.max(1.2, pr * 0.22), 0, Math.PI * 2);
     ctx.fill();
   }
 }
 
+function drawHydrangeaBlue(ctx, w, h) {
+  drawHydrangeaVariant(ctx, w, h, {
+    aLight: 'rgb(92, 184, 255)',
+    aDark: 'rgb(36, 98, 208)',
+    bLight: 'rgb(148, 142, 255)',
+    bDark: 'rgb(76, 66, 196)'
+  });
+}
+
+function drawHydrangeaLilac(ctx, w, h) {
+  drawHydrangeaVariant(ctx, w, h, {
+    aLight: 'rgb(188, 118, 255)',
+    aDark: 'rgb(104, 48, 192)',
+    bLight: 'rgb(255, 128, 192)',
+    bDark: 'rgb(176, 54, 122)'
+  });
+}
+
 function drawSnoopy(ctx, w, h) {
-  // Snoopy recostado boca arriba sobre su tejado mirando las estrellas
   const u = Math.min(w, h) / 100;
 
-  // Tejado horizontal discreto en la base
-  ctx.fillStyle = 'rgb(96, 96, 104)';
-  ctx.fillRect(w * 0.06, h * 0.73, w * 0.88, h * 0.06);
-  ctx.fillStyle = 'rgb(58, 58, 64)';
-  ctx.fillRect(w * 0.14, h * 0.79, w * 0.72, h * 0.09);
+  // Tejado rojo calido caracteristico de su casita
+  ctx.fillStyle = 'rgb(228, 68, 54)';
+  ctx.fillRect(w * 0.05, h * 0.72, w * 0.9, h * 0.07);
+  ctx.fillStyle = 'rgb(148, 36, 30)';
+  ctx.fillRect(w * 0.13, h * 0.79, w * 0.74, h * 0.1);
 
-  // Cabeza (izquierda)
-  ctx.fillStyle = 'rgb(228, 228, 234)';
+  // Cabeza y hocico de Snoopy en blanco luminoso
+  ctx.fillStyle = 'rgb(246, 248, 255)';
   ctx.beginPath();
-  ctx.ellipse(30 * u, 60 * u, 13 * u, 11 * u, -0.1, 0, Math.PI * 2);
+  ctx.ellipse(30 * u, 59 * u, 13 * u, 11 * u, -0.1, 0, Math.PI * 2);
   ctx.fill();
 
-  // Hocico redondeado apuntando hacia arriba
   ctx.beginPath();
-  ctx.ellipse(22 * u, 44 * u, 9.5 * u, 14 * u, -0.18, 0, Math.PI * 2);
+  ctx.ellipse(22 * u, 43 * u, 9.5 * u, 14 * u, -0.18, 0, Math.PI * 2);
   ctx.fill();
 
-  // Nariz negra caracteristica en la punta del hocico
-  ctx.fillStyle = 'rgb(18, 18, 22)';
+  // Nariz negra con borde claro
+  ctx.fillStyle = 'rgb(20, 20, 26)';
   ctx.beginPath();
-  ctx.arc(17 * u, 31 * u, 4.3 * u, 0, Math.PI * 2);
+  ctx.arc(17 * u, 30 * u, 4.3 * u, 0, Math.PI * 2);
   ctx.fill();
-  // Destello diminuto en el contorno de la nariz para lectura en negro
-  ctx.strokeStyle = 'rgb(175, 175, 185)';
+  ctx.strokeStyle = 'rgb(200, 210, 230)';
   ctx.lineWidth = Math.max(1, 1.4 * u);
   ctx.stroke();
 
-  // Ojo y sonrisa tranquila
-  ctx.fillStyle = 'rgb(28, 28, 32)';
+  // Ojo
+  ctx.fillStyle = 'rgb(24, 24, 30)';
   ctx.beginPath();
-  ctx.arc(28 * u, 49 * u, 1.8 * u, 0, Math.PI * 2);
+  ctx.arc(28 * u, 48 * u, 1.8 * u, 0, Math.PI * 2);
   ctx.fill();
 
-  // Oreja negra caida sobre la cabeza
-  ctx.fillStyle = 'rgb(30, 30, 36)';
+  // Oreja negra caida con contorno luminoso
+  ctx.fillStyle = 'rgb(30, 32, 40)';
   ctx.beginPath();
-  ctx.ellipse(35 * u, 66 * u, 6.5 * u, 10.5 * u, 0.25, 0, Math.PI * 2);
+  ctx.ellipse(35 * u, 65 * u, 6.5 * u, 10.5 * u, 0.25, 0, Math.PI * 2);
   ctx.fill();
-  ctx.strokeStyle = 'rgb(138, 138, 148)';
+  ctx.strokeStyle = 'rgb(172, 182, 200)';
   ctx.lineWidth = Math.max(1, 1.2 * u);
   ctx.stroke();
 
-  // Cuello y collar
-  ctx.fillStyle = 'rgb(218, 218, 224)';
-  ctx.fillRect(40 * u, 57 * u, 8 * u, 13 * u);
-  ctx.fillStyle = 'rgb(176, 86, 94)';
-  ctx.fillRect(42 * u, 55 * u, 3.5 * u, 16 * u);
+  // Cuello y collar rojo brillante
+  ctx.fillStyle = 'rgb(235, 238, 246)';
+  ctx.fillRect(40 * u, 56 * u, 8 * u, 13 * u);
+  ctx.fillStyle = 'rgb(255, 56, 74)';
+  ctx.fillRect(42 * u, 54 * u, 4 * u, 16 * u);
 
-  // Panza redondeada hacia arriba
-  const bellyG = ctx.createRadialGradient(58 * u, 56 * u, 2 * u, 58 * u, 60 * u, 20 * u);
-  bellyG.addColorStop(0, 'rgb(240, 240, 246)');
-  bellyG.addColorStop(1, 'rgb(168, 168, 178)');
+  // Panza redondeada
+  const bellyG = ctx.createRadialGradient(58 * u, 55 * u, 2 * u, 58 * u, 59 * u, 20 * u);
+  bellyG.addColorStop(0, 'rgb(255, 255, 255)');
+  bellyG.addColorStop(1, 'rgb(186, 194, 210)');
   ctx.fillStyle = bellyG;
   ctx.beginPath();
-  ctx.ellipse(59 * u, 60 * u, 17 * u, 12.5 * u, 0.05, 0, Math.PI * 2);
+  ctx.ellipse(59 * u, 59 * u, 17 * u, 12.5 * u, 0.05, 0, Math.PI * 2);
   ctx.fill();
 
   // Patita sobre la panza
-  ctx.fillStyle = 'rgb(210, 210, 218)';
+  ctx.fillStyle = 'rgb(225, 230, 242)';
   ctx.beginPath();
-  ctx.ellipse(54 * u, 51 * u, 5 * u, 3.2 * u, -0.2, 0, Math.PI * 2);
+  ctx.ellipse(54 * u, 50 * u, 5 * u, 3.2 * u, -0.2, 0, Math.PI * 2);
   ctx.fill();
 
-  // Piernas y pies grandes clasicos apuntando hacia arriba
-  ctx.fillStyle = 'rgb(225, 225, 232)';
+  // Piernas y pies hacia arriba
+  ctx.fillStyle = 'rgb(240, 244, 252)';
   ctx.beginPath();
-  ctx.ellipse(76 * u, 64 * u, 9 * u, 6.5 * u, -0.1, 0, Math.PI * 2);
+  ctx.ellipse(76 * u, 63 * u, 9 * u, 6.5 * u, -0.1, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(83 * u, 51 * u, 6 * u, 13 * u, 0.14, 0, Math.PI * 2);
   ctx.fill();
 
+  // Pequeno Woodstock amarillo brillante posado sobre su panza/pies
+  ctx.fillStyle = 'rgb(255, 218, 36)';
   ctx.beginPath();
-  ctx.ellipse(83 * u, 52 * u, 6 * u, 13 * u, 0.14, 0, Math.PI * 2);
+  ctx.arc(62 * u, 42 * u, 4.4 * u, 0, Math.PI * 2);
   ctx.fill();
-
-  // Colita
-  ctx.strokeStyle = 'rgb(210, 210, 218)';
-  ctx.lineWidth = Math.max(1.5, 3 * u);
-  ctx.lineCap = 'round';
   ctx.beginPath();
-  ctx.moveTo(85 * u, 66 * u);
-  ctx.quadraticCurveTo(92 * u, 62 * u, 91 * u, 55 * u);
-  ctx.stroke();
+  ctx.ellipse(66 * u, 46 * u, 4.6 * u, 3.2 * u, 0.2, 0, Math.PI * 2);
+  ctx.fill();
 }
 
 function drawApple(ctx, w, h) {
   const cx = w * 0.5;
   const cy = h * 0.56;
-  const r = Math.min(w, h) * 0.34;
+  const r = Math.min(w, h) * 0.35;
 
-  // Tallo curvo
-  ctx.strokeStyle = 'rgb(154, 136, 118)';
-  ctx.lineWidth = Math.max(2, w * 0.05);
+  // Tallo calido
+  ctx.strokeStyle = 'rgb(208, 158, 108)';
+  ctx.lineWidth = Math.max(2, w * 0.052);
   ctx.lineCap = 'round';
   ctx.beginPath();
   ctx.moveTo(cx, cy - r * 0.72);
   ctx.quadraticCurveTo(cx - r * 0.08, cy - r * 1.15, cx + r * 0.1, cy - r * 1.32);
   ctx.stroke();
 
-  // Hoja lateral
-  ctx.fillStyle = 'rgb(126, 166, 122)';
+  // Hoja verde brillante
+  ctx.fillStyle = 'rgb(74, 224, 126)';
   ctx.beginPath();
   ctx.moveTo(cx + r * 0.04, cy - r * 1.05);
-  ctx.quadraticCurveTo(cx + r * 0.52, cy - r * 1.45, cx + r * 0.74, cy - r * 0.92);
+  ctx.quadraticCurveTo(cx + r * 0.54, cy - r * 1.48, cx + r * 0.76, cy - r * 0.92);
   ctx.quadraticCurveTo(cx + r * 0.36, cy - r * 0.74, cx + r * 0.04, cy - r * 1.05);
   ctx.fill();
 
-  // Cuerpo de la manzana (dos lobulos suaves con volumen)
+  // Cuerpo rojo carmesi luminoso
   const g = ctx.createRadialGradient(cx - r * 0.34, cy - r * 0.25, r * 0.08, cx, cy, r * 1.2);
-  g.addColorStop(0, 'rgb(236, 136, 144)');
-  g.addColorStop(0.55, 'rgb(196, 86, 94)');
-  g.addColorStop(1, 'rgb(96, 38, 44)');
+  g.addColorStop(0, 'rgb(255, 132, 138)');
+  g.addColorStop(0.5, 'rgb(255, 52, 74)');
+  g.addColorStop(1, 'rgb(142, 22, 42)');
   ctx.fillStyle = g;
 
   ctx.beginPath();
@@ -202,21 +214,20 @@ function drawApple(ctx, w, h) {
   ctx.closePath();
   ctx.fill();
 
-  // Brillo especular suave
-  ctx.fillStyle = 'rgba(255, 224, 228, 0.75)';
+  // Destello especular
+  ctx.fillStyle = 'rgba(255, 236, 238, 0.88)';
   ctx.beginPath();
   ctx.ellipse(cx - r * 0.42, cy - r * 0.22, r * 0.14, r * 0.28, -0.35, 0, Math.PI * 2);
   ctx.fill();
 }
 
 function drawRadioheadBear(ctx, w, h) {
-  // Oso geometrico "Modified Bear" de Radiohead
   const cx = w * 0.5;
   const cy = h * 0.56;
   const r = Math.min(w, h) * 0.34;
 
-  // Orejas triangulares puntiagudas
-  ctx.fillStyle = 'rgb(218, 218, 224)';
+  // Orejas puntiagudas con tinte cian-hielo
+  ctx.fillStyle = 'rgb(142, 220, 255)';
   const drawEar = (dir) => {
     ctx.beginPath();
     ctx.moveTo(cx + dir * r * 0.36, cy - r * 0.76);
@@ -228,32 +239,33 @@ function drawRadioheadBear(ctx, w, h) {
   drawEar(-1);
   drawEar(1);
 
-  // Cabeza redondeada
   const hg = ctx.createRadialGradient(cx, cy - r * 0.18, r * 0.1, cx, cy, r * 1.08);
-  hg.addColorStop(0, 'rgb(242, 242, 246)');
-  hg.addColorStop(0.75, 'rgb(196, 196, 204)');
-  hg.addColorStop(1, 'rgb(112, 112, 120)');
+  hg.addColorStop(0, 'rgb(252, 254, 255)');
+  hg.addColorStop(0.7, 'rgb(198, 224, 255)');
+  hg.addColorStop(1, 'rgb(88, 148, 212)');
   ctx.fillStyle = hg;
   ctx.beginPath();
   ctx.ellipse(cx, cy, r * 1.04, r * 0.94, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  // Ojos grandes vacios oscuros
-  ctx.fillStyle = 'rgb(8, 8, 10)';
+  // Ojos oscuros con pupilas ambar/carmesi
+  ctx.fillStyle = 'rgb(8, 8, 12)';
   ctx.beginPath();
   ctx.arc(cx - r * 0.38, cy - r * 0.12, r * 0.24, 0, Math.PI * 2);
   ctx.arc(cx + r * 0.38, cy - r * 0.12, r * 0.24, 0, Math.PI * 2);
   ctx.fill();
 
-  // Pupilas diminutas asimetricas
-  ctx.fillStyle = 'rgb(238, 238, 242)';
+  ctx.fillStyle = 'rgb(255, 92, 64)';
   ctx.beginPath();
-  ctx.arc(cx - r * 0.36, cy - r * 0.14, r * 0.06, 0, Math.PI * 2);
-  ctx.arc(cx + r * 0.4, cy - r * 0.1, r * 0.06, 0, Math.PI * 2);
+  ctx.arc(cx - r * 0.36, cy - r * 0.14, r * 0.08, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = 'rgb(255, 206, 68)';
+  ctx.beginPath();
+  ctx.arc(cx + r * 0.4, cy - r * 0.1, r * 0.08, 0, Math.PI * 2);
   ctx.fill();
 
-  // Sonrisa ancha dentada caracteristica
-  ctx.fillStyle = 'rgb(8, 8, 10)';
+  // Sonrisa dentada
+  ctx.fillStyle = 'rgb(8, 8, 12)';
   ctx.beginPath();
   ctx.moveTo(cx - r * 0.72, cy + r * 0.22);
   ctx.quadraticCurveTo(cx, cy + r * 0.42, cx + r * 0.72, cy + r * 0.22);
@@ -261,8 +273,7 @@ function drawRadioheadBear(ctx, w, h) {
   ctx.closePath();
   ctx.fill();
 
-  // Dientes triangulares
-  ctx.fillStyle = 'rgb(234, 234, 240)';
+  ctx.fillStyle = 'rgb(248, 250, 255)';
   for (let i = -2; i <= 2; i += 1) {
     const tx = cx + i * r * 0.22;
     ctx.beginPath();
@@ -275,92 +286,95 @@ function drawRadioheadBear(ctx, w, h) {
 }
 
 function drawRadioheadAlbum(ctx, w, h) {
-  // Portada inspirada en In Rainbows + disco vinilo asomando
-  const pad = w * 0.1;
-  const size = Math.min(w * 0.58, h * 0.68);
+  const pad = w * 0.08;
+  const size = Math.min(w * 0.58, h * 0.72);
   const x0 = pad;
   const y0 = (h - size) * 0.5;
 
-  // Vinilo asomando a la derecha
-  const vx = x0 + size * 0.92;
+  // Vinilo asomando a la derecha con reflejo cian y etiqueta naranja
+  const vx = x0 + size * 0.94;
   const vy = y0 + size * 0.5;
   const vr = size * 0.46;
 
-  ctx.fillStyle = 'rgb(122, 122, 130)';
+  const vg = ctx.createRadialGradient(vx - vr * 0.2, vy - vr * 0.2, vr * 0.1, vx, vy, vr);
+  vg.addColorStop(0, 'rgb(168, 204, 240)');
+  vg.addColorStop(1, 'rgb(76, 94, 124)');
+  ctx.fillStyle = vg;
   ctx.beginPath();
   ctx.arc(vx, vy, vr, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.strokeStyle = 'rgb(42, 42, 48)';
+  ctx.strokeStyle = 'rgb(28, 32, 42)';
   ctx.lineWidth = Math.max(1.5, w * 0.03);
   ctx.beginPath();
-  ctx.arc(vx, vy, vr * 0.74, 0, Math.PI * 2);
+  ctx.arc(vx, vy, vr * 0.72, 0, Math.PI * 2);
   ctx.stroke();
 
-  ctx.fillStyle = 'rgb(212, 138, 86)';
+  ctx.fillStyle = 'rgb(255, 132, 48)';
   ctx.beginPath();
-  ctx.arc(vx, vy, vr * 0.3, 0, Math.PI * 2);
+  ctx.arc(vx, vy, vr * 0.31, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.fillStyle = 'rgb(8, 8, 10)';
+  ctx.fillStyle = 'rgb(8, 8, 12)';
   ctx.beginPath();
   ctx.arc(vx, vy, vr * 0.09, 0, Math.PI * 2);
   ctx.fill();
 
-  // Caratula cuadrada con franjas espectrales sutiles
-  ctx.fillStyle = 'rgb(28, 28, 32)';
+  // Caratula In Rainbows con bandas espectrales vibrantes
+  ctx.fillStyle = 'rgb(26, 24, 32)';
   ctx.fillRect(x0, y0, size, size);
 
   const bands = [
-    'rgb(214, 96, 86)',
-    'rgb(224, 154, 88)',
-    'rgb(198, 198, 118)',
-    'rgb(116, 174, 146)',
-    'rgb(128, 158, 224)'
+    'rgb(255, 62, 54)',
+    'rgb(255, 152, 24)',
+    'rgb(255, 220, 42)',
+    'rgb(58, 218, 114)',
+    'rgb(48, 154, 255)'
   ];
-  const bandH = size / (bands.length + 2);
+  const bandH = size / (bands.length + 1.6);
   bands.forEach((col, i) => {
     ctx.fillStyle = col;
-    ctx.fillRect(x0 + size * 0.12, y0 + bandH * (i + 1), size * 0.76, bandH * 0.62);
+    ctx.fillRect(x0 + size * 0.1, y0 + bandH * (i + 0.8), size * 0.8, bandH * 0.68);
   });
 
-  ctx.strokeStyle = 'rgb(218, 218, 224)';
-  ctx.lineWidth = Math.max(1.5, w * 0.025);
+  ctx.strokeStyle = 'rgb(240, 240, 248)';
+  ctx.lineWidth = Math.max(1.5, w * 0.026);
   ctx.strokeRect(x0, y0, size, size);
 }
 
 function drawCassette(ctx, w, h) {
-  const cw = w * 0.82;
-  const ch = h * 0.54;
+  const cw = w * 0.84;
+  const ch = h * 0.56;
   const x0 = (w - cw) * 0.5;
   const y0 = (h - ch) * 0.5;
 
-  ctx.fillStyle = 'rgb(166, 166, 176)';
+  ctx.fillStyle = 'rgb(168, 174, 190)';
   ctx.fillRect(x0, y0, cw, ch);
 
-  // Etiqueta interior
-  ctx.fillStyle = 'rgb(52, 52, 58)';
-  ctx.fillRect(x0 + cw * 0.08, y0 + ch * 0.14, cw * 0.84, ch * 0.54);
+  // Etiqueta bicolor coral + turquesa
+  ctx.fillStyle = 'rgb(255, 122, 74)';
+  ctx.fillRect(x0 + cw * 0.08, y0 + ch * 0.12, cw * 0.84, ch * 0.24);
+  ctx.fillStyle = 'rgb(48, 212, 190)';
+  ctx.fillRect(x0 + cw * 0.08, y0 + ch * 0.36, cw * 0.84, ch * 0.32);
 
-  // Ventana central y carretes
-  ctx.fillStyle = 'rgb(18, 18, 22)';
+  // Ventana y carretes
+  ctx.fillStyle = 'rgb(16, 18, 24)';
   ctx.fillRect(x0 + cw * 0.2, y0 + ch * 0.28, cw * 0.6, ch * 0.28);
 
   const r = ch * 0.13;
   const ry = y0 + ch * 0.42;
   for (const rx of [x0 + cw * 0.34, x0 + cw * 0.66]) {
-    ctx.fillStyle = 'rgb(228, 228, 234)';
+    ctx.fillStyle = 'rgb(246, 248, 255)';
     ctx.beginPath();
     ctx.arc(rx, ry, r, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = 'rgb(14, 14, 18)';
+    ctx.fillStyle = 'rgb(16, 18, 24)';
     ctx.beginPath();
     ctx.arc(rx, ry, r * 0.44, 0, Math.PI * 2);
     ctx.fill();
   }
 
-  // Trapecio inferior del casete
-  ctx.fillStyle = 'rgb(96, 96, 104)';
+  ctx.fillStyle = 'rgb(112, 118, 134)';
   ctx.beginPath();
   ctx.moveTo(x0 + cw * 0.18, y0 + ch);
   ctx.lineTo(x0 + cw * 0.25, y0 + ch * 0.78);
@@ -371,11 +385,14 @@ function drawCassette(ctx, w, h) {
 }
 
 function drawMoon(ctx, w, h) {
-  const cx = w * 0.48;
+  const cx = w * 0.46;
   const cy = h * 0.52;
-  const r = Math.min(w, h) * 0.32;
+  const r = Math.min(w, h) * 0.33;
 
-  ctx.fillStyle = 'rgb(226, 230, 242)';
+  const mg = ctx.createRadialGradient(cx - r * 0.2, cy - r * 0.2, r * 0.1, cx, cy, r);
+  mg.addColorStop(0, 'rgb(255, 232, 128)');
+  mg.addColorStop(1, 'rgb(255, 168, 42)');
+  ctx.fillStyle = mg;
   ctx.beginPath();
   ctx.arc(cx, cy, r, 0, Math.PI * 2);
   ctx.fill();
@@ -386,16 +403,20 @@ function drawMoon(ctx, w, h) {
   ctx.fill();
   ctx.globalCompositeOperation = 'source-over';
 
-  // Dos estrellas pequenas
-  ctx.fillStyle = 'rgb(218, 224, 242)';
+  ctx.fillStyle = 'rgb(122, 212, 255)';
   ctx.beginPath();
-  ctx.arc(w * 0.76, h * 0.3, Math.max(1.5, w * 0.045), 0, Math.PI * 2);
-  ctx.arc(w * 0.68, h * 0.72, Math.max(1.2, w * 0.03), 0, Math.PI * 2);
+  ctx.arc(w * 0.76, h * 0.28, Math.max(1.8, w * 0.055), 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = 'rgb(255, 144, 206)';
+  ctx.beginPath();
+  ctx.arc(w * 0.68, h * 0.72, Math.max(1.4, w * 0.042), 0, Math.PI * 2);
   ctx.fill();
 }
 
 const SHAPE_DRAWERS = {
-  hortensia: { draw: drawHydrangea, cols: 38, rows: 36, label: 'hortensias' },
+  hortensiaBlue: { draw: drawHydrangeaBlue, cols: 38, rows: 36, label: 'hortensias' },
+  hortensiaLilac: { draw: drawHydrangeaLilac, cols: 34, rows: 32, label: 'hortensias' },
   snoopy: { draw: drawSnoopy, cols: 44, rows: 30, label: 'snoopy' },
   manzana: { draw: drawApple, cols: 32, rows: 32, label: 'manzana' },
   radioheadBear: { draw: drawRadioheadBear, cols: 36, rows: 34, label: 'radiohead' },
@@ -404,7 +425,7 @@ const SHAPE_DRAWERS = {
   luna: { draw: drawMoon, cols: 30, rows: 30, label: 'luna' }
 };
 
-/* ==================== PRE-HORNEADO DE SPRITES ASCII ==================== */
+/* ==================== PRE-HORNEADO DE SPRITES ASCII LUMINOSOS ==================== */
 
 function bakeAsciiSprite(shapeKey, cellSize = 6) {
   const spec = SHAPE_DRAWERS[shapeKey];
@@ -417,17 +438,20 @@ function bakeAsciiSprite(shapeKey, cellSize = 6) {
   spec.draw(sctx, spec.cols, spec.rows);
   const data = sctx.getImageData(0, 0, spec.cols, spec.rows).data;
 
+  const pad = 12;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const logicalW = spec.cols * cellSize + pad * 2;
+  const logicalH = spec.rows * cellSize + pad * 2;
+
   const sprite = document.createElement('canvas');
-  sprite.width = Math.round(spec.cols * cellSize * dpr);
-  sprite.height = Math.round(spec.rows * cellSize * dpr);
+  sprite.width = Math.round(logicalW * dpr);
+  sprite.height = Math.round(logicalH * dpr);
   const ctx = sprite.getContext('2d');
   ctx.scale(dpr, dpr);
   ctx.font = `500 ${cellSize + 1}px ${FONT_FAMILY}`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
-  const cells = [];
   for (let y = 0; y < spec.rows; y += 1) {
     for (let x = 0; x < spec.cols; x += 1) {
       const i = (y * spec.cols + x) * 4;
@@ -439,22 +463,25 @@ function bakeAsciiSprite(shapeKey, cellSize = 6) {
       const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
       const idx = Math.min(RAMP.length - 1, Math.max(0, Math.floor(lum * RAMP.length)));
       const ch = RAMP[idx];
+      const px = pad + x * cellSize + cellSize / 2;
+      const py = pad + y * cellSize + cellSize / 2;
+
+      ctx.shadowColor = `rgba(${r}, ${g}, ${b}, 0.55)`;
+      ctx.shadowBlur = lum > 0.55 ? 6 : 2;
       ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${Math.min(1, a).toFixed(2)})`;
-      ctx.fillText(ch, x * cellSize + cellSize / 2, y * cellSize + cellSize / 2);
-      cells.push({ x, y, r, g, b, lum });
+      ctx.fillText(ch, px, py);
     }
   }
 
   return {
     canvas: sprite,
-    width: spec.cols * cellSize,
-    height: spec.rows * cellSize,
-    label: spec.label,
-    cells
+    width: logicalW,
+    height: logicalH,
+    label: spec.label
   };
 }
 
-/* ==================== ESCENARIO FLOTANTE SOBRE FONDO NEGRO ==================== */
+/* ==================== ESCENARIO FLOTANTE COLORIDO SOBRE NEGRO ==================== */
 
 export function initAsciiWorld(canvas) {
   if (!canvas) return { setPaused() {} };
@@ -480,13 +507,14 @@ export function initAsciiWorld(canvas) {
   resize();
 
   const layoutPlan = [
-    { key: 'hortensia', lane: 'left', rx: 0.11, ry: 0.18, vx: 0.06, vy: -0.09, cell: 5.8 },
-    { key: 'snoopy', lane: 'right', rx: 0.87, ry: 0.2, vx: -0.07, vy: 0.06, cell: 5.5 },
-    { key: 'radioheadBear', lane: 'left', rx: 0.14, ry: 0.54, vx: 0.05, vy: 0.08, cell: 5.5 },
-    { key: 'manzana', lane: 'right', rx: 0.88, ry: 0.56, vx: -0.06, vy: -0.07, cell: 5.6 },
-    { key: 'radioheadAlbum', lane: 'left', rx: 0.12, ry: 0.84, vx: 0.08, vy: -0.05, cell: 5.2 },
-    { key: 'casete', lane: 'right', rx: 0.86, ry: 0.84, vx: -0.05, vy: 0.07, cell: 5.2 },
-    { key: 'luna', lane: 'right', rx: 0.78, ry: 0.08, vx: -0.04, vy: 0.04, cell: 4.8 }
+    { key: 'hortensiaBlue', lane: 'left', rx: 0.1, ry: 0.17, vx: 0.07, vy: -0.09, cell: 5.8 },
+    { key: 'snoopy', lane: 'right', rx: 0.89, ry: 0.19, vx: -0.07, vy: 0.07, cell: 5.5 },
+    { key: 'radioheadAlbum', lane: 'left', rx: 0.13, ry: 0.49, vx: 0.06, vy: 0.07, cell: 5.4 },
+    { key: 'manzana', lane: 'right', rx: 0.88, ry: 0.5, vx: -0.06, vy: -0.08, cell: 5.7 },
+    { key: 'hortensiaLilac', lane: 'left', rx: 0.11, ry: 0.82, vx: 0.08, vy: -0.06, cell: 5.5 },
+    { key: 'radioheadBear', lane: 'right', rx: 0.87, ry: 0.82, vx: -0.06, vy: 0.06, cell: 5.4 },
+    { key: 'casete', lane: 'left', rx: 0.21, ry: 0.68, vx: 0.05, vy: 0.05, cell: 4.8 },
+    { key: 'luna', lane: 'right', rx: 0.78, ry: 0.09, vx: -0.04, vy: 0.04, cell: 4.9 }
   ];
 
   const sprites = layoutPlan
@@ -503,6 +531,19 @@ export function initAsciiWorld(canvas) {
       };
     })
     .filter(Boolean);
+
+  // Polvo de glifos de color flotando suavemente en el vacio negro
+  const dustColors = ['#4da6ff', '#b56bff', '#ff4d63', '#ffc43d', '#38cc7e', '#ff8c42'];
+  const dustChars = ['.', ':', '*', '+'];
+  const dust = Array.from({ length: 36 }, (_, i) => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    vx: (Math.random() - 0.5) * 0.18,
+    vy: -0.08 - Math.random() * 0.18,
+    ch: dustChars[i % dustChars.length],
+    color: dustColors[i % dustColors.length],
+    phase: Math.random() * Math.PI * 2
+  }));
 
   window.addEventListener('resize', () => {
     resize();
@@ -526,22 +567,41 @@ export function initAsciiWorld(canvas) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, width, height);
 
-    const isNarrow = width < 960;
-    const baseAlpha = isNarrow ? 0.13 : 0.3;
+    const isNarrow = width < 1024;
+    const baseAlpha = isNarrow ? 0.3 : 0.78;
 
+    // 1. Polvo de glifos de color
+    ctx.font = `400 11px ${FONT_FAMILY}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (const d of dust) {
+      if (animate) {
+        d.x += d.vx;
+        d.y += d.vy;
+        d.phase += 0.025;
+        if (d.y < -12) { d.y = height + 12; d.x = Math.random() * width; }
+        if (d.x < -12) d.x = width + 12;
+        if (d.x > width + 12) d.x = -12;
+      }
+      const alpha = (isNarrow ? 0.18 : 0.34) + (Math.sin(d.phase) * 0.5 + 0.5) * 0.28;
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = d.color;
+      ctx.fillText(d.ch, d.x, d.y);
+    }
+
+    // 2. Figuras ASCII principales
     for (const item of sprites) {
       if (animate) {
         item.phase += 0.008;
-        item.x += item.vx + Math.sin(item.phase) * 0.08;
+        item.x += item.vx + Math.sin(item.phase) * 0.09;
         item.y += item.vy + Math.cos(item.phase * 0.8) * 0.07;
 
-        const padX = item.baked.width * 0.55;
-        const padY = item.baked.height * 0.55;
+        const padX = item.baked.width * 0.5;
+        const padY = item.baked.height * 0.5;
 
-        // Mantener figuras en sus carriles laterales en desktop para no estorbar la lectura central
         if (!isNarrow) {
-          const minX = item.lane === 'left' ? padX * 0.5 : width * 0.72;
-          const maxX = item.lane === 'left' ? width * 0.28 : width - padX * 0.5;
+          const minX = item.lane === 'left' ? padX * 0.45 : width * 0.74;
+          const maxX = item.lane === 'left' ? width * 0.26 : width - padX * 0.45;
           if (item.x < minX) { item.x = minX; item.vx = Math.abs(item.vx); }
           if (item.x > maxX) { item.x = maxX; item.vx = -Math.abs(item.vx); }
         } else {
@@ -555,11 +615,10 @@ export function initAsciiWorld(canvas) {
 
       const dist = Math.hypot(pointerX - item.x, pointerY - item.y);
       const targetHover = !isNarrow && dist < Math.max(item.baked.width, item.baked.height) * 0.6 ? 1 : 0;
-      item.hoverMix += (targetHover - item.hoverMix) * 0.08;
+      item.hoverMix += (targetHover - item.hoverMix) * 0.1;
 
-      const alpha = baseAlpha + item.hoverMix * 0.28;
       ctx.save();
-      ctx.globalAlpha = alpha;
+      ctx.globalAlpha = Math.min(0.98, baseAlpha + item.hoverMix * 0.2);
       ctx.drawImage(
         item.baked.canvas,
         Math.round(item.x - item.baked.width / 2),
@@ -569,14 +628,15 @@ export function initAsciiWorld(canvas) {
       );
 
       if (item.hoverMix > 0.25) {
-        ctx.globalAlpha = item.hoverMix * 0.55;
+        ctx.globalAlpha = item.hoverMix * 0.75;
         ctx.font = `400 11px ${FONT_FAMILY}`;
-        ctx.fillStyle = '#a1a1a6';
+        ctx.fillStyle = '#d4d4d8';
         ctx.textAlign = 'center';
-        ctx.fillText(item.baked.label, Math.round(item.x), Math.round(item.y + item.baked.height / 2 + 12));
+        ctx.fillText(item.baked.label, Math.round(item.x), Math.round(item.y + item.baked.height / 2 + 6));
       }
       ctx.restore();
     }
+    ctx.globalAlpha = 1;
   };
 
   drawFrame(false);
@@ -602,9 +662,6 @@ export function initAsciiWorld(canvas) {
 
 /* ==================== CONVERTIDOR FOTO -> GLIFOS ASCII ==================== */
 
-/**
- * Convierte una imagen cargada en una lamina de glifos ASCII coloreados (unslop/effects.md).
- */
 export function renderImageToAsciiCanvas(imgEl, canvasEl, cell = 7) {
   if (!imgEl || !canvasEl || !imgEl.naturalWidth) return;
   const maxW = Math.min(540, imgEl.clientWidth || 520);

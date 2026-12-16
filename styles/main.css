@@ -99,7 +99,7 @@ textarea:focus-visible {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 608px;
+  max-width: 680px;
   margin: 0 auto;
   padding: 80px 24px 64px;
   min-height: 100dvh;
@@ -133,87 +133,217 @@ textarea:focus-visible {
   text-wrap: balance;
 }
 
-/* ==================== LISTA DE CARTAS / BAUL ==================== */
+/* ==================== GRILLA DE SOBRES / CARTAS ==================== */
 
 .letters-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-content: start;
   flex: 1;
 }
 
-.letter-row {
+.envelope-card {
+  position: relative;
   width: 100%;
+  min-height: 196px;
+  padding: 0;
+  border: none;
+  background: transparent;
   text-align: left;
-  background: rgba(12, 12, 14, 0.88);
-  border: 1px solid var(--hairline);
+  perspective: 900px;
+  overflow: visible;
+  display: block;
+}
+
+.envelope-shell {
+  position: relative;
+  width: 100%;
+  min-height: 196px;
   border-radius: var(--r-card);
-  padding: 20px 24px;
+  background: #0b0b0e;
+  border: 1px solid rgba(237, 237, 237, 0.13);
+  transition: border-color 180ms var(--ease), transform 200ms var(--ease);
+}
+
+.envelope-card:hover .envelope-shell {
+  border-color: rgba(237, 237, 237, 0.26);
+  transform: translateY(-2px);
+}
+
+.envelope-card:active .envelope-shell {
+  transform: translateY(0) scale(0.99);
+}
+
+/* Hoja interior que sale deslizando hacia arriba al abrir */
+.envelope-paper {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 14px;
+  height: 108px;
+  z-index: 2;
+  background: #1a1a22;
+  border: 1px solid rgba(237, 237, 237, 0.14);
+  border-radius: 6px;
+  padding: 14px 16px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+  transform: translateY(10px);
+  opacity: 0.72;
+  transition: transform 280ms var(--ease), opacity 220ms var(--ease), background-color 220ms var(--ease);
 }
 
-.letter-row:hover {
-  background: rgba(21, 21, 24, 0.94);
-  border-color: var(--hairline-hover);
+.envelope-paper-line {
+  height: 2px;
+  border-radius: 1px;
+  background: rgba(237, 237, 237, 0.14);
+  width: 72%;
 }
 
-.letter-row:active {
-  transform: scale(0.99);
+.envelope-paper-line.short {
+  width: 44%;
 }
 
-.letter-row-main {
+/* Bolsillo frontal del sobre con pliegues diagonales SVG */
+.envelope-front {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  min-height: 196px;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 76px 20px 20px;
+  background: linear-gradient(180deg, rgba(13, 13, 17, 0) 0%, rgba(13, 13, 17, 0.96) 36%, #0d0d11 100%);
+}
+
+.envelope-fold-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.envelope-content {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  min-width: 0;
 }
 
-.letter-row-meta {
+.envelope-meta {
   display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: space-between;
+  gap: 8px;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 11.5px;
   line-height: 16px;
   font-variant-numeric: tabular-nums;
   color: var(--text-3);
 }
 
-.letter-row-title {
+.envelope-title {
   font-size: 16px;
   font-weight: 500;
   line-height: 22px;
   color: var(--text);
 }
 
-.letter-row-excerpt {
-  font-size: 14px;
-  line-height: 20px;
+.envelope-excerpt {
+  font-size: 13px;
+  line-height: 19px;
   color: var(--text-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
-.letter-row-ascii {
+/* Solapa triangular superior en 3D */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 76px;
+  z-index: 4;
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  pointer-events: none;
+  transition: transform 240ms var(--ease);
+}
+
+.envelope-flap svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Sello circular en la punta de la solapa */
+.envelope-seal {
+  position: absolute;
+  left: 50%;
+  top: 62px;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--seal-bg, #1c2438);
+  border: 1px solid var(--seal-color, #6e9bff);
+  color: var(--seal-color, #6e9bff);
+  display: grid;
+  place-items: center;
   font-family: var(--mono);
-  font-size: 11px;
-  line-height: 1.15;
-  color: var(--text-3);
-  white-space: pre;
-  flex-shrink: 0;
-  transition: color 150ms var(--ease);
+  font-size: 12px;
+  line-height: 1;
+  pointer-events: none;
+  transition: transform 180ms var(--ease), opacity 150ms var(--ease);
 }
 
-.letter-row:hover .letter-row-ascii {
-  color: var(--text-2);
+/* Hover sutil: la solapa se entreabre y el papel asoma */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .envelope-card:hover .envelope-flap {
+    transform: rotateX(22deg);
+  }
+  .envelope-card:hover .envelope-paper {
+    transform: translateY(2px);
+    opacity: 0.92;
+  }
+  .envelope-card:hover .envelope-seal {
+    transform: translate(-50%, -56%) scale(1.06);
+  }
+}
+
+/* Animacion de apertura al hacer clic */
+@media (prefers-reduced-motion: no-preference) {
+  .envelope-card.is-opening .envelope-seal {
+    opacity: 0;
+    transform: translate(-50%, -80%) scale(0.6);
+  }
+  .envelope-card.is-opening .envelope-flap {
+    transform: rotateX(176deg);
+    z-index: 1;
+    transition: transform 240ms var(--ease), z-index 0ms linear 110ms;
+  }
+  .envelope-card.is-opening .envelope-paper {
+    transform: translateY(-38px);
+    opacity: 1;
+    background: #24242f;
+    transition: transform 280ms var(--ease) 80ms, opacity 200ms var(--ease) 60ms, background-color 220ms var(--ease);
+  }
 }
 
 .empty-note {
+  grid-column: 1 / -1;
   padding: 32px 24px;
   border: 1px solid var(--hairline);
   border-radius: var(--r-card);
@@ -675,11 +805,9 @@ dialog::backdrop {
   .intro {
     margin-bottom: 32px;
   }
-  .letter-row {
-    padding: 16px 20px;
-  }
-  .letter-row-ascii {
-    display: none;
+  .letters-list {
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
   .form-row-2 {
     grid-template-columns: 1fr;
