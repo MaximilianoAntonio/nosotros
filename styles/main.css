@@ -18,7 +18,20 @@
   --danger: #e5484d;
 
   --sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --paper: #efe6d5;
+  --paper-light: #f6efe2;
+  --paper-mid: #e8decb;
+  --paper-shade: #e2d6bf;
+  --paper-border: #b8a68a;
+  --ink: #221b15;
+  --ink-2: #5b4c3c;
+  --ink-3: #7a6854;
+  --wax: #922026;
+  --wax-dark: #631116;
+  --wax-rim: #c44a52;
 
   --r-control: 8px;
   --r-card: 12px;
@@ -99,9 +112,9 @@ textarea:focus-visible {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 680px;
+  max-width: 540px;
   margin: 0 auto;
-  padding: 80px 24px 64px;
+  padding: 72px 24px 64px;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -133,93 +146,111 @@ textarea:focus-visible {
   text-wrap: balance;
 }
 
-/* ==================== GRILLA DE SOBRES / CARTAS ==================== */
+/* ==================== COLUMNA DE CARTAS TRADICIONALES CON NATURALEZA ==================== */
 
 .letters-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
   flex: 1;
+  padding: 16px 0;
 }
 
 .envelope-card {
   position: relative;
   width: 100%;
-  min-height: 196px;
+  min-height: 256px;
   padding: 0;
   border: none;
   background: transparent;
-  text-align: left;
-  perspective: 900px;
+  text-align: center;
+  perspective: 1000px;
   overflow: visible;
   display: block;
 }
 
+.envelope-nature-back,
+.envelope-nature-front {
+  position: absolute;
+  top: -34px;
+  left: -34px;
+  pointer-events: none;
+  display: block;
+}
+
+.envelope-nature-back {
+  z-index: 1;
+}
+
+.envelope-nature-front {
+  z-index: 6;
+}
+
 .envelope-shell {
   position: relative;
+  z-index: 2;
   width: 100%;
-  min-height: 196px;
-  border-radius: var(--r-card);
-  background: #0b0b0e;
-  border: 1px solid rgba(237, 237, 237, 0.13);
-  transition: border-color 180ms var(--ease), transform 200ms var(--ease);
+  min-height: 256px;
+  border-radius: 5px;
+  background: var(--paper);
+  border: 1px solid var(--paper-border);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72);
+  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease);
 }
 
 .envelope-card:hover .envelope-shell {
-  border-color: rgba(237, 237, 237, 0.26);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.82);
 }
 
 .envelope-card:active .envelope-shell {
-  transform: translateY(0) scale(0.99);
+  transform: translateY(-1px) scale(0.992);
 }
 
-/* Hoja interior que sale deslizando hacia arriba al abrir */
+/* Hoja de papel marfil interior que sale deslizando al abrir */
 .envelope-paper {
   position: absolute;
-  left: 14px;
-  right: 14px;
+  left: 18px;
+  right: 18px;
   top: 14px;
-  height: 108px;
+  height: 136px;
   z-index: 2;
-  background: #1a1a22;
-  border: 1px solid rgba(237, 237, 237, 0.14);
-  border-radius: 6px;
-  padding: 14px 16px;
+  background: #faf5ea;
+  border: 1px solid rgba(160, 140, 110, 0.45);
+  border-radius: 3px;
+  padding: 18px 22px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   pointer-events: none;
   transform: translateY(10px);
-  opacity: 0.72;
-  transition: transform 280ms var(--ease), opacity 220ms var(--ease), background-color 220ms var(--ease);
+  opacity: 0.9;
+  transition: transform 300ms var(--ease), opacity 220ms var(--ease);
 }
 
 .envelope-paper-line {
-  height: 2px;
-  border-radius: 1px;
-  background: rgba(237, 237, 237, 0.14);
-  width: 72%;
+  height: 1.5px;
+  background: rgba(90, 72, 52, 0.16);
+  width: 78%;
 }
 
 .envelope-paper-line.short {
-  width: 44%;
+  width: 48%;
 }
 
-/* Bolsillo frontal del sobre con pliegues diagonales SVG */
+/* Bolsillo frontal tradicional con los 3 pliegues inferiores en SVG */
 .envelope-front {
   position: relative;
   z-index: 3;
   width: 100%;
-  min-height: 196px;
-  border-radius: var(--r-card);
+  min-height: 256px;
+  border-radius: 4px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 76px 20px 20px;
-  background: linear-gradient(180deg, rgba(13, 13, 17, 0) 0%, rgba(13, 13, 17, 0.96) 36%, #0d0d11 100%);
+  align-items: center;
+  padding: 132px 28px 22px;
 }
 
 .envelope-fold-svg {
@@ -235,50 +266,55 @@ textarea:focus-visible {
   z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
 }
 
 .envelope-meta {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 11px;
   line-height: 16px;
   font-variant-numeric: tabular-nums;
-  color: var(--text-3);
+  color: var(--ink-3);
 }
 
 .envelope-title {
-  font-size: 16px;
+  font-family: var(--serif);
+  font-size: 22px;
   font-weight: 500;
-  line-height: 22px;
-  color: var(--text);
+  line-height: 1.2;
+  color: var(--ink);
+  text-wrap: balance;
 }
 
 .envelope-excerpt {
-  font-size: 13px;
-  line-height: 19px;
-  color: var(--text-2);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--ink-2);
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-/* Solapa triangular superior en 3D */
+/* Solapa triangular superior tradicional en 3D */
 .envelope-flap {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 76px;
+  height: 124px;
   z-index: 4;
   transform-origin: top center;
   transform: rotateX(0deg);
   pointer-events: none;
-  transition: transform 240ms var(--ease);
+  transition: transform 250ms var(--ease);
 }
 
 .envelope-flap svg {
@@ -287,63 +323,61 @@ textarea:focus-visible {
   height: 100%;
 }
 
-/* Sello circular en la punta de la solapa */
+/* Sello de lacre rojo tradicional en relieve */
 .envelope-seal {
   position: absolute;
   left: 50%;
-  top: 62px;
+  top: 112px;
   z-index: 5;
   transform: translate(-50%, -50%);
-  width: 28px;
-  height: 28px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  background: var(--seal-bg, #1c2438);
-  border: 1px solid var(--seal-color, #6e9bff);
-  color: var(--seal-color, #6e9bff);
+  background: radial-gradient(circle at 35% 30%, #b5343b 0%, var(--wax) 58%, var(--wax-dark) 100%);
+  border: 1.5px solid var(--wax-dark);
+  box-shadow:
+    inset 0 0 0 4px rgba(196, 74, 82, 0.35),
+    0 4px 10px rgba(42, 16, 12, 0.38);
+  color: #f4d8c8;
   display: grid;
   place-items: center;
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--serif);
+  font-size: 14px;
   line-height: 1;
   pointer-events: none;
-  transition: transform 180ms var(--ease), opacity 150ms var(--ease);
+  transition: transform 200ms var(--ease), opacity 160ms var(--ease);
 }
 
-/* Hover sutil: la solapa se entreabre y el papel asoma */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .envelope-card:hover .envelope-flap {
     transform: rotateX(22deg);
   }
   .envelope-card:hover .envelope-paper {
     transform: translateY(2px);
-    opacity: 0.92;
   }
   .envelope-card:hover .envelope-seal {
-    transform: translate(-50%, -56%) scale(1.06);
+    transform: translate(-50%, -56%) scale(1.05);
   }
 }
 
-/* Animacion de apertura al hacer clic */
 @media (prefers-reduced-motion: no-preference) {
   .envelope-card.is-opening .envelope-seal {
     opacity: 0;
-    transform: translate(-50%, -80%) scale(0.6);
+    transform: translate(-50%, -84%) scale(0.65);
   }
   .envelope-card.is-opening .envelope-flap {
     transform: rotateX(176deg);
     z-index: 1;
-    transition: transform 240ms var(--ease), z-index 0ms linear 110ms;
+    transition: transform 250ms var(--ease), z-index 0ms linear 115ms;
   }
   .envelope-card.is-opening .envelope-paper {
-    transform: translateY(-38px);
+    transform: translateY(-48px);
     opacity: 1;
-    background: #24242f;
-    transition: transform 280ms var(--ease) 80ms, opacity 200ms var(--ease) 60ms, background-color 220ms var(--ease);
+    transition: transform 300ms var(--ease) 80ms;
   }
 }
 
 .empty-note {
-  grid-column: 1 / -1;
   padding: 32px 24px;
   border: 1px solid var(--hairline);
   border-radius: var(--r-card);
@@ -496,6 +530,62 @@ dialog::backdrop {
       transform: translateY(8px);
     }
   }
+}
+
+/* Hoja abierta de carta en papel tradicional (excepto Alas) */
+#letter-dialog:not(.is-alas):modal {
+  background: #f3ece0;
+  color: var(--ink);
+  border-color: var(--paper-border);
+}
+
+#letter-dialog:not(.is-alas) .sheet-head,
+#letter-dialog:not(.is-alas) .sheet-foot {
+  border-color: rgba(122, 104, 84, 0.22);
+}
+
+#letter-dialog:not(.is-alas) .sheet-date {
+  color: var(--ink-3);
+}
+
+#letter-dialog:not(.is-alas) .sheet-title {
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+#letter-dialog:not(.is-alas) .sheet-prose {
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.78;
+  color: #2c231b;
+}
+
+#letter-dialog:not(.is-alas) .btn-ghost {
+  color: var(--ink-2);
+}
+
+#letter-dialog:not(.is-alas) .btn-ghost:hover {
+  background: rgba(91, 76, 60, 0.1);
+  color: var(--ink);
+}
+
+#letter-dialog:not(.is-alas) .photo-bar,
+#letter-dialog:not(.is-alas) .pdf-bar {
+  background: #101013;
+  color: var(--text);
+}
+
+#letter-dialog:not(.is-alas) .photo-bar .btn-ghost,
+#letter-dialog:not(.is-alas) .pdf-bar .btn-ghost {
+  color: var(--text-2);
+}
+
+#letter-dialog:not(.is-alas) .photo-bar .btn-ghost:hover,
+#letter-dialog:not(.is-alas) .pdf-bar .btn-ghost:hover {
+  background: var(--raised);
+  color: var(--text);
 }
 
 .sheet[open] {
@@ -865,14 +955,32 @@ dialog::backdrop {
 
 @media (max-width: 640px) {
   .shell {
-    padding: 48px 16px 48px;
+    padding: 48px 28px 48px;
   }
   .intro {
     margin-bottom: 32px;
   }
   .letters-list {
-    grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 44px;
+  }
+  .envelope-card,
+  .envelope-shell,
+  .envelope-front {
+    min-height: 236px;
+  }
+  .envelope-front {
+    padding: 118px 20px 18px;
+  }
+  .envelope-flap {
+    height: 112px;
+  }
+  .envelope-seal {
+    top: 102px;
+    width: 34px;
+    height: 34px;
+  }
+  .envelope-title {
+    font-size: 20px;
   }
   .form-row-2 {
     grid-template-columns: 1fr;

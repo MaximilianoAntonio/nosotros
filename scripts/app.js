@@ -5,6 +5,7 @@
  */
 
 import { initAsciiWorld, renderImageToAsciiCanvas } from './ascii-world.js';
+import { renderEnvelopeNature } from './nature-frame.js';
 import {
   compressImageFile,
   isAuthorConnected,
@@ -19,12 +20,7 @@ import {
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
-const SEAL_PALETTE = [
-  { color: '#6e9bff', bg: '#131d33', glyph: '*' },
-  { color: '#b57cff', bg: '#1f1530', glyph: '+' },
-  { color: '#ff5d73', bg: '#2c131a', glyph: '*' },
-  { color: '#38cc7e', bg: '#11261c', glyph: ':' }
-];
+const SEAL_GLYPHS = ['✦', '❖', '✽', '✶'];
 
 const state = {
   data: null,
@@ -146,12 +142,11 @@ function renderLetters() {
       if (entry.pdf) tags.push('pdf');
       if (entry.audio) tags.push('audio');
       const excerpt = entry.excerpt || (entry.body || '').split('\n')[0] || '';
-      const seal = entry.kind === 'alas'
-        ? { color: '#ff6b3d', bg: '#2b140d', glyph: '%' }
-        : SEAL_PALETTE[idx % SEAL_PALETTE.length];
+      const sealGlyph = SEAL_GLYPHS[idx % SEAL_GLYPHS.length];
 
       return `
-        <button type="button" class="envelope-card" data-id="${escapeHtml(entry.id)}" style="--seal-color:${seal.color}; --seal-bg:${seal.bg};">
+        <button type="button" class="envelope-card" data-id="${escapeHtml(entry.id)}" data-idx="${idx}">
+          <canvas class="envelope-nature-back" aria-hidden="true"></canvas>
           <span class="envelope-shell">
             <span class="envelope-paper" aria-hidden="true">
               <span class="envelope-paper-line"></span>
@@ -159,13 +154,18 @@ function renderLetters() {
             </span>
 
             <span class="envelope-front">
-              <svg class="envelope-fold-svg" viewBox="0 0 320 200" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0 200 L124 102 M320 200 L196 102" stroke="rgba(237,237,237,0.08)" stroke-width="1" fill="none"/>
+              <svg class="envelope-fold-svg" viewBox="0 0 460 260" preserveAspectRatio="none" aria-hidden="true">
+                <polygon points="0,0 212,134 0,260" fill="#e7dcc6"/>
+                <polygon points="460,0 248,134 460,260" fill="#e4d8c0"/>
+                <polygon points="0,260 202,126 258,126 460,260" fill="#ece2ce"/>
+                <polyline points="0,0 212,134 0,260" fill="none" stroke="rgba(164,145,118,0.48)" stroke-width="1"/>
+                <polyline points="460,0 248,134 460,260" fill="none" stroke="rgba(164,145,118,0.48)" stroke-width="1"/>
+                <polyline points="0,260 202,126 258,126 460,260" fill="none" stroke="rgba(154,134,106,0.58)" stroke-width="1.1"/>
               </svg>
               <span class="envelope-content">
                 <span class="envelope-meta">
                   <span>${escapeHtml(formatDateEs(entry.date))}</span>
-                  ${tags.length ? `<span>${escapeHtml(tags.join(' · '))}</span>` : ''}
+                  ${tags.length ? `<span>· ${escapeHtml(tags.join(' · '))}</span>` : ''}
                 </span>
                 <span class="envelope-title">${escapeHtml(entry.title)}</span>
                 ${excerpt ? `<span class="envelope-excerpt">${escapeHtml(excerpt)}</span>` : ''}
@@ -173,20 +173,24 @@ function renderLetters() {
             </span>
 
             <span class="envelope-flap" aria-hidden="true">
-              <svg viewBox="0 0 320 80" preserveAspectRatio="none">
-                <polygon points="0,0 320,0 160,76" fill="#14141a"/>
-                <polyline points="0,0 160,76 320,0" fill="none" stroke="rgba(237,237,237,0.16)" stroke-width="1.2"/>
+              <svg viewBox="0 0 460 124" preserveAspectRatio="none">
+                <polygon points="0,2 460,2 230,122" fill="rgba(72,54,36,0.16)"/>
+                <polygon points="0,0 460,0 230,116" fill="#f4ecdd"/>
+                <polyline points="0,0 230,116 460,0" fill="none" stroke="rgba(168,148,120,0.65)" stroke-width="1.2"/>
               </svg>
             </span>
 
-            <span class="envelope-seal" aria-hidden="true">${seal.glyph}</span>
+            <span class="envelope-seal" aria-hidden="true">${sealGlyph}</span>
           </span>
+          <canvas class="envelope-nature-front" aria-hidden="true"></canvas>
         </button>
       `;
     })
     .join('');
 
-  $$('.envelope-card', list).forEach((btn) => {
+  const cards = $$('.envelope-card', list);
+  cards.forEach((btn, idx) => {
+    renderEnvelopeNature(btn, idx);
     btn.addEventListener('click', () => {
       if (state.isOpening) return;
       const entry = entries.find((e) => e.id === btn.dataset.id);
@@ -206,7 +210,7 @@ function renderLetters() {
           btn.classList.remove('is-opening');
           state.isOpening = false;
         }, 160);
-      }, 330);
+      }, 340);
     });
   });
 }
@@ -834,6 +838,13 @@ async function init() {
   state.data = await loadData();
   renderLetters();
   state.asciiWorld = initAsciiWorld($('#ascii-bg'));
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      $$('.envelope-card').forEach((card, idx) => renderEnvelopeNature(card, idx));
+    }, 150);
+  });
 }
 
 init();
