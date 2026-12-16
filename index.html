@@ -1,3106 +1,530 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Maximiliano Gaete — Portafolio</title>
-<meta name="description" content="Portafolio profesional de Maximiliano Gaete Pizarro. Ingeniero Civil Biomédico titulado especializado en IA aplicada a la salud, interoperabilidad clínica, neuroimágenes, fabricación digital y desarrollo de software médico.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nosotros · Herbario Digital Nocturno</title>
+  <meta name="description" content="Para que lo nuestro perdure, siempre va a estar en la nube. Biblioteca privada de cartas, poemas, retratos, audios e historia.">
+  <meta name="theme-color" content="#0B110E">
 
-<!--
-THESIS: Expressive editorial typography as the entire design system — an oversized printed-document portfolio where the name bleeds like a magazine masthead and every section is composed as a distinct typographic plate, refusing the generic SaaS card-grid portfolio.
-OWN-WORLD: Warm paper (#FAF7F1 / #F4EFE6) with subtle film grain, warm near-black ink (#1A1712), one committed deep clinical teal accent (#0E6B5C) used as flat ink blocks and giant section numerals; Fraunces display serif with italic contrast, Archivo support sans, JetBrains Mono for dates, tags and metadata.
-STORY: A technical recruiter lands on an oversized editorial hero, filters the CV by profile with live counters (the profile lead rewrites itself per filter), scans numbered project plates and flat-ink certification panels, and reaches contact proof (email, phone, LinkedIn, GitHub) without friction.
-FIRST VIEWPORT: Masthead-thin top bar with index nav and ES/EN switch; below it the name "Maximiliano / Antonio / Gaete Pizarro" set in massive Fraunces across three overlapping lines — the third line sits on a flat teal ink bar in paper type — with a discreet mono marquee of specialties underneath.
-FORM: Typographic specimen sheet / printed engineering dossier.
--->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%230B110E'/><circle cx='8' cy='8' r='4.5' fill='none' stroke='%239CC4B2' stroke-width='1.4'/><circle cx='8' cy='8' r='1.4' fill='%239CC4B2'/></svg>">
 
-<!-- SEO & Social Sharing -->
-<meta property="og:title" content="Maximiliano Gaete — Portfolio">
-<meta property="og:description" content="Portafolio editorial de Maximiliano Gaete Pizarro — Ingeniero Civil Biomédico, IA médica, interoperabilidad clínica y fabricación digital.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://maximilianoantonio.github.io/">
-<meta property="og:locale" content="es_CL">
-<meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
-<!-- Favicon (SVG Inline) -->
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23FAF7F1'/><rect x='3' y='3' width='10' height='10' fill='%230E6B5C'/></svg>">
-
-<!-- Phosphor Icons Web Library -->
-<script src="https://unpkg.com/@phosphor-icons/web"></script>
-
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,500;1,9..144,600&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
-
-  :root {
-    --paper: #FAF7F1;
-    --paper-2: #F4EFE6;
-    --paper-3: #EDE6D8;
-    --ink: #1A1712;
-    --text: #35302A;
-    --soft: #524C42;
-    --mute: #6B6459;
-    --line: rgba(26, 23, 18, 0.22);
-    --line-soft: rgba(26, 23, 18, 0.10);
-    --accent: #0E6B5C;
-    --accent-deep: #0A5347;
-    --accent-soft: rgba(14, 107, 92, 0.08);
-    --on-accent: #FAF7F1;
-    --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
-    --sans: 'Archivo', system-ui, -apple-system, sans-serif;
-    --mono: 'JetBrains Mono', 'Courier New', monospace;
-    --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --masthead-h: 62px;
-    --gutter: clamp(1.25rem, 4vw, 3.5rem);
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--masthead-h) + 84px);
-    overflow-x: clip;
-  }
-
-  body {
-    font-family: var(--sans);
-    background: var(--paper);
-    color: var(--text);
-    font-size: 16px;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
-    overflow-x: clip;
-  }
-
-  /* Subtle film grain over the paper — fixed, pointer-events none */
-  .grain {
-    position: fixed;
-    inset: -50%;
-    width: 200%;
-    height: 200%;
-    z-index: 400;
-    pointer-events: none;
-    opacity: 0.05;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  ::selection { background: var(--accent); color: var(--on-accent); }
-
-  a { color: inherit; text-decoration: none; }
-
-  a:focus-visible, button:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: 1px;
-  }
-
-  ::-webkit-scrollbar { width: 10px; }
-  ::-webkit-scrollbar-track { background: var(--paper-2); }
-  ::-webkit-scrollbar-thumb { background: rgba(26,23,18,0.25); border: 3px solid var(--paper-2); border-radius: 6px; }
-  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
-
-  /* Scroll progress hairline */
-  .scroll-progress {
-    position: fixed;
-    top: 0; left: 0;
-    height: 2px; width: 0%;
-    background: var(--accent);
-    z-index: 600;
-  }
-
-  /* Skip link */
-  .skip-link {
-    position: absolute;
-    top: -120px; left: 1rem;
-    background: var(--accent);
-    color: var(--on-accent);
-    padding: 10px 18px;
-    z-index: 900;
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    transition: top 0.25s var(--ease);
-  }
-  .skip-link:focus { top: 1rem; }
-
-  .sr-only {
-    position: absolute; width: 1px; height: 1px;
-    padding: 0; margin: -1px; overflow: hidden;
-    clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-  }
-
-  h1, h2, h3 { text-wrap: balance; }
-
-  /* ============ MASTHEAD ============ */
-  .masthead {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    height: var(--masthead-h);
-    z-index: 560;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    padding: 0 var(--gutter);
-    background: rgba(250, 247, 241, 0.92);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line-soft);
-  }
-
-  .brand {
-    display: flex;
-    align-items: baseline;
-    gap: 0.6rem;
-    flex-shrink: 0;
-  }
-  .brand-mark {
-    font-family: var(--serif);
-    font-weight: 600;
-    font-size: 1.15rem;
-    color: var(--ink);
-    letter-spacing: -0.01em;
-  }
-  .brand-mark em { font-style: italic; color: var(--accent); }
-  .brand-tag {
-    font-family: var(--mono);
-    font-size: 9.5px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--mute);
-  }
-
-  .mast-nav { display: flex; align-items: center; gap: 0.1rem; }
-  .mast-nav a {
-    position: relative;
-    font-family: var(--mono);
-    font-size: 10.5px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--soft);
-    padding: 0.45rem 0.6rem;
-    transition: color 0.25s var(--ease);
-    white-space: nowrap;
-  }
-  .mast-nav a::after {
-    content: '';
-    position: absolute;
-    left: 0.6rem; right: 0.6rem; bottom: 0.15rem;
-    height: 1px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s var(--ease);
-  }
-  .mast-nav a:hover { color: var(--ink); }
-  .mast-nav a:hover::after { transform: scaleX(1); }
-  .mast-nav a.active { color: var(--accent); }
-  .mast-nav a.active::after { transform: scaleX(1); }
-
-  .mast-tools { display: flex; align-items: center; gap: 0.85rem; flex-shrink: 0; }
-
-  /* Segmented language control */
-  .lang-switcher-container {
-    display: flex;
-    border: 1px solid var(--line);
-    padding: 2px;
-    border-radius: 999px;
-  }
-  .lang-option {
-    background: transparent;
-    border: none;
-    color: var(--soft);
-    padding: 0.32rem 0.7rem;
-    font-family: var(--mono);
-    font-size: 10.5px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    cursor: pointer;
-    border-radius: 999px;
-    transition: color 0.25s var(--ease), background 0.25s var(--ease);
-    user-select: none;
-  }
-  .lang-option:hover { color: var(--ink); }
-  .lang-option.active { background: var(--accent); color: var(--on-accent); }
-
-  .menu-toggle {
-    display: none;
-    align-items: center;
-    gap: 0.45rem;
-    background: transparent;
-    border: 1px solid var(--line);
-    color: var(--ink);
-    padding: 0.42rem 0.85rem;
-    border-radius: 999px;
-    cursor: pointer;
-    font-family: var(--mono);
-    font-size: 10.5px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    transition: border-color 0.25s var(--ease), color 0.25s var(--ease), background 0.25s var(--ease);
-  }
-  .menu-toggle:hover { border-color: var(--accent); color: var(--accent); }
-  .menu-toggle i { font-size: 14px; }
-
-  /* ============ MOBILE MENU OVERLAY ============ */
-  .mobile-menu {
-    position: fixed;
-    inset: 0;
-    z-index: 550;
-    background: var(--paper);
-    padding: calc(var(--masthead-h) + 2rem) var(--gutter) 3rem;
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-1.5%);
-    transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), visibility 0s linear 0.35s;
-  }
-  .mobile-menu.open {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-    transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), visibility 0s;
-  }
-  .mobile-menu-index {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    color: var(--mute);
-    border-bottom: 1px solid var(--line-soft);
-    padding-bottom: 0.9rem;
-    margin-bottom: 0.5rem;
-  }
-  .mobile-menu nav a {
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
-    padding: 0.55rem 0;
-    border-bottom: 1px solid var(--line-soft);
-    font-family: var(--serif);
-    font-size: clamp(1.7rem, 6.5vw, 2.6rem);
-    font-weight: 500;
-    color: var(--ink);
-    line-height: 1.15;
-    opacity: 0;
-    transform: translateY(14px);
-    transition: opacity 0.45s var(--ease), transform 0.45s var(--ease), color 0.25s var(--ease);
-  }
-  .mobile-menu.open nav a { opacity: 1; transform: translateY(0); }
-  .mobile-menu.open nav a:nth-child(1) { transition-delay: 0.05s; }
-  .mobile-menu.open nav a:nth-child(2) { transition-delay: 0.09s; }
-  .mobile-menu.open nav a:nth-child(3) { transition-delay: 0.13s; }
-  .mobile-menu.open nav a:nth-child(4) { transition-delay: 0.17s; }
-  .mobile-menu.open nav a:nth-child(5) { transition-delay: 0.21s; }
-  .mobile-menu.open nav a:nth-child(6) { transition-delay: 0.25s; }
-  .mobile-menu.open nav a:nth-child(7) { transition-delay: 0.29s; }
-  .mobile-menu.open nav a:nth-child(8) { transition-delay: 0.33s; }
-  .mobile-menu nav a:hover { color: var(--accent); }
-  .mobile-menu nav a .mm-num {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--accent);
-    letter-spacing: 0.1em;
-  }
-  .mobile-menu-foot {
-    margin-top: auto;
-    padding-top: 2.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.1rem;
-  }
-  .mobile-menu-foot .brand-role {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--soft);
-    line-height: 1.8;
-  }
-  .mobile-menu-foot .mm-contact {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--text);
-  }
-  .mobile-menu-foot .mm-contact a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); transition: color 0.25s var(--ease), text-decoration-color 0.25s var(--ease); }
-  .mobile-menu-foot .mm-contact a:hover { color: var(--accent); text-decoration-color: var(--accent); }
-
-  /* ============ PAGE FRAME ============ */
-  main {
-    max-width: 1560px;
-    margin: 0 auto;
-    padding: 0 var(--gutter);
-  }
-
-  /* ============ HERO ============ */
-  .hero {
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: calc(var(--masthead-h) + 3rem) 0 3.5rem;
-    position: relative;
-  }
-
-  .hero-eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 0.9rem;
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: clamp(1.25rem, 3vh, 2.5rem);
-  }
-  .hero-eyebrow::before {
-    content: '';
-    width: 3rem;
-    height: 1px;
-    background: var(--accent);
-  }
-
-  .hero-name {
-    font-family: var(--serif);
-    font-optical-sizing: auto;
-    font-weight: 400;
-    font-size: clamp(2.9rem, 11.2vw, 10.4rem);
-    line-height: 0.94;
-    letter-spacing: -0.025em;
-    color: var(--ink);
-    margin-left: -0.045em;
-    text-wrap: balance;
-  }
-  .hn-line { display: block; overflow: hidden; padding: 0.06em 0; }
-  .hn-inner { display: inline-block; will-change: transform; }
-  .hn-line:nth-child(2) { margin-top: -0.16em; }
-  .hn-line:nth-child(2) .hn-inner {
-    font-style: italic;
-    font-weight: 300;
-    color: var(--accent);
-    margin-left: clamp(1.5rem, 9vw, 9rem);
-  }
-  .hn-line:nth-child(3) { margin-top: -0.08em; overflow: visible; }
-  .hn-block {
-    background: var(--accent);
-    color: var(--on-accent);
-    padding: 0.02em 0.18em 0.08em;
-    transform: rotate(-1.1deg);
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
-  }
-
-  @keyframes heroRise {
-    from { transform: translateY(112%); }
-    to { transform: translateY(0); }
-  }
-  .hn-line .hn-inner { animation: heroRise 1.1s var(--ease) both; }
-  .hn-line:nth-child(1) .hn-inner { animation-delay: 0.15s; }
-  .hn-line:nth-child(2) .hn-inner { animation-delay: 0.32s; }
-  .hn-line:nth-child(3) .hn-inner { animation-delay: 0.49s; }
-  .hn-block { animation-name: heroRiseBlock; }
-  @keyframes heroRiseBlock {
-    from { transform: translateY(112%) rotate(-1.1deg); }
-    to { transform: translateY(0) rotate(-1.1deg); }
-  }
-
-  @keyframes heroFade {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .hero-eyebrow, .hero-subtitle, .hero-lede, .hero-scrollhint {
-    animation: heroFade 0.9s var(--ease) both;
-  }
-  .hero-eyebrow { animation-delay: 0.05s; }
-  .hero-subtitle { animation-delay: 0.6s; }
-  .hero-lede { animation-delay: 0.72s; }
-  .hero-scrollhint { animation-delay: 0.9s; }
-
-  .hero-meta {
-    display: grid;
-    grid-template-columns: minmax(0, 34ch) minmax(0, 52ch) auto;
-    gap: 2.5rem;
-    align-items: end;
-    margin-top: clamp(2rem, 5vh, 3.75rem);
-  }
-  .hero-subtitle {
-    font-family: var(--mono);
-    font-size: 11.5px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--soft);
-    line-height: 1.9;
-    border-left: 2px solid var(--accent);
-    padding-left: 1.1rem;
-  }
-  .hero-lede {
-    font-family: var(--serif);
-    font-size: clamp(1.05rem, 1.55vw, 1.3rem);
-    font-weight: 400;
-    line-height: 1.55;
-    color: var(--text);
-  }
-  .hero-scrollhint {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--mute);
-    white-space: nowrap;
-    padding-bottom: 0.35rem;
-  }
-  .hero-scrollhint i { color: var(--accent); animation: hintDrop 2.2s var(--ease) infinite; }
-  @keyframes hintDrop {
-    0%, 100% { transform: translateY(0); opacity: 1; }
-    50% { transform: translateY(5px); opacity: 0.55; }
-  }
-
-  /* ============ MARQUEE ============ */
-  .marquee {
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    overflow: hidden;
-    padding: 0.85rem 0;
-    margin: 0 calc(var(--gutter) * -1);
-    background: var(--paper-2);
-  }
-  .marquee-track {
-    display: flex;
-    width: max-content;
-    animation: marq 46s linear infinite;
-  }
-  .marquee:hover .marquee-track { animation-play-state: paused; }
-  .marquee-track span {
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--soft);
-    white-space: nowrap;
-    padding-right: 3.5rem;
-  }
-  .marquee-track span b { color: var(--accent); font-weight: 600; }
-  @keyframes marq {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-
-  /* ============ FILTER BAR ============ */
-  .filter-bar {
-    position: relative;
-    background: rgba(250, 247, 241, 0.94);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line-soft);
-    padding: 0.9rem 0 1rem;
-    margin: 0 calc(var(--gutter) * -1);
-    padding-left: var(--gutter);
-    padding-right: var(--gutter);
-  }
-  .filter-label {
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--mute);
-    margin-bottom: 0.7rem;
-  }
-  .filter-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-  .filter-btn {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.5rem;
-    background: transparent;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    color: var(--text);
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.03em;
-    padding: 0.5rem 0.95rem;
-    cursor: pointer;
-    transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.2s var(--ease);
-  }
-  .filter-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
-  .filter-btn:active { transform: translateY(0); }
-  .filter-btn .filter-count {
-    font-size: 9.5px;
-    font-weight: 700;
-    color: var(--accent);
-    background: var(--accent-soft);
-    border-radius: 999px;
-    padding: 0.1rem 0.45rem;
-    transition: background 0.25s var(--ease), color 0.25s var(--ease);
-  }
-  .filter-btn.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--on-accent);
-  }
-  .filter-btn.active .filter-count { background: rgba(250,247,241,0.18); color: var(--on-accent); }
-
-  /* ============ SECTIONS ============ */
-  .section {
-    display: grid;
-    grid-template-columns: 72px minmax(0, 1fr);
-    gap: clamp(1rem, 3vw, 3rem);
-    padding: clamp(4.5rem, 10vh, 8rem) 0 clamp(3.5rem, 7vh, 6rem);
-    border-bottom: 1px solid var(--line-soft);
-  }
-  .section:last-of-type { border-bottom: none; }
-
-  .sec-rail { position: relative; }
-  .sec-vert {
-    position: sticky;
-    top: calc(var(--masthead-h) + 110px);
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.34em;
-    text-transform: uppercase;
-    color: var(--mute);
-    white-space: nowrap;
-  }
-  .sec-vert b { color: var(--accent); font-weight: 700; }
-
-  .sec-head {
-    display: flex;
-    align-items: flex-end;
-    gap: clamp(1rem, 2.5vw, 2rem);
-    margin-bottom: clamp(2.5rem, 6vh, 4.5rem);
-    position: relative;
-  }
-  .sec-num {
-    font-family: var(--serif);
-    font-style: italic;
-    font-weight: 300;
-    font-size: clamp(4.2rem, 8.5vw, 8rem);
-    line-height: 0.75;
-    color: var(--accent);
-    letter-spacing: -0.04em;
-    flex-shrink: 0;
-    transform: translateY(0.06em);
-  }
-  .sec-title {
-    font-family: var(--serif);
-    font-weight: 500;
-    font-size: clamp(2rem, 4.6vw, 3.9rem);
-    line-height: 1.02;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    padding-bottom: 0.12em;
-  }
-  .sec-rule {
-    flex: 1;
-    height: 1px;
-    background: var(--line);
-    margin-bottom: 0.55em;
-    min-width: 2rem;
-  }
-
-  /* Shared content atoms */
-  .content-list { list-style: none; }
-  .content-list li {
-    position: relative;
-    padding-left: 1.5rem;
-    margin-bottom: 0.65rem;
-    font-size: 0.98rem;
-    color: var(--text);
-    line-height: 1.7;
-  }
-  .content-list li::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 0.72em;
-    width: 0.55rem; height: 2px;
-    background: var(--accent);
-  }
-  .content-list strong, .block-text strong, p strong { color: var(--ink); font-weight: 600; }
-
-  .tech-badge {
-    display: inline-block;
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    color: var(--soft);
-    border: 1px solid var(--line-soft);
-    background: var(--paper-2);
-    padding: 0.28rem 0.6rem;
-    border-radius: 3px;
-    transition: border-color 0.25s var(--ease), color 0.25s var(--ease);
-  }
-  .tech-badge:hover { border-color: var(--accent); color: var(--accent); }
-
-  .entry-date {
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    color: var(--mute);
-    white-space: nowrap;
-  }
-  .entry-org {
-    font-family: var(--mono);
-    font-size: 11.5px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    color: var(--accent);
-    margin-top: 0.3rem;
-  }
-
-  /* Text link with arrow */
-  .t-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-family: var(--mono);
-    font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--accent);
-    text-decoration: underline;
-    text-decoration-color: rgba(14,107,92,0.35);
-    text-underline-offset: 4px;
-    padding: 0.35rem 0.1rem;
-    transition: color 0.25s var(--ease), text-decoration-color 0.25s var(--ease);
-  }
-  .t-link i { transition: transform 0.25s var(--ease); font-size: 13px; }
-  .t-link:hover { color: var(--accent-deep); text-decoration-color: var(--accent-deep); }
-  .t-link:hover i { transform: translate(2px, -2px); }
-
-  /* Reveal on scroll — transform/opacity only */
-  .reveal {
-    opacity: 0;
-    transform: translateY(26px);
-    transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
-  }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-  .is-filtered-out { display: none !important; }
-
-  /* ============ 01 PERFIL ============ */
-  .profile-lead {
-    font-family: var(--serif);
-    font-size: clamp(1.45rem, 2.7vw, 2.35rem);
-    font-weight: 400;
-    line-height: 1.35;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-    max-width: 26em;
-    margin-bottom: 3rem;
-    transition: opacity 0.3s var(--ease);
-  }
-  .profile-lead::first-letter { color: var(--accent); }
-  .profile-cols {
-    display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    gap: clamp(2rem, 5vw, 5rem);
-    align-items: start;
-  }
-  .profile-text {
-    font-size: 0.95rem;
-    font-family: var(--mono);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--mute);
-    margin-bottom: 1.4rem;
-  }
-  .profile-tail {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
-    line-height: 1.6;
-    color: var(--soft);
-    border-left: 3px solid var(--accent);
-    padding-left: 1.5rem;
-  }
-
-  /* ============ 02 EXPERIENCIA ============ */
-  .exp-list { display: flex; flex-direction: column; }
-  .exp-entry {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.5rem 2.5rem;
-    padding: 2.2rem 0;
-    border-top: 1px solid var(--line-soft);
-    position: relative;
-  }
-  .exp-entry::before {
-    content: '';
-    position: absolute;
-    left: calc(var(--gutter) * -0.5);
-    top: 2.2rem; bottom: 2.2rem;
-    width: 3px;
-    background: var(--accent);
-    transform: scaleY(0);
-    transform-origin: top;
-    transition: transform 0.35s var(--ease);
-  }
-  .exp-entry:hover::before { transform: scaleY(1); }
-  .exp-entry:first-child { border-top: 1px solid var(--line); }
-  .exp-title {
-    font-family: var(--serif);
-    font-weight: 500;
-    font-size: clamp(1.35rem, 2.4vw, 1.9rem);
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-    transition: color 0.25s var(--ease);
-  }
-  .exp-entry:hover .exp-title { color: var(--accent); }
-  .exp-entry .entry-date { grid-row: 1; grid-column: 2; padding-top: 0.45rem; }
-  .exp-entry .entry-org { grid-column: 1; }
-  .exp-entry .content-list { grid-column: 1 / -1; margin-top: 1.1rem; max-width: 68ch; }
-
-  /* ============ 03 FORMACIÓN ============ */
-  .edu-entry {
-    display: grid;
-    grid-template-columns: clamp(3.2rem, 6vw, 5.5rem) minmax(0, 1fr);
-    gap: clamp(1.25rem, 3vw, 2.75rem);
-    padding: 2.4rem 0;
-    border-top: 1px solid var(--line-soft);
-  }
-  .edu-entry:first-child { border-top: 1px solid var(--line); }
-  .edu-numeral {
-    font-family: var(--serif);
-    font-style: italic;
-    font-weight: 300;
-    font-size: clamp(2.2rem, 4.5vw, 3.6rem);
-    line-height: 1;
-    color: var(--accent);
-  }
-  .edu-head {
-    display: flex;
-    align-items: baseline;
-    gap: 1.25rem;
-    flex-wrap: wrap;
-  }
-  .edu-title {
-    font-family: var(--serif);
-    font-weight: 500;
-    font-size: clamp(1.3rem, 2.3vw, 1.85rem);
-    line-height: 1.15;
-    color: var(--ink);
-  }
-  .edu-leader { flex: 1; border-bottom: 1px dotted var(--line); min-width: 2rem; transform: translateY(-0.35em); }
-  .edu-entry .entry-org { margin-top: 0.5rem; }
-  .edu-entry .content-list { margin-top: 1rem; max-width: 72ch; }
-
-  /* ============ 04 CERTIFICACIONES — flat ink panel ============ */
-  .section-ink { display: block; }
-  .ink-panel {
-    background: var(--accent);
-    color: var(--on-accent);
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
-    padding: clamp(3.5rem, 8vh, 6.5rem) max(var(--gutter), calc((100vw - 1560px) / 2 + var(--gutter)));
-    position: relative;
-    overflow: hidden;
-  }
-  .ink-panel-ghost {
-    position: absolute;
-    top: -0.18em;
-    right: 0.02em;
-    font-family: var(--serif);
-    font-style: italic;
-    font-weight: 300;
-    font-size: clamp(11rem, 26vw, 24rem);
-    line-height: 1;
-    color: var(--accent-deep);
-    pointer-events: none;
-    user-select: none;
-  }
-  .ink-panel .sec-kicker {
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: rgba(250, 247, 241, 0.85);
-    margin-bottom: 1rem;
-  }
-  .ink-panel .sec-title { color: var(--on-accent); max-width: 14em; position: relative; }
-  .certs-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1px;
-    background: rgba(250, 247, 241, 0.28);
-    border: 1px solid rgba(250, 247, 241, 0.28);
-    margin-top: clamp(2.5rem, 5vh, 4rem);
-    position: relative;
-  }
-  .cert-card {
-    background: var(--accent);
-    padding: clamp(1.5rem, 2.6vw, 2.4rem);
-    display: flex;
-    flex-direction: column;
-    gap: 0.8rem;
-    transition: background 0.3s var(--ease);
-  }
-  .cert-card:hover { background: var(--accent-deep); }
-  .cert-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .cert-platform {
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: rgba(250, 247, 241, 0.85);
-  }
-  .cert-title {
-    font-family: var(--serif);
-    font-weight: 500;
-    font-size: clamp(1.25rem, 2vw, 1.65rem);
-    line-height: 1.2;
-    color: var(--on-accent);
-  }
-  .cert-desc {
-    font-size: 0.92rem;
-    line-height: 1.65;
-    color: rgba(250, 247, 241, 0.88);
-    max-width: 58ch;
-  }
-  .cert-desc strong { color: var(--on-accent); font-weight: 600; }
-  .cert-card .t-link {
-    color: var(--on-accent);
-    text-decoration-color: rgba(250, 247, 241, 0.45);
-    margin-top: auto;
-    padding-top: 0.6rem;
-  }
-  .cert-card .t-link:hover { color: var(--paper-3); text-decoration-color: var(--paper-3); }
-  .cert-card .t-link:focus-visible { outline-color: var(--on-accent); }
-
-  /* ============ 05 PROYECTOS ============ */
-  .proj-list { display: flex; flex-direction: column; }
-  .proj-entry {
-    display: grid;
-    grid-template-columns: clamp(3.4rem, 6vw, 6rem) minmax(0, 1fr);
-    gap: clamp(1.25rem, 3vw, 3rem);
-    padding: 2.6rem 0;
-    border-top: 1px solid var(--line-soft);
-  }
-  .proj-entry:first-child { border-top: 1px solid var(--line); }
-  .proj-num {
-    font-family: var(--serif);
-    font-style: italic;
-    font-weight: 300;
-    font-size: clamp(2rem, 4.2vw, 3.4rem);
-    line-height: 0.9;
-    color: var(--accent);
-    transition: transform 0.35s var(--ease);
-  }
-  .proj-entry:hover .proj-num { transform: translateX(6px) rotate(-4deg); }
-  .proj-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-  }
-  .proj-title {
-    font-family: var(--serif);
-    font-weight: 500;
-    font-size: clamp(1.5rem, 3vw, 2.35rem);
-    line-height: 1.1;
-    letter-spacing: -0.015em;
-    color: var(--ink);
-    transition: font-style 0.2s;
-  }
-  .proj-entry:hover .proj-title { font-style: italic; }
-  .proj-tag {
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--mute);
-    border: 1px solid var(--line-soft);
-    padding: 0.3rem 0.7rem;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-  .proj-stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-top: 1rem;
-  }
-  .proj-entry .content-list { margin-top: 1.1rem; max-width: 72ch; }
-  .proj-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem 1.6rem;
-    margin-top: 1.35rem;
-    padding-top: 1.1rem;
-    border-top: 1px dashed var(--line-soft);
-  }
-
-  /* ============ 06 RECONOCIMIENTOS + CURSOS ============ */
-  .award-entry {
-    display: grid;
-    grid-template-columns: clamp(5.5rem, 9vw, 8.5rem) minmax(0, 1fr);
-    gap: clamp(1.25rem, 3vw, 2.75rem);
-    padding: 2.1rem 0;
-    border-top: 1px solid var(--line-soft);
-  }
-  .award-entry:first-child { border-top: 1px solid var(--line); }
-  .award-date {
-    font-family: var(--serif);
-    font-style: italic;
-    font-weight: 400;
-    font-size: clamp(1.25rem, 2.2vw, 1.75rem);
-    line-height: 1.15;
-    color: var(--accent);
-  }
-  .award-title {
-    font-family: var(--serif);
-    font-weight: 500;
-    font-size: clamp(1.2rem, 2.1vw, 1.6rem);
-    line-height: 1.2;
-    color: var(--ink);
-  }
-  .award-org {
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    color: var(--mute);
-    margin-top: 0.35rem;
-  }
-  .award-desc { margin-top: 0.75rem; font-size: 0.96rem; color: var(--text); max-width: 70ch; line-height: 1.7; }
-
-  .courses-heading {
-    display: flex;
-    align-items: baseline;
-    gap: 1.25rem;
-    font-family: var(--serif);
-    font-style: italic;
-    font-weight: 400;
-    font-size: clamp(1.5rem, 2.8vw, 2.2rem);
-    color: var(--ink);
-    margin: clamp(3rem, 7vh, 5rem) 0 1.75rem;
-  }
-  .courses-heading::after { content: ''; flex: 1; height: 1px; background: var(--line); transform: translateY(-0.3em); }
-
-  .courses-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1px;
-    background: var(--line-soft);
-    border: 1px solid var(--line-soft);
-  }
-  .course-card {
-    background: var(--paper);
-    padding: 1.4rem 1.5rem 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    transition: background 0.3s var(--ease);
-  }
-  .course-card:hover { background: var(--paper-2); }
-  .course-idx {
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    color: var(--accent);
-  }
-  .course-title {
-    font-family: var(--serif);
-    font-weight: 500;
-    font-size: 1.12rem;
-    line-height: 1.25;
-    color: var(--ink);
-  }
-  .course-meta {
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    color: var(--mute);
-  }
-  .course-desc { font-size: 0.85rem; line-height: 1.6; color: var(--soft); margin-top: 0.25rem; }
-
-  /* ============ 07 HABILIDADES ============ */
-  .skill-row {
-    display: grid;
-    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
-    gap: 1rem clamp(1.5rem, 4vw, 4rem);
-    padding: 1.9rem 0;
-    border-top: 1px solid var(--line-soft);
-    align-items: baseline;
-  }
-  .skill-row:first-child { border-top: 1px solid var(--line); }
-  .skill-label {
-    font-family: var(--serif);
-    font-style: italic;
-    font-weight: 500;
-    font-size: clamp(1.15rem, 2vw, 1.5rem);
-    color: var(--ink);
-    transition: color 0.25s var(--ease), transform 0.3s var(--ease);
-  }
-  .skill-row:hover .skill-label { color: var(--accent); transform: translateX(6px); }
-  .skill-value { font-size: 0.97rem; line-height: 1.75; color: var(--text); max-width: 72ch; }
-
-  /* ============ 08 ADICIONAL ============ */
-  .add-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(2rem, 5vw, 5rem);
-  }
-  .add-label {
-    font-family: var(--serif);
-    font-weight: 500;
-    font-size: clamp(1.6rem, 3vw, 2.4rem);
-    line-height: 1.1;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-    margin-bottom: 1.25rem;
-  }
-  .add-label::before {
-    content: '';
-    display: block;
-    width: 2.75rem;
-    height: 3px;
-    background: var(--accent);
-    margin-bottom: 1.1rem;
-  }
-  .add-text { font-size: 0.99rem; line-height: 1.8; color: var(--text); max-width: 56ch; }
-
-  /* ============ FOOTER / CONTACTO ============ */
-  .site-footer {
-    max-width: 1560px;
-    margin: 0 auto;
-    padding: clamp(4rem, 9vh, 7rem) var(--gutter) 3rem;
-  }
-  .footer-contact-title {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(2.6rem, 7vw, 6rem);
-    line-height: 0.98;
-    letter-spacing: -0.025em;
-    color: var(--ink);
-    margin-bottom: clamp(2.5rem, 6vh, 4rem);
-  }
-  .footer-contact-title em { font-style: italic; color: var(--accent); }
-  .footer-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 2rem;
-    border-top: 1px solid var(--line);
-    padding-top: 2.25rem;
-  }
-  .f-label {
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--mute);
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    margin-bottom: 0.6rem;
-  }
-  .f-label i { color: var(--accent); font-size: 14px; }
-  .f-value { font-size: 0.98rem; color: var(--ink); line-height: 1.6; word-break: break-word; }
-  .f-value a {
-    text-decoration: underline;
-    text-decoration-color: var(--line);
-    text-underline-offset: 3px;
-    transition: color 0.25s var(--ease), text-decoration-color 0.25s var(--ease);
-  }
-  .f-value a:hover { color: var(--accent); text-decoration-color: var(--accent); }
-
-  .copy-email-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: transparent;
-    border: 1px solid var(--line);
-    color: var(--ink);
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 0.55rem 1.05rem;
-    border-radius: 999px;
-    cursor: pointer;
-    margin-top: 0.75rem;
-    transition: border-color 0.25s var(--ease), color 0.25s var(--ease), background 0.25s var(--ease), transform 0.2s var(--ease);
-  }
-  .copy-email-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
-  .copy-email-btn.copied { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-
-  .footer-social {
-    display: flex;
-    gap: 0.75rem;
-    margin-top: 0.4rem;
-  }
-  .footer-social a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px; height: 44px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    color: var(--ink);
-    font-size: 18px;
-    transition: border-color 0.25s var(--ease), color 0.25s var(--ease), background 0.25s var(--ease), transform 0.25s var(--ease);
-  }
-  .footer-social a:hover { border-color: var(--accent); background: var(--accent); color: var(--on-accent); transform: translateY(-2px); }
-
-  .footer-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0.75rem 2rem;
-    border-top: 1px solid var(--line-soft);
-    margin-top: 3.5rem;
-    padding-top: 1.5rem;
-    font-family: var(--mono);
-    font-size: 10.5px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--mute);
-  }
-
-  /* ============ RESPONSIVE ============ */
-  @media (max-width: 1560px) {
-    .mast-nav { display: none; }
-    .menu-toggle { display: inline-flex; }
-  }
-
-  @media (max-width: 1080px) {
-    .section { grid-template-columns: 1fr; }
-    .sec-rail { display: none; }
-    .hero-meta { grid-template-columns: 1fr; gap: 1.75rem; align-items: start; }
-    .hero-scrollhint { display: none; }
-    .profile-cols { grid-template-columns: 1fr; }
-    .courses-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-
-  @media (max-width: 700px) {
-    .certs-grid { grid-template-columns: 1fr; }
-    .cert-card:last-child:nth-child(odd) { grid-column: auto; }
-    .courses-grid { grid-template-columns: 1fr; }
-    .add-grid { grid-template-columns: 1fr; }
-    .skill-row { grid-template-columns: 1fr; gap: 0.6rem; }
-    .exp-entry { grid-template-columns: 1fr; }
-    .exp-entry .entry-date { grid-row: auto; grid-column: 1; padding-top: 0; order: -1; }
-    .filter-buttons { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.35rem; scrollbar-width: none; }
-    .filter-buttons::-webkit-scrollbar { display: none; }
-    .filter-btn { flex-shrink: 0; }
-    .footer-grid { grid-template-columns: 1fr; gap: 1.75rem; }
-    .brand-tag { display: none; }
-    .hn-line:nth-child(2) .hn-inner { margin-left: 0.6rem; }
-    .masthead { gap: 0.75rem; }
-    .mast-tools { gap: 0.5rem; }
-    #txt-menu-toggle { display: none; }
-    .menu-toggle { min-height: 44px; padding: 0.42rem 0.7rem; }
-    .lang-option { min-height: 44px; display: inline-flex; align-items: center; padding: 0.32rem 0.85rem; }
-    .filter-btn { min-height: 44px; align-items: center; }
-    .t-link { padding: 0.75rem 0.1rem; }
-    .filter-bar::after {
-      content: '';
-      position: absolute;
-      top: 0; right: 0; bottom: 0;
-      width: 2.75rem;
-      background: linear-gradient(to right, rgba(250, 247, 241, 0), rgba(250, 247, 241, 0.96));
-      pointer-events: none;
-    }
-  }
-
-  /* Pause marquee on touch devices (no hover available) */
-  @media (hover: none) {
-    .marquee-track { animation-play-state: paused; }
-  }
-
-  /* ============ REDUCED MOTION ============ */
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
-    .marquee-track { animation: none; transform: none; }
-    .hn-line .hn-inner { animation: none; transform: none; }
-    .hn-line .hn-inner.hn-block { transform: rotate(-1.1deg); }
-    .reveal { opacity: 1; transform: none; }
-    .hero-scrollhint i { animation: none; }
-  }
-</style>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="./styles/main.css">
 </head>
 <body>
+  <div class="film-grain" aria-hidden="true"></div>
+  <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
 
-  <div class="grain" aria-hidden="true"></div>
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-
-  <a href="#main-content" class="skip-link" id="txt-skip-link">Saltar al contenido principal</a>
-
-  <noscript>
-    <style>.reveal { opacity: 1 !important; transform: none !important; }</style>
-    <p style="max-width: 42rem; margin: 8rem auto; padding: 0 1.5rem; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.8; color: #35302A;">
-      Este portafolio necesita JavaScript para mostrar su contenido. / This portfolio requires JavaScript to display its content.<br>
-      Contacto / Contact: <a href="mailto:Maximilianogaetepizza@gmail.com" style="text-decoration: underline;">Maximilianogaetepizza@gmail.com</a>
-    </p>
-  </noscript>
-
-  <!-- MASTHEAD -->
-  <header class="masthead">
-    <a class="brand" href="#top" aria-label="Maximiliano Gaete — Inicio">
-      <span class="brand-mark">Maximiliano <em>Gaete</em></span>
-      <span class="brand-tag">CV · 2026</span>
-    </a>
-
-    <nav class="mast-nav" id="mast-nav" aria-label="Índice">
-      <a href="#perfil" data-navkey="perfil">Perfil Profesional</a>
-      <a href="#experiencia" data-navkey="experiencia">Experiencia</a>
-      <a href="#formacion" data-navkey="formacion">Formación Académica</a>
-      <a href="#certificaciones" data-navkey="certificaciones">Certificaciones</a>
-      <a href="#proyectos" data-navkey="proyectos">Proyectos Destacados</a>
-      <a href="#reconocimientos" data-navkey="reconocimientos">Reconocimientos</a>
-      <a href="#habilidades" data-navkey="habilidades">Tech Stack &amp; Skills</a>
-      <a href="#adicional" data-navkey="adicional">Información</a>
-    </nav>
-
-    <div class="mast-tools">
-      <div class="lang-switcher-container" role="group" aria-label="Idioma / Language">
-        <button class="lang-option active" data-lang="es" aria-pressed="true">ES</button>
-        <button class="lang-option" data-lang="en" aria-pressed="false">EN</button>
+  <!-- ==================== 1. UMBRAL / PUERTA SECRETA ==================== -->
+  <section id="threshold-view" class="threshold-view" aria-labelledby="threshold-title">
+    <div class="threshold-card" id="threshold-card">
+      <div class="threshold-seal-wrap">
+        <img src="./assets/art/gate-seal.jpg" alt="Sello botanico plateado de polilla lunar y helechos sobre fondo oscuro">
       </div>
-      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
-        <i class="ph ph-list" aria-hidden="true"></i> <span id="txt-menu-toggle">Menú</span>
-      </button>
+      <h1 id="threshold-title" class="threshold-title">Nosotros</h1>
+      <p id="threshold-hint" class="threshold-hint">Cargando la cerradura del herbario...</p>
+
+      <form id="threshold-form" class="threshold-form" novalidate>
+        <div class="field">
+          <label for="gate-key-input">Palabra clave secreta</label>
+          <div class="gate-input-row">
+            <input
+              id="gate-key-input"
+              class="input"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Escribe nuestra llave"
+              required
+            >
+            <button
+              type="button"
+              id="gate-toggle-vis"
+              class="gate-toggle-vis"
+              aria-label="Mostrar u ocultar llave"
+              aria-pressed="false"
+            >
+              <i class="ph ph-eye" aria-hidden="true"></i>
+            </button>
+          </div>
+          <p id="gate-error" class="field-error" role="alert" aria-live="assertive"></p>
+        </div>
+        <button type="submit" id="gate-submit" class="btn btn-primary">
+          <i class="ph ph-key" aria-hidden="true"></i>
+          <span>Abrir el herbario</span>
+        </button>
+      </form>
+
+      <p class="threshold-foot">Archivo cifrado con AES-256 en tu navegador</p>
     </div>
-  </header>
+  </section>
 
-  <!-- MOBILE MENU OVERLAY -->
-  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-    <div class="mobile-menu-index" id="txt-ui-index">Índice</div>
-    <nav aria-label="Índice móvil" id="mobile-nav">
-      <a href="#perfil" data-navkey="perfil"><span class="mm-num">01</span>Perfil Profesional</a>
-      <a href="#experiencia" data-navkey="experiencia"><span class="mm-num">02</span>Experiencia</a>
-      <a href="#formacion" data-navkey="formacion"><span class="mm-num">03</span>Formación Académica</a>
-      <a href="#certificaciones" data-navkey="certificaciones"><span class="mm-num">04</span>Certificaciones</a>
-      <a href="#proyectos" data-navkey="proyectos"><span class="mm-num">05</span>Proyectos Destacados</a>
-      <a href="#reconocimientos" data-navkey="reconocimientos"><span class="mm-num">06</span>Reconocimientos</a>
-      <a href="#habilidades" data-navkey="habilidades"><span class="mm-num">07</span>Tech Stack &amp; Skills</a>
-      <a href="#adicional" data-navkey="adicional"><span class="mm-num">08</span>Información</a>
-    </nav>
-    <div class="mobile-menu-foot">
-      <div class="brand-role" id="txt-brand-role">Ingeniero Civil Biomédico<br>Fundador, CEO &amp; CTO — FlussoMed</div>
-      <div class="mm-contact">
-        <a href="mailto:Maximilianogaetepizza@gmail.com">Maximilianogaetepizza@gmail.com</a>
-        <a href="tel:+56936703492">+56 9 3670 3492</a>
-      </div>
-    </div>
-  </div>
+  <!-- ==================== 2. BIBLIOTECA DIGITAL ==================== -->
+  <div id="library-view" class="library-view" hidden>
+    <header class="masthead">
+      <div class="masthead-inner">
+        <a href="#top" class="brand" aria-label="Inicio de Nosotros">
+          <span class="brand-wordmark" id="brand-title">Nosotros</span>
+          <span class="brand-for" id="brand-for"></span>
+        </a>
 
-  <main id="main-content">
+        <div class="mast-controls">
+          <button
+            type="button"
+            id="btn-ambient"
+            class="btn btn-subtle btn-sm btn-ambient"
+            aria-pressed="false"
+            aria-label="Activar sonido ambiental nocturno"
+          >
+            <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="mast-btn-label" id="btn-ambient-label">Ambiente</span>
+          </button>
 
-    <!-- HERO -->
-    <header class="hero" id="top">
-      <p class="hero-eyebrow" id="txt-hero-eyebrow">Portafolio Profesional</p>
-      <h1 class="hero-name" aria-label="Maximiliano Antonio Gaete Pizarro">
-        <span class="hn-line" aria-hidden="true"><span class="hn-inner">Maximiliano</span></span>
-        <span class="hn-line" aria-hidden="true"><span class="hn-inner">Antonio</span></span>
-        <span class="hn-line" aria-hidden="true"><span class="hn-inner hn-block">Gaete&nbsp;Pizarro</span></span>
-      </h1>
-      <div class="hero-meta">
-        <p class="hero-subtitle" id="txt-hero-subtitle">Ingeniero Civil Biomédico · Fundador, CEO & CTO de FlussoMed · Técnico en Electrónica Industrial</p>
-        <p class="hero-lede" id="txt-hero-lede">Especializado en la intersección entre ingeniería avanzada, arquitectura de software y salud, con experiencia práctica en el análisis de neuroimágenes funcionales, fabricación digital y despliegue de sistemas biomédicos inteligentes.</p>
-        <span class="hero-scrollhint" id="txt-ui-scroll"><i class="ph ph-arrow-down" aria-hidden="true"></i> Desplázate</span>
+          <button
+            type="button"
+            id="btn-particles"
+            class="btn btn-subtle btn-sm"
+            aria-label="Pausar esporas flotantes"
+          >
+            <i class="ph ph-sparkle" aria-hidden="true"></i>
+            <span class="mast-btn-label" id="btn-particles-label">Pausar esporas</span>
+          </button>
+
+          <button type="button" id="btn-creator" class="btn btn-ghost btn-sm">
+            <i class="ph ph-feather" aria-hidden="true"></i>
+            <span class="mast-btn-label">Modo Creador</span>
+            <span id="dirty-badge" class="dirty-badge" hidden>Sin subir</span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-lock"
+            class="btn btn-subtle btn-sm btn-icon-only"
+            aria-label="Cerrar llave y bloquear archivo"
+            title="Cerrar llave"
+          >
+            <i class="ph ph-lock-key" aria-hidden="true"></i>
+          </button>
+        </div>
       </div>
     </header>
 
-    <!-- MARQUESINA DE ESPECIALIDADES -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track" id="marquee-track">
-        <span>fMRI <b>·</b> dTI <b>·</b> DSP <b>·</b> Go <b>·</b> HL7 FHIR <b>·</b> FastAPI <b>·</b> CAD/CAM <b>·</b> CNC <b>·</b> Machine Learning <b>·</b> ECG <b>·</b> EMG <b>·</b> ETL <b>·</b> IoMT <b>·</b> PCB <b>·</b> REST API <b>·</b> PID <b>·</b> OpenCV <b>·</b> FabLab <b>·</b>&nbsp;</span>
-        <span>fMRI <b>·</b> dTI <b>·</b> DSP <b>·</b> Go <b>·</b> HL7 FHIR <b>·</b> FastAPI <b>·</b> CAD/CAM <b>·</b> CNC <b>·</b> Machine Learning <b>·</b> ECG <b>·</b> EMG <b>·</b> ETL <b>·</b> IoMT <b>·</b> PCB <b>·</b> REST API <b>·</b> PID <b>·</b> OpenCV <b>·</b> FabLab <b>·</b>&nbsp;</span>
-      </div>
-    </div>
-
-    <!-- FILTROS DE PERFIL MULTI-SELECCIÓN -->
-    <div class="filter-bar">
-      <p class="filter-label" id="txt-filter-label">Filtrar CV (Selecciona uno o varios perfiles en simultáneo):</p>
-      <div class="filter-buttons" role="group" aria-label="Filtros de perfil profesional" id="filter-buttons-container">
-        <!-- Generados dinámicamente -->
-      </div>
-    </div>
-
-    <!-- 01 · PERFIL -->
-    <section id="perfil" class="section" aria-labelledby="perfil-title">
-      <div class="sec-rail" aria-hidden="true">
-        <span class="sec-vert"><b>01 /</b>&nbsp;<span data-rail="perfil">Perfil Profesional</span></span>
-      </div>
-      <div class="sec-body">
-        <div class="sec-head">
-          <span class="sec-num" aria-hidden="true">01</span>
-          <h2 class="sec-title" id="perfil-title">Perfil Profesional</h2>
-          <span class="sec-rule" aria-hidden="true"></span>
-        </div>
-        <p class="profile-lead" id="txt-profile-lead"><!-- Inyectado dinámicamente --></p>
-        <div class="profile-cols">
-          <div>
-            <p class="profile-text" id="txt-profile-text">Especializado en el diseño e implementación de tecnologías sanitarias críticas, demostrando capacidades avanzadas en:</p>
-            <ul class="content-list" id="txt-profile-list"><!-- Inyectado dinámicamente --></ul>
+    <main id="top">
+      <!-- HERO ASIMETRICO (Unico eyebrow de la pagina) -->
+      <section class="hero" aria-labelledby="hero-headline">
+        <div class="hero-copy">
+          <p id="hero-eyebrow" class="hero-eyebrow">HERBARIO NOCTURNO · ARCHIVO VIVO</p>
+          <h1 id="hero-headline" class="hero-headline" tabindex="-1">
+            Para que lo nuestro <em>perdure</em>, siempre va a estar en la <em>nube</em>.
+          </h1>
+          <p id="hero-subtext" class="hero-subtext">
+            Un jardin oculto donde guardo tus retratos, nuestras cartas, poemas y voces para abrirlos uno por uno.
+          </p>
+          <div class="hero-actions">
+            <a href="#herbario" class="btn btn-primary">
+              <i class="ph ph-book-open-text" aria-hidden="true"></i>
+              <span>Explorar herbario</span>
+            </a>
+            <button type="button" id="btn-random-memory" class="btn btn-ghost">
+              <i class="ph ph-shuffle" aria-hidden="true"></i>
+              <span>Abrir al azar</span>
+            </button>
           </div>
-          <p class="profile-tail" id="txt-profile-tail">Enfoque proactivo orientado al desarrollo de sistemas bioingenieriles con alta escalabilidad, optimización algorítmica y un profundo impacto social en la asistencia clínica y de investigación.</p>
         </div>
-      </div>
-    </section>
 
-    <!-- 02 · EXPERIENCIA -->
-    <section id="experiencia" class="section" aria-labelledby="exp-title">
-      <div class="sec-rail" aria-hidden="true">
-        <span class="sec-vert"><b>02 /</b>&nbsp;<span data-rail="experiencia">Experiencia</span></span>
-      </div>
-      <div class="sec-body">
-        <div class="sec-head">
-          <span class="sec-num" aria-hidden="true">02</span>
-          <h2 class="sec-title" id="exp-title">Experiencia Laboral</h2>
-          <span class="sec-rule" aria-hidden="true"></span>
+        <div class="hero-plate-wrap">
+          <div class="hero-plate-frame">
+            <img
+              src="./assets/art/hero-botanical.jpg"
+              alt="Lamina botanica nocturna de flor lunar en plata vieja y terciopelo oscuro"
+            >
+          </div>
         </div>
-        <div class="exp-list" id="experiencia-container"><!-- Inyectado dinámicamente --></div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 03 · FORMACIÓN -->
-    <section id="formacion" class="section" aria-labelledby="form-title">
-      <div class="sec-rail" aria-hidden="true">
-        <span class="sec-vert"><b>03 /</b>&nbsp;<span data-rail="formacion">Formación Académica</span></span>
-      </div>
-      <div class="sec-body">
-        <div class="sec-head">
-          <span class="sec-num" aria-hidden="true">03</span>
-          <h2 class="sec-title" id="form-title">Formación Académica</h2>
-          <span class="sec-rule" aria-hidden="true"></span>
+      <!-- REGISTRO CRONOMETRICO Y FASE LUNAR -->
+      <section class="ledger-strip" aria-label="Tiempo juntos y fase lunar">
+        <div class="ledger-inner">
+          <div class="ledger-cell">
+            <span class="ledger-label">Tiempo tejido juntos</span>
+            <p id="chrono-readout" class="chrono-readout" aria-live="off">0d 00h 00m 00s</p>
+            <p id="chrono-note" class="chrono-note"></p>
+          </div>
+
+          <div class="ledger-cell">
+            <span class="ledger-label">Luna de esta noche</span>
+            <div class="lunar-row">
+              <span class="moon-disc" aria-hidden="true">
+                <span id="moon-disc-lit" class="moon-disc-lit"></span>
+              </span>
+              <div>
+                <p id="lunar-name" class="lunar-name">Luna creciente</p>
+                <p id="lunar-illum" class="lunar-illum">Iluminacion 50%</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="ledger-cell">
+            <span class="ledger-label">Piezas custodiadas</span>
+            <p id="tally-num" class="tally-num">0</p>
+            <p class="chrono-note">En esta biblioteca viva</p>
+          </div>
         </div>
-        <div id="formacion-container"><!-- Inyectado dinámicamente --></div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 04 · CERTIFICACIONES (panel de tinta plana a sangre completa) -->
-    <section id="certificaciones" class="section section-ink" aria-labelledby="cert-title">
-      <div class="ink-panel">
-        <span class="ink-panel-ghost" aria-hidden="true">04</span>
-        <p class="sec-kicker" aria-hidden="true">04 — <span data-rail="certificaciones">Certificaciones</span></p>
-        <h2 class="sec-title" id="cert-title">Certificaciones Profesionales</h2>
-        <div class="certs-grid" id="certificaciones-container"><!-- Inyectado dinámicamente --></div>
-      </div>
-    </section>
-
-    <!-- 05 · PROYECTOS -->
-    <section id="proyectos" class="section" aria-labelledby="proj-title">
-      <div class="sec-rail" aria-hidden="true">
-        <span class="sec-vert"><b>05 /</b>&nbsp;<span data-rail="proyectos">Proyectos Destacados</span></span>
-      </div>
-      <div class="sec-body">
-        <div class="sec-head">
-          <span class="sec-num" aria-hidden="true">05</span>
-          <h2 class="sec-title" id="proj-title">Proyectos Destacados</h2>
-          <span class="sec-rule" aria-hidden="true"></span>
+      <!-- ARCHIVO / HERBARIO DE RECUERDOS -->
+      <section id="herbario" class="archive-section" aria-labelledby="archive-title">
+        <div class="archive-header">
+          <h2 id="archive-title" class="archive-title">El Herbario de Nuestra Historia</h2>
+          <p class="archive-desc">
+            Cada pieza permanece sellada hasta que decides entrar. Recorrelas a tu ritmo, una por una.
+          </p>
         </div>
-        <div class="proj-list" id="proyectos-container"><!-- Inyectado dinámicamente --></div>
-      </div>
-    </section>
 
-    <!-- 06 · RECONOCIMIENTOS Y CURSOS -->
-    <section id="reconocimientos" class="section" aria-labelledby="rec-title">
-      <div class="sec-rail" aria-hidden="true">
-        <span class="sec-vert"><b>06 /</b>&nbsp;<span data-rail="reconocimientos">Reconocimientos</span></span>
-      </div>
-      <div class="sec-body">
-        <div class="sec-head">
-          <span class="sec-num" aria-hidden="true">06</span>
-          <h2 class="sec-title" id="rec-title">Reconocimientos y Constancias</h2>
-          <span class="sec-rule" aria-hidden="true"></span>
+        <div class="archive-toolbar">
+          <div id="filter-strip" class="filter-strip" role="group" aria-label="Filtrar recuerdos por categoria"></div>
+          <div class="toolbar-right">
+            <button type="button" id="btn-only-favs" class="btn btn-subtle btn-sm" aria-pressed="false">
+              <i class="ph ph-heart" aria-hidden="true"></i>
+              <span>Guardados</span>
+            </button>
+            <button type="button" id="btn-sort" class="btn btn-subtle btn-sm">
+              <i class="ph ph-arrows-down-up" aria-hidden="true"></i>
+              <span id="btn-sort-label">Mas recientes</span>
+            </button>
+          </div>
         </div>
-        <div id="reconocimientos-container"><!-- Inyectado dinámicamente --></div>
 
-        <h3 class="courses-heading" id="courses-title">Cursos de Especialización y Actualización</h3>
-        <div class="courses-grid" id="courses-container"><!-- Inyectado dinámicamente --></div>
-      </div>
-    </section>
+        <div id="specimen-grid" class="specimen-grid" aria-live="polite"></div>
+      </section>
+    </main>
 
-    <!-- 07 · HABILIDADES -->
-    <section id="habilidades" class="section" aria-labelledby="skills-title">
-      <div class="sec-rail" aria-hidden="true">
-        <span class="sec-vert"><b>07 /</b>&nbsp;<span data-rail="habilidades">Tech Stack &amp; Skills</span></span>
+    <footer class="colophon">
+      <div class="colophon-inner">
+        <p id="colophon-sig" class="colophon-sig">Con todo mi amor, Maxi</p>
+        <p id="colophon-meta" class="colophon-meta">Custodiado en la nube · Cifrado de extremo a extremo</p>
       </div>
-      <div class="sec-body">
-        <div class="sec-head">
-          <span class="sec-num" aria-hidden="true">07</span>
-          <h2 class="sec-title" id="skills-title">Tech Stack &amp; Habilidades Técnicas</h2>
-          <span class="sec-rule" aria-hidden="true"></span>
-        </div>
-        <div id="skills-container"><!-- Inyectado dinámicamente --></div>
-      </div>
-    </section>
+    </footer>
+  </div>
 
-    <!-- 08 · ADICIONAL -->
-    <section id="adicional" class="section" aria-labelledby="add-title">
-      <div class="sec-rail" aria-hidden="true">
-        <span class="sec-vert"><b>08 /</b>&nbsp;<span data-rail="adicional">Información</span></span>
-      </div>
-      <div class="sec-body">
-        <div class="sec-head">
-          <span class="sec-num" aria-hidden="true">08</span>
-          <h2 class="sec-title" id="add-title">Información Adicional</h2>
-          <span class="sec-rule" aria-hidden="true"></span>
-        </div>
-        <div class="add-grid" id="adicional-container"><!-- Inyectado dinámicamente --></div>
-      </div>
-    </section>
+  <!-- ==================== 3. DIALOGO RITUAL DE LECTURA ==================== -->
+  <dialog id="ritual-dialog" class="ritual-dialog" closedby="any" aria-labelledby="ritual-title">
+    <canvas id="ritual-atmosphere" class="ritual-atmosphere-canvas" aria-hidden="true"></canvas>
 
-  </main>
+    <header class="ritual-header">
+      <span id="ritual-meta-line" class="ritual-meta-line">ESP · 001</span>
+      <form method="dialog">
+        <button type="submit" class="btn btn-subtle btn-sm" autofocus>
+          <i class="ph ph-x" aria-hidden="true"></i>
+          <span>Cerrar</span>
+        </button>
+      </form>
+    </header>
 
-  <!-- FOOTER / CONTACTO -->
-  <footer class="site-footer" id="contacto">
-    <h2 class="footer-contact-title" id="txt-ui-contact">Contacto <em>directo</em></h2>
-    <div class="footer-grid">
-      <div>
-        <p class="f-label"><i class="ph ph-map-pin" aria-hidden="true"></i> <span id="txt-lbl-location">Ubicación</span></p>
-        <p class="f-value">Valparaíso, Chile</p>
-      </div>
-      <div>
-        <p class="f-label"><i class="ph ph-phone" aria-hidden="true"></i> <span id="txt-lbl-phone">Teléfono</span></p>
-        <p class="f-value"><a href="tel:+56936703492">+56 9 3670 3492</a></p>
-      </div>
-      <div>
-        <p class="f-label"><i class="ph ph-envelope-simple" aria-hidden="true"></i> Email</p>
-        <p class="f-value"><a href="mailto:Maximilianogaetepizza@gmail.com">Maximilianogaetepizza@gmail.com</a></p>
-        <button class="copy-email-btn" id="copy-email" type="button">
-          <i class="ph ph-copy" aria-hidden="true"></i> <span id="txt-copy-email-btn">Copiar Email</span>
+    <div id="ritual-scroll" class="ritual-scroll">
+      <h1 id="ritual-title" class="ritual-heading"></h1>
+      <p id="ritual-submeta" class="ritual-submeta"></p>
+      <div id="ritual-stage"></div>
+    </div>
+
+    <footer class="ritual-footer">
+      <button type="button" id="btn-ritual-fav" class="btn btn-subtle btn-sm" aria-pressed="false">
+        <i class="ph ph-heart" aria-hidden="true"></i>
+        <span>Guardar junto al corazon</span>
+      </button>
+
+      <div class="ritual-nav-group">
+        <button type="button" id="btn-ritual-prev" class="btn btn-ghost btn-sm">
+          <i class="ph ph-arrow-left" aria-hidden="true"></i>
+          <span>Anterior</span>
+        </button>
+        <button type="button" id="btn-ritual-next" class="btn btn-ghost btn-sm">
+          <span>Siguiente</span>
+          <i class="ph ph-arrow-right" aria-hidden="true"></i>
         </button>
       </div>
-      <div>
-        <p class="f-label"><i class="ph ph-share-network" aria-hidden="true"></i> <span id="txt-ui-network">Redes</span></p>
-        <div class="footer-social">
-          <a href="https://www.linkedin.com/in/maxigaete/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="ph ph-linkedin-logo" aria-hidden="true"></i></a>
-          <a href="https://github.com/MaximilianoAntonio" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="ph ph-github-logo" aria-hidden="true"></i></a>
+    </footer>
+  </dialog>
+
+  <!-- ==================== 4. DIALOGO MODO CREADOR ==================== -->
+  <dialog id="creator-dialog" class="creator-dialog" closedby="none" aria-labelledby="creator-title">
+    <header class="creator-header">
+      <h1 id="creator-title" class="creator-title">Modo Creador del Herbario</h1>
+      <button type="button" id="btn-creator-close" class="btn btn-subtle btn-sm">
+        <i class="ph ph-x" aria-hidden="true"></i>
+        <span>Salir</span>
+      </button>
+    </header>
+
+    <div class="creator-tabs" role="tablist" aria-label="Secciones de Modo Creador">
+      <button type="button" class="creator-tab" role="tab" id="tab-compose" aria-controls="panel-compose" aria-selected="true">
+        Crear o editar pieza
+      </button>
+      <button type="button" class="creator-tab" role="tab" id="tab-manage" aria-controls="panel-manage" aria-selected="false">
+        Piezas y ajustes
+      </button>
+      <button type="button" class="creator-tab" role="tab" id="tab-cloud" aria-controls="panel-cloud" aria-selected="false">
+        Nube (GitHub)
+      </button>
+    </div>
+
+    <div class="creator-body">
+      <!-- TAB 1: COMPOSITOR -->
+      <div id="panel-compose" role="tabpanel" aria-labelledby="tab-compose">
+        <form id="compose-form" class="creator-grid" novalidate>
+          <input type="hidden" id="c-id" value="">
+
+          <div class="field">
+            <label for="c-type">Categoria</label>
+            <select id="c-type" class="select">
+              <option value="carta">Carta</option>
+              <option value="poema">Poema</option>
+              <option value="retrato">Retrato de ella</option>
+              <option value="historia">Historia</option>
+              <option value="audio">Audio</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="c-date">Fecha del recuerdo</label>
+            <input id="c-date" class="input" type="date" required>
+          </div>
+
+          <div class="field span-2">
+            <label for="c-title">Titulo de la pieza</label>
+            <input id="c-title" class="input" type="text" placeholder="Ej. La noche que caminamos bajo la lluvia" required>
+          </div>
+
+          <div class="field">
+            <label for="c-place">Lugar o nota breve</label>
+            <input id="c-place" class="input" type="text" placeholder="Ej. Valparaiso, invierno">
+          </div>
+
+          <div class="field">
+            <label for="c-teaser">Susurro en portada (antes de abrir)</label>
+            <input id="c-teaser" class="input" type="text" placeholder="Una linea corta que la invite a abrir">
+          </div>
+
+          <div class="field">
+            <label for="c-ritual">Ritual al abrir</label>
+            <select id="c-ritual" class="select">
+              <option value="envelope">Sobre sellado (romper sello)</option>
+              <option value="verses">Poema verso a verso</option>
+              <option value="darkroom">Revelado en cuarto oscuro</option>
+              <option value="waveform">Onda sonora</option>
+              <option value="dream">Aparicion onirica</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="c-atmosphere">Animacion atmosferica</label>
+            <select id="c-atmosphere" class="select">
+              <option value="spores">Esporas de luz y luciernagas</option>
+              <option value="petals">Petalos nocturnos</option>
+              <option value="rain">Lluvia en el cristal</option>
+              <option value="stardust">Polvo estelar</option>
+              <option value="heartbeat">Latido tenue</option>
+              <option value="none">Quietud sin particulas</option>
+            </select>
+          </div>
+
+          <div class="field span-2">
+            <label for="c-body">Texto, carta o poema</label>
+            <textarea id="c-body" class="textarea" placeholder="Escribe aqui. Puedes usar *asteriscos* para cursiva. En poemas, separa estrofas con una linea en blanco."></textarea>
+          </div>
+
+          <!-- FOTOS -->
+          <div class="creator-section-box span-2">
+            <h3>Fotos de la pieza (se cifran automaticamente)</h3>
+            <div class="field">
+              <label for="c-images">Subir una o varias imagenes</label>
+              <input id="c-images" class="input" type="file" accept="image/*" multiple>
+              <span class="field-hint">Las fotos grandes se optimizan a 1920px WebP/JPEG y se cifran con AES-256 antes de guardarse.</span>
+            </div>
+            <div id="c-images-preview" class="media-preview-list"></div>
+          </div>
+
+          <!-- AUDIO -->
+          <div class="creator-section-box span-2">
+            <h3>Nota de voz o audio adjunto (opcional, cifrado)</h3>
+            <div class="creator-grid">
+              <div class="field">
+                <label for="c-audio-file">Subir archivo de audio</label>
+                <input id="c-audio-file" class="input" type="file" accept="audio/*">
+              </div>
+              <div class="field">
+                <label for="c-audio-title">Titulo del audio</label>
+                <input id="c-audio-title" class="input" type="text" placeholder="Ej. Nota de voz para ti">
+              </div>
+            </div>
+            <div class="recorder-bar">
+              <button type="button" id="btn-rec-toggle" class="btn btn-ghost btn-sm">
+                <i class="ph ph-microphone" aria-hidden="true"></i>
+                <span id="btn-rec-label">Grabar nota de voz</span>
+              </button>
+              <span id="rec-timer" class="rec-timer"></span>
+              <button type="button" id="btn-audio-clear" class="btn btn-danger btn-sm" hidden>Quitar audio</button>
+            </div>
+            <p id="c-audio-status" class="field-hint"></p>
+            <audio id="c-audio-preview" controls hidden style="width:100%;"></audio>
+          </div>
+
+          <div class="span-2" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+            <label class="checkbox-row">
+              <input type="checkbox" id="c-featured">
+              <span>Destacar esta pieza en tamano ancho dentro del herbario</span>
+            </label>
+
+            <div style="display:flex; flex-wrap:wrap; gap:0.55rem;">
+              <button type="button" id="btn-compose-reset" class="btn btn-subtle btn-sm">Limpiar formulario</button>
+              <button type="button" id="btn-compose-preview" class="btn btn-ghost btn-sm">Probar ritual</button>
+              <button type="submit" id="btn-compose-save" class="btn btn-primary btn-sm">Guardar pieza</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- TAB 2: GESTION Y AJUSTES -->
+      <div id="panel-manage" role="tabpanel" aria-labelledby="tab-manage" hidden>
+        <div style="display:flex; flex-direction:column; gap:1.5rem;">
+          <div class="creator-section-box">
+            <h3>Piezas en el herbario</h3>
+            <div id="manage-list" class="manage-list"></div>
+          </div>
+
+          <form id="settings-form" class="creator-section-box" novalidate>
+            <h3>Ajustes de Nosotros y Puerta Secreta</h3>
+            <div class="creator-grid">
+              <div class="field">
+                <label for="s-her-name">Apodo o nombre de ella</label>
+                <input id="s-her-name" class="input" type="text">
+              </div>
+              <div class="field">
+                <label for="s-signature">Tu firma en el colofon</label>
+                <input id="s-signature" class="input" type="text">
+              </div>
+              <div class="field span-2">
+                <label for="s-headline">Frase principal arriba (usa *asteriscos* para cursiva)</label>
+                <input id="s-headline" class="input" type="text">
+              </div>
+              <div class="field span-2">
+                <label for="s-subtext">Subtitulo del herbario</label>
+                <input id="s-subtext" class="input" type="text">
+              </div>
+              <div class="field">
+                <label for="s-start-date">Fecha de inicio de nuestra historia</label>
+                <input id="s-start-date" class="input" type="datetime-local">
+              </div>
+              <div class="field">
+                <label for="s-chrono-note">Nota bajo el contador</label>
+                <input id="s-chrono-note" class="input" type="text">
+              </div>
+              <div class="field span-2">
+                <label for="s-gate-hint">Pista o acertijo en la puerta secreta (visible antes de entrar)</label>
+                <input id="s-gate-hint" class="input" type="text">
+              </div>
+              <div class="field">
+                <label for="s-new-pass">Nueva palabra clave secreta (dejar vacio para mantener actual)</label>
+                <input id="s-new-pass" class="input" type="password" placeholder="Nueva llave secreta">
+              </div>
+              <div class="field">
+                <label for="s-ambient-file">Cancion ambiental propia (opcional, MP3/M4A cifrado)</label>
+                <input id="s-ambient-file" class="input" type="file" accept="audio/*">
+                <span id="s-ambient-status" class="field-hint">Actualmente usando paisaje nocturno generativo.</span>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:0.6rem;">
+              <button type="button" id="btn-ambient-reset" class="btn btn-subtle btn-sm">Volver a ambiente generativo</button>
+              <button type="submit" class="btn btn-primary btn-sm">Guardar ajustes</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB 3: NUBE GITHUB -->
+      <div id="panel-cloud" role="tabpanel" aria-labelledby="tab-cloud" hidden>
+        <div style="display:flex; flex-direction:column; gap:1.35rem;">
+          <div class="creator-section-box">
+            <h3>Publicar directo en tu GitHub (gratis y eterno)</h3>
+            <ol class="sync-steps">
+              <li>
+                Abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub Fine-Grained Personal Access Tokens</a>.
+              </li>
+              <li>
+                Elige <strong>Only select repositories</strong> y selecciona <code>MaximilianoAntonio/nosotros</code>.
+              </li>
+              <li>
+                En <strong>Repository permissions</strong> activa <strong>Contents: Read and write</strong>, genera el token y pegalo abajo. Solo se guarda en tu navegador.
+              </li>
+            </ol>
+
+            <form id="github-form" class="creator-grid" novalidate>
+              <div class="field">
+                <label for="gh-owner">Usuario GitHub</label>
+                <input id="gh-owner" class="input" type="text" required>
+              </div>
+              <div class="field">
+                <label for="gh-repo">Repositorio</label>
+                <input id="gh-repo" class="input" type="text" required>
+              </div>
+              <div class="field">
+                <label for="gh-branch">Rama</label>
+                <input id="gh-branch" class="input" type="text" required>
+              </div>
+              <div class="field">
+                <label for="gh-token">Token personal de GitHub</label>
+                <input id="gh-token" class="input" type="password" placeholder="github_pat_...">
+              </div>
+              <div class="span-2" style="display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center;">
+                <button type="button" id="btn-gh-test" class="btn btn-ghost btn-sm">Probar conexion</button>
+                <button type="button" id="btn-gh-publish" class="btn btn-primary btn-sm">
+                  <i class="ph ph-cloud-arrow-up" aria-hidden="true"></i>
+                  <span>Publicar cambios en la nube</span>
+                </button>
+                <button type="button" id="btn-export-backup" class="btn btn-subtle btn-sm">Descargar respaldo (.json)</button>
+              </div>
+            </form>
+
+            <p id="gh-progress" class="sync-progress" role="status" aria-live="polite"></p>
+          </div>
         </div>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span id="txt-foot-copy">Portafolio © 2026</span>
-      <span>Maximiliano Antonio Gaete Pizarro</span>
-      <span>Valparaíso, Chile</span>
-    </div>
-  </footer>
 
-<script>
-  (function() {
-    "use strict";
-
-    // --- BASE DE DATOS INTERNACIONALIZADA (I18N) ---
-    const I18N_DATA = {
-      es: {
-        skipLink: "Saltar al contenido principal",
-        brandRole: "Ingeniero Civil Biomédico<br>Fundador, CEO & CTO — FlussoMed",
-        lblLocation: "Ubicación",
-        lblPhone: "Teléfono",
-        copyEmail: "Copiar Email",
-        copied: "¡Copiado!",
-        footCopy: "Portafolio © 2026",
-        heroEyebrow: "Portafolio Profesional",
-        heroSubtitle: "Ingeniero Civil Biomédico · Fundador, CEO & CTO de FlussoMed · Técnico en Electrónica Industrial",
-        heroLede: "Especializado en la intersección entre ingeniería avanzada, arquitectura de software y salud, con experiencia práctica en el análisis de neuroimágenes funcionales, fabricación digital y despliegue de sistemas biomédicos inteligentes.",
-        filterLabel: "Filtrar CV (Selecciona uno o varios perfiles en simultáneo):",
-        menuOpen: "Menú",
-        menuClose: "Cerrar",
-        viewDemo: "Demo",
-        viewCode: "Código",
-        viewDeploy: "Despliegue",
-        viewRepo: "Repositorio",
-        viewReport: "Reporte (PDF)",
-        viewTool: "Acceso Herramienta",
-        viewCredential: "Ver credencial en línea",
-        viewOriginalCred: "Ver credencial original",
-        ui: {
-          indexLabel: "Índice",
-          scrollHint: "Desplázate",
-          contactTitle: "Contacto <em>directo</em>",
-          networkLabel: "Redes",
-          mastAria: "Índice",
-          filterAria: "Filtros de perfil profesional",
-          menuAriaOpen: "Abrir menú",
-          menuAriaClose: "Cerrar menú",
-          mobileAria: "Índice móvil",
-          brandAria: "Maximiliano Gaete — Inicio",
-          metaDesc: "Portafolio profesional de Maximiliano Gaete Pizarro. Ingeniero Civil Biomédico titulado y Fundador/CEO/CTO de FlussoMed, especializado en IA aplicada a la salud, interoperabilidad clínica, neuroimágenes y desarrollo de software médico."
-        },
-        nav: {
-          perfil: "Perfil Profesional",
-          experiencia: "Experiencia",
-          formacion: "Formación Académica",
-          certificaciones: "Certificaciones",
-          proyectos: "Proyectos Destacados",
-          reconocimientos: "Reconocimientos",
-          habilidades: "Tech Stack & Skills",
-          adicional: "Información"
-        },
-        filters: {
-          all: "Ver Todo",
-          data: "Ciencia de Datos / BI",
-          ml: "Machine Learning e IA",
-          software: "Software / Backend",
-          clinica: "Ingeniería Clínica",
-          hardware: "Fabricación Digital",
-          investigacion: "Investigación / I+D",
-          pm: "Gestión de Proyectos / Product Owner"
-        },
-        profile: {
-          title: "Perfil Profesional",
-          text: "Especializado en el diseño e implementación de tecnologías sanitarias críticas, demostrando capacidades avanzadas en:",
-          list: [
-            "Investigación de <strong>neuroimágenes estructurales/funcionales</strong> y conectividad de redes cerebrales.",
-            "<strong>Fabricación digital avanzada</strong>, ingeniería inversa y prototipado rápido en entornos FabLab.",
-            "Desarrollo de robótica médica, instrumentación biomédica, telemetría y visión artificial.",
-            "Diseño de <strong>arquitecturas de software robustas</strong> (ETL, API REST, Dashboards) utilizando Go, Python, TypeScript y SQL."
-          ],
-          tail: "Enfoque proactivo orientado al desarrollo de sistemas bioingenieriles con alta escalabilidad, optimización algorítmica y un profundo impacto social en la asistencia clínica y de investigación."
-        },
-        profileLeads: {
-          all: "Ingeniero Civil Biomédico titulado por la Universidad de Valparaíso y Fundador, CEO & CTO de FlussoMed, con formación previa como Técnico en Electrónica Industrial y especialización internacional en inteligencia artificial aplicada a la salud mediante una estancia Erasmus+ en la Università di Bologna. Perfil híbrido que integra hardware, arquitectura de software clínico interoperable e IA para desarrollar soluciones tecnológicas con impacto real en el sector salud.",
-          data: "Perfil enfocado en Ciencia de Datos e Inteligencia de Negocios aplicadas al sector salud: diseño e implementación de pipelines analíticos complejos (ETL), normalización de bases de datos clínicas y reportería interactiva que transforma datos crudos en información accionable para la toma de decisiones.",
-          ml: "Especialización internacional en Inteligencia Artificial y Machine Learning aplicados a la medicina en la Università di Bologna, con experiencia en el preprocesamiento automatizado de neuroimágenes masivas (fMRI, dTI) y en el desarrollo de modelos neuronales profundos para el diagnóstico asistido por imagen médica.",
-          software: "Perfil de desarrollo orientado a la arquitectura de software para el sector salud: APIs REST robustas, sincronización en tiempo real mediante WebSockets e integraciones seguras en entornos web distribuidos, con dominio de Python, TypeScript y bases de datos relacionales.",
-          clinica: "Orientado a la gestión de tecnologías sanitarias: planificación de mantenimiento preventivo, predictivo y correctivo de infraestructura crítica, cumplimiento de estrictos protocolos de seguridad institucional y optimización de los recursos operativos en entornos hospitalarios.",
-          hardware: "Especializado en el desarrollo de hardware médico, robótica de asistencia motora e instrumentación bioeléctrica (sensores EMG/ECG), con dominio de flujos avanzados de diseño paramétrico CAD/CAM y fabricación digital en entornos FabLab.",
-          investigacion: "Perfil científico e investigativo orientado al modelamiento de sistemas bioingenieriles complejos, al análisis de la conectividad estructural y funcional de redes cerebrales, y a la ingeniería inversa aplicada al diseño de dispositivos médicos.",
-          pm: "Formado en gestión de proyectos tecnológicos y metodologías ágiles (Scrum), con estudios de Project Management en la Università di Bologna y certificación Google Project Management. Experiencia en liderazgo de capacitaciones técnicas, coordinación de planes de mantenimiento para infraestructura crítica y gestión de licitaciones de ingeniería en plataformas de compras públicas."
-        },
-        experiencia: {
-          title: "Experiencia Laboral",
-          items: [
-            {
-              title: "Fundador, CEO & CTO — FlussoMed",
-              org: "Startup Healthtech · Hospital Provincial Marga Marga (Tesis), Hospital Dr. Gustavo Fricke y BioCast (Ing. 2030 UV)",
-              date: "May 2026 — Presente",
-              profiles: "pm software ml clinica data investigacion",
-              bullets: [
-                "<strong>Hospital Provincial Marga Marga (HPMM / SSVQ) — Tesis (GESCA Integra):</strong> Diseño e implementación de plataforma distribuida de gestión de camas y rescate bajo Ley de Urgencia (Ley 19.650 / D.S. 37/2009) en <strong>Go 1.26</strong>, <strong>PostgreSQL 17</strong> (Event Store append-only con hash SHA-256) y <strong>React 19</strong>, con interoperabilidad <strong>HL7 FHIR R4 (CL-Core)</strong>, cumplimiento <strong>Ley 21.719</strong> (cripto-shredding ARCO+), panel <strong>GRD-FONASA</strong>, 271 pruebas automatizadas (~87,6 % cobertura) y validación operativa con el equipo de Gestión de Camas del HPMM.",
-                "<strong>Hospital Dr. Gustavo Fricke (HGF / SSVQ) — HGF Repuestos:</strong> Desarrollo y despliegue en producción del sistema web de gestión de inventario predictivo, trazabilidad con códigos QR y generación automatizada de solicitudes (DOCX/PDF) para la Unidad de Ingeniería Biomédica.",
-                "<strong>BioCast (Proyecto ganador · III Concurso de Prototipado Ingeniería 2030 UV):</strong> Dirección ejecutiva y técnica de plataforma cloud SaaS <em>scan-to-STL</em> con <strong>IA generativa, optimización topológica y validación FEA</strong> para automatizar el diseño de órtesis personalizadas impresas en 3D (&lt; 10 min) junto al socio estratégico BIOQX SpA.",
-                "<strong>FlussoMed Vision (CCTV + IA):</strong> Arquitectura y desarrollo de MVP de trazabilidad en tiempo real de equipos médicos mediante visión por computadora (<strong>YOLOX/ONNX + OC-SORT</strong>), backend <strong>FastAPI + WebSockets</strong> y dashboard tipo <em>command center</em>."
-              ]
-            },
-            {
-              title: "Desarrollador de Software e Inteligencia Artificial",
-              org: "Universidad de Valparaíso · Proyecto UVA24991 — Innovación Docente en Electromedicina II",
-              date: "Jul 2026 — Dic 2026",
-              profiles: "software ml data investigacion",
-              bullets: [
-                "Desarrollo e implementación del MVP de una <strong>plataforma web adaptativa con IA generativa</strong> para la asignatura de Electromedicina II (Ingeniería Civil Biomédica), bajo metodología ágil (Scrum) utilizando Python (Django/Flask), React y PostgreSQL.",
-                "Integración y orquestación de <strong>APIs de modelos fundacionales de IA</strong> (ChatGPT, Gemini, Copilot) para tutoría socrática guiada, resolución interactiva de problemas y retroalimentación conceptual oportuna.",
-                "Diseño e implementación del <strong>sistema de analítica y telemetría</strong> para recolección automatizada de métricas de interacción, tiempos de estudio, patrones de navegación y desempeño académico estudiantil.",
-                "Colaboración interdisciplinaria en el <strong>diseño tecnopedagógico</strong> de módulos de aprendizaje activo orientados a superar el estudio memorístico y potenciar el razonamiento analítico."
-              ]
-            },
-            {
-              title: "Practicante en Ingeniería de Desarrollo e Investigación",
-              org: "Instituto Milenio iHEALTH · Chile",
-              date: "Ene 2026 — Mar 2026",
-              profiles: "data ml investigacion",
-              bullets: [
-                "Investigador adjunto en Stream 4: Evaluación de disrupción de <strong>redes funcionales cerebrales</strong> en pacientes oncológicos mediante técnicas avanzadas de neuroimagen (<strong>fMRI, dTI</strong>) y análisis matemático de conectividad cerebral.",
-                "Diseño e implementación de scripts y <strong>flujos de Machine Learning</strong> para el preprocesamiento y limpieza automatizada de datos neuroimagológicos masivos."
-              ]
-            },
-            {
-              title: "Operario en Mantenimiento — Congreso Nacional",
-              org: "Cooperativa De Trabajo SVA · Valparaíso, Chile",
-              date: "Ene 2025 — Feb 2025",
-              profiles: "clinica",
-              bullets: [
-                "Gestión integral del mantenimiento preventivo, predictivo y correctivo de <strong>sistemas de CCTV complejos</strong>, redes de detección temprana de incendios y cableado estructurado dentro de la infraestructura crítica del Congreso Nacional.",
-                "Actualización técnica avanzada de planos eléctricos y diagramas de redes; resolución de incidencias en tiempo real bajo estrictos protocolos de seguridad institucional."
-              ]
-            },
-            {
-              title: "Ayudante de Laboratorio",
-              org: "FabLab UV — Universidad de Valparaíso · Chile",
-              date: "Mar 2023 — Dic 2026",
-              profiles: "hardware investigacion pm",
-              bullets: [
-                "Liderazgo técnico del <strong>ciclo de vida completo de proyectos universitarios</strong> de estudiantes y docentes: levantamiento de requerimientos, diseño, prototipado, validación y entrega.",
-                "Capacitación y mentoría a estudiantes y académicos en <strong>tecnologías de fabricación digital</strong>: impresión 3D (FDM/SLA), fresado CNC, corte láser CO2 y diseño paramétrico CAD/CAM.",
-                "Coordinación y <strong>liderazgo de equipos de trabajo</strong> multidisciplinarios en proyectos de innovación, gestionando recursos del laboratorio, plazos y estándares de seguridad.",
-                "Encargado técnico del mantenimiento correctivo y <strong>calibración micrométrica</strong> de la maquinaria industrial del laboratorio.",
-                "Desarrollo de proyectos de <strong>ingeniería inversa</strong> aplicados al diseño de carcasas, fijaciones y chasis para hardware biomédico."
-              ]
-            },
-            {
-              title: "Practicante — Departamento de Mantenimiento",
-              org: "Cámara de Diputadas y Diputados de Chile · Valparaíso, Chile",
-              date: "Ago 2024 — Sep 2024",
-              profiles: "clinica pm",
-              bullets: [
-                "Planificación técnica y supervisión de los planes de mantenimiento preventivo aplicados al equipamiento audiovisual y de climatización en las salas legislativas principales.",
-                "Gestión administrativa técnica y licitación de insumos de ingeniería mediante la plataforma oficial de compras públicas del Estado chileno (<strong>Mercado Público</strong>)."
-              ]
-            },
-            {
-              title: "Asistente Topográfico & Mantenimiento de Equipos",
-              org: "Incigeo SPA · Chile",
-              date: "2022 — 2023",
-              profiles: "data clinica",
-              bullets: [
-                "Procesamiento de datos de campo y soporte operativo en levantamientos geodésicos y topográficos destinados a obras civiles masivas.",
-                "Responsable de la calibración preventiva e inspección de estaciones totales, receptores GNSS y software de posicionamiento geográfico."
-              ]
-            }
-          ]
-        },
-        formacion: {
-          title: "Formación Académica",
-          items: [
-            {
-              title: "Estudiante de Intercambio Erasmus+",
-              org: "Alma Mater Studiorum — Università di Bologna · Italia",
-              date: "Sep 2025 — Feb 2026",
-              bullets: [
-                "<b>Asignaturas de Postgrado aprobadas:</b> Artificial Intelligence for Medicine, Bioimmagini e Ingegneria Clinica, Project Work in AI for Industry, Project Management and Soft Skills, Machine Learning and Data Mining.",
-                "<b>Área de Especialización:</b> Implementación de <strong>Redes Neuronales Convolucionales (CNN)</strong> en diagnóstico por imagen médica, gestión de Big Data clínico y modelos predictivos hospitalarios."
-              ]
-            },
-            {
-              title: "Ingeniería Civil Biomédica (Titulado) · Licenciatura en Ciencias de la Ingeniería Biomédica",
-              org: "Universidad de Valparaíso · Chile",
-              date: "2021 — 2026",
-              bullets: [
-                "<b>Estatus:</b> Titulado de Ingeniería Civil Biomédica. Foco en <strong>Bioinstrumentación avanzada</strong>, Sistemas de Información de Salud (HIS), interoperabilidad clínica y Procesamiento Digital de Señales (DSP).",
-                "<b>Proyecto de Título (HPMM / SSVQ):</b> <em>Diseño de Plataforma para el Rescate de Pacientes en Ley de Urgencias y Trazabilidad de Pacientes: Integración de Sistema de Control Institucional de Camas</em> (GESCA Integra)."
-              ]
-            },
-            {
-              title: "Técnico de Nivel Medio en Electrónica Industrial",
-              org: "Colegio Salesiano de Valparaíso · Chile",
-              date: "2017 — 2020",
-              bullets: [
-                "Formación de especialización en automatización secuencial, <strong>lógica cableada y programada (PLC)</strong>, diseño de circuitos impresos (PCB) y control electrónico de potencia industrial."
-              ]
-            }
-          ]
-        },
-        certificaciones: {
-          title: "Certificaciones Profesionales",
-          items: [
-            {
-              platform: "Universidad de Valparaíso",
-              title: "Fabricación Digital Avanzada (FAB-D)",
-              desc: "90 horas acreditadas en metodologías globales FabLab. Entornos <strong>CAD/CAM paramétricos</strong>, optimización CNC y encapsulamiento de hardware electrónico médico.",
-              link: "https://drive.google.com/file/d/1evt4FpQzL9LuA9la4xAQsxKdmMFZgI60/view?usp=sharing",
-              type: "original",
-              profiles: "hardware investigacion"
-            },
-            {
-              platform: "Google — Coursera",
-              title: "Google Business Intelligence",
-              desc: "Diseño de arquitecturas de almacenamiento de datos, estructuración de <strong>pipelines analíticos complejos (ETL)</strong> y optimización de dashboards a gran escala.",
-              link: "https://www.coursera.org/account/accomplishments/specialization/G8S1T4CKDO53",
-              type: "online",
-              profiles: "data software"
-            },
-            {
-              platform: "Google — Coursera",
-              title: "Google Data Analytics",
-              desc: "Ciclo analítico completo de datos. Dominio práctico avanzado en bases de datos relacionales <strong>SQL</strong>, programación analítica en <strong>R Core</strong> y minería estructurada.",
-              link: "https://www.coursera.org/account/accomplishments/specialization/96B4VBQYHBBP",
-              type: "online",
-              profiles: "data"
-            },
-            {
-              platform: "Google — Coursera",
-              title: "Data-Driven Decision Making",
-              desc: "Formulación de hipótesis estadísticas analíticas robustas, modelado y gobernanza de datos en arquitecturas e infraestructuras de TI complejas.",
-              link: "https://www.coursera.org/account/accomplishments/specialization/WVEPE3UG3EEE",
-              type: "online",
-              profiles: "data ml"
-            },
-            {
-              platform: "Google — Coursera",
-              title: "Google AI Essentials",
-              desc: "Aplicación avanzada de Inteligencia Artificial Generativa, <strong>ingeniería de instrucciones (prompt engineering)</strong> y despliegue ético de modelos fundacionales.",
-              link: "https://www.coursera.org/account/accomplishments/specialization/Y62SPQVRY19Z",
-              type: "online",
-              profiles: "ml investigacion"
-            },
-            {
-              platform: "Google — Coursera",
-              title: "Google Advanced Data Analytics",
-              desc: "Análisis estadístico avanzado, modelado predictivo y <strong>machine learning aplicado en Python</strong>, con visualización de datos a nivel profesional.",
-              link: "https://www.coursera.org/account/accomplishments/specialization/J2EY5Q4FB43Q",
-              type: "online",
-              profiles: "data ml"
-            },
-            {
-              platform: "Google — Coursera",
-              title: "Google Digital Marketing & E-commerce",
-              desc: "Estrategias de marketing digital, <strong>SEO/SEM</strong>, analítica de comercio electrónico y gestión de campañas con <strong>Google Ads y Analytics</strong>.",
-              link: "https://www.coursera.org/account/accomplishments/specialization/HZVHA6I550B2",
-              type: "online",
-              profiles: "data"
-            },
-            {
-              platform: "Google — Coursera",
-              title: "Google Project Management",
-              desc: "Gestión integral de proyectos bajo metodologías <strong>ágiles y tradicionales (Scrum)</strong>, planificación estratégica y gestión de riesgos y stakeholders.",
-              link: "https://www.coursera.org/account/accomplishments/specialization/AH11XPFNI02W",
-              type: "online",
-              profiles: "data software pm"
-            },
-            {
-              platform: "Google — Coursera",
-              title: "Google People Management Essentials",
-              desc: "Fundamentos de liderazgo de equipos, <strong>gestión del talento</strong>, comunicación efectiva y desarrollo organizacional.",
-              link: "https://www.coursera.org/account/accomplishments/specialization/ZR4IS9LADJN4",
-              type: "online",
-              profiles: "software investigacion pm"
-            }
-          ]
-        },
-        proyectos: {
-          title: "Proyectos Destacados",
-          items: [
-            {
-              title: "GESCA Integra — Gestión de Camas y Ley de Urgencia",
-              tag: "Tesis HPMM / SSVQ · FlussoMed",
-              profiles: "software clinica data pm",
-              stack: ["Go 1.26", "PostgreSQL 17", "React 19", "TypeScript", "HL7 FHIR R4", "SSE", "Docker"],
-              bullets: [
-                "Plataforma hospitalaria con <strong>Event Sourcing append-only</strong> (cadena SHA-256), cronómetros en tiempo real por SSE para rescates Ley 19.650, interoperabilidad <strong>HL7 FHIR R4 / v2.5.1</strong>, panel analítico <strong>GRD-FONASA</strong> y cumplimiento <strong>Ley 21.719</strong> mediante cripto-shredding ARCO+.",
-                "Validada cualitativamente con Gestión de Camas del HPMM junto al banco sintético <strong>ChileGen Clínico</strong>: 44 endpoints REST, 271 pruebas automatizadas (~87,6 % cobertura con <code>-race</code>) y 142 ms de latencia media a 150 req/s."
-              ],
-              actions: []
-            },
-            {
-              title: "BioCast — Plataforma SaaS Scan-to-STL para Órtesis 3D",
-              tag: "FlussoMed · Ganador Ing. 2030 UV",
-              profiles: "ml software clinica hardware pm",
-              stack: ["Python", "FastAPI", "Next.js", "Three.js", "Open3D", "FEA / SIMP", "ONNX"],
-              bullets: [
-                "Automatización <em>scan-to-STL</em> de órtesis personalizadas de muñeca y antebrazo en <strong>&lt; 10 minutos</strong>, combinando segmentación anatómica <strong>GNN</strong>, optimización topológica acelerada por IA (<em>surrogate</em> GNO) y validación física estructural <strong>FEA</strong>.",
-                "Arquitectura monorepo con visor 3D interactivo para QA clínico y seudonimización en el borde conforme a la <strong>Ley 21.719</strong>."
-              ],
-              actions: []
-            },
-            {
-              title: "FlussoMed Vision — Trazabilidad de Equipos Médicos (CCTV + IA)",
-              tag: "FlussoMed · Visión Artificial",
-              profiles: "ml software clinica data",
-              stack: ["Python", "YOLOX / ONNX", "OC-SORT", "FastAPI", "WebSockets", "React"],
-              bullets: [
-                "Pipeline de visión por computadora sobre cámaras CCTV para detección (<strong>YOLOX/ONNX</strong>) y seguimiento multi-objeto con IDs estables (<strong>OC-SORT</strong>), máquina de estados por ubicación y conteo de tiempos operativos.",
-                "Backend en tiempo real con <strong>FastAPI + WebSockets</strong>, dashboard tipo <em>command center</em> y stack 100 % open-source permisivo (MIT / Apache-2.0 / BSD)."
-              ],
-              actions: []
-            },
-            {
-              title: "Plataforma Web con IA Generativa para Aprendizaje Adaptativo",
-              tag: "Innovación Docente / UVA24991",
-              profiles: "software ml data investigacion",
-              stack: ["Python", "Django", "React", "APIs LLM", "PostgreSQL", "Learning Analytics"],
-              bullets: [
-                "Plataforma educativa con <strong>IA generativa</strong> desarrollada para apoyar el aprendizaje personalizado y la comprensión conceptual en Electromedicina II.",
-                "Tutor conversacional guiado con integración de APIs (Gemini/ChatGPT), retroalimentación formativa y <strong>telemetría analítica</strong> de progreso en tiempo real."
-              ],
-              actions: []
-            },
-            {
-              title: "Biomedical DSP — Suite de Procesamiento",
-              tag: "Educativo Universitario & SaaS",
-              profiles: "data clinica software",
-              stack: ["Python", "JavaScript", "TypeScript", "DSP Core", "Tailwind CSS"],
-              bullets: [
-                "<strong>Plataforma educativa universitaria</strong> web dedicada al Procesamiento Digital de Señales (<strong>DSP</strong>) biomédicas (ECG, EEG, EMG).",
-                "Pipelines analíticos en tiempo real: Filtros <strong>IIR/FIR</strong>, eliminación adaptativa de ruido (Notch) y <strong>FFT</strong> interactiva."
-              ],
-              actions: [
-                { type: "deploy", url: "https://biomedical-dsp-uv.vercel.app/" },
-                { type: "code", label: "Backend", url: "https://github.com/MaximilianoAntonio/Biomedical-DSP" },
-                { type: "code", label: "Frontend", url: "https://github.com/MaximilianoAntonio/Biomedical-DSP-UV" }
-              ]
-            },
-            {
-              title: "HGF Repuestos — Inventario Predictivo",
-              tag: "Producción Hospitalaria · HGF / FlussoMed",
-              profiles: "data software clinica",
-              stack: ["React", "TypeScript", "Node.js", "Supabase", "PostgreSQL", "Docker"],
-              bullets: [
-                "Sistema ERP con dashboard analítico, gestión transaccional y generador dinámico de <strong>etiquetas QR</strong> vectoriales.",
-                "Predicción de demanda basada en modelos de <strong>series temporales</strong> y regresión lineal robusta."
-              ],
-              actions: [
-                { type: "deploy", label: "Producción", url: "https://hgf-repuestos.onrender.com/" },
-                { type: "code", url: "https://github.com/MaximilianoAntonio/HGF_Repuestos" }
-              ]
-            },
-            {
-              title: "Gestión de Flota Vehicular Autogestionada",
-              tag: "Producción Institucional",
-              profiles: "clinica software",
-              stack: ["Django REST", "Preact.js", "WebSockets", "HTML5/CSS3"],
-              bullets: [
-                "Arquitectura distribuida para el SSVQ, automatizando asignaciones críticas de vehículos de salud pública.",
-                "Construcción de SPA fluida sincronizada mediante canales asíncronos bidireccionales y control en tiempo real."
-              ],
-              actions: [
-                { type: "demo", url: "https://youtu.be/SWLqz3MG5k4" },
-                { type: "code", label: "Monolito", url: "https://github.com/MaximilianoAntonio/Asignacion-vehiculos" },
-                { type: "code", label: "Front", url: "https://github.com/MaximilianoAntonio/frontflota" }
-              ]
-            },
-            {
-              title: "GENCLA — Homologador de Ingeniería Clínica",
-              tag: "Académico & BI",
-              profiles: "data clinica",
-              stack: ["Python", "Vercel Core", "BI Intelligence", "Data Engineering"],
-              bullets: [
-                "Unificación, limpieza y normalización de bases de datos clínicas heterogéneas desde sistemas legacy.",
-                "Módulos de inteligencia de negocio (BI) con rankings multidimensionales de <strong>criticidad de dispositivos médicos</strong>."
-              ],
-              actions: [
-                { type: "tool", url: "https://gencla.vercel.app/" }
-              ]
-            },
-            {
-              title: "PUCO — Analizador de Licitaciones Estatales",
-              tag: "SaaS / Automatización",
-              profiles: "data software",
-              stack: ["Python", "TypeScript", "API REST", "Web Scraping", "ETL Pipelines"],
-              bullets: [
-                "Ingesta estratégica, filtrado semántico y preprocesamiento masivo de datos de licitaciones públicas chilenas.",
-                "Tuberías de datos (<strong>ETL</strong>) para consolidar información financiera e índices de competitividad comercial."
-              ],
-              actions: [
-                { type: "deploy", url: "https://puco.onrender.com/" },
-                { type: "code", url: "https://github.com/MaximilianoAntonio/PuCo" }
-              ]
-            },
-            {
-              title: "Brazo Robótico 3-GDL con Visión Artificial",
-              tag: "Robótica & Visión",
-              profiles: "ml hardware software",
-              stack: ["Python", "OpenCV", "Arduino", "Dynamixel AX-12A", "Impresión 3D"],
-              bullets: [
-                "Manipulador antropomórfico controlado por hardware embebido y lógica cinemática paramétrica en Python.",
-                "Pipeline de <strong>visión artificial</strong> para segmentación espacial, extracción geométrica y clasificación en tiempo real."
-              ],
-              actions: [
-                { type: "demo", url: "https://www.youtube.com/watch?v=Cd75hz88lqM" },
-                { type: "code", label: "Cinemática", url: "https://github.com/MaximilianoAntonio/ur3e" }
-              ]
-            },
-            {
-              title: "Robot Continuo Biomédico Exploratorio",
-              tag: "Bioingeniería / Hardware",
-              profiles: "clinica hardware investigacion",
-              stack: ["Arduino IDE", "Sensores EMG", "CAD Mecánico", "MATLAB"],
-              bullets: [
-                "Co-desarrollo de dispositivo hiper-redundante flexible para exploration interna quirúrgica o rehabilitación motora.",
-                "Acondicionamiento de señal para <strong>sensores electromiográficos (EMG)</strong> de superficie acoplados a vectores cinemáticos."
-              ],
-              actions: [
-                { type: "repo", label: "Repo FabLab", url: "https://github.com/FabLab-Projects/ProyectoRobotContinuo3" },
-                { type: "code", label: "Core", url: "https://github.com/Erj5/Continuum-Robot" }
-              ]
-            },
-            {
-              title: "Taller HMI por Reconocimiento de Gestos",
-              tag: "Transferencia Tecnológica",
-              profiles: "ml investigacion",
-              stack: ["Python", "OpenCV Core", "Computer Vision", "Doc Científica"],
-              bullets: [
-                "Diseño de interfaces Hombre-Máquina (<strong>HMI</strong>) no invasivas basadas en visión computacional.",
-                "Algoritmos base ligeros para procesamiento matricial de imágenes y mapeo cinemático de contornos de manos."
-              ],
-              actions: [
-                { type: "repo", label: "Repo Oficial", url: "https://github.com/fablab-UV/Taller-HMI-por-Gestos-FABLAB-UV-2026-" }
-              ]
-            },
-            {
-              title: "Prototipo de Incubadora Neonatal con Lazos PID",
-              tag: "Hardware Médico",
-              profiles: "clinica hardware software",
-              stack: ["Python", "Arduino Core", "Control PID", "MySQL", "IoT Architecture"],
-              bullets: [
-                "Implementación de un chasis termo-regulado controlado computacionalmente mediante algoritmos <strong>PID adaptativos</strong>.",
-                "Firmware de sensado de variables biomédicas para almacenamiento continuo de logs metabólicos históricos."
-              ],
-              actions: [
-                { type: "report", url: "https://github.com/MaximilianoAntonio/incubator-prototype/blob/main/Reporte%20Final%20Incubadora.pdf" },
-                { type: "repo", url: "https://github.com/MaximilianoAntonio/incubator-prototype" }
-              ]
-            }
-          ]
-        },
-        reconocimientos: {
-          title: "Reconocimientos y Constancias",
-          coursesTitle: "Cursos de Especialización y Actualización",
-          items: [
-            {
-              title: "III Concurso de Prototipado Ingeniería 2030 — Proyecto Ganador",
-              date: "Ago 2026",
-              org: "Universidad de Valparaíso — Programa Ingeniería 2030",
-              profiles: "clinica software ml",
-              bullets: [],
-              desc: "Financiamiento adjudicado como <strong>Director Alterno del proyecto BioCast</strong> (equipo FlussoMed) para desarrollar una plataforma cloud basada en <strong>IA generativa y optimización topológica</strong> que automatiza el diseño de órtesis personalizadas impresas en 3D directamente en el punto de atención clínica, junto al socio estratégico BIOQX SpA."
-            },
-            {
-              title: "Primera Escuela de Invierno iHEALTH",
-              date: "Jul 2025",
-              org: "Instituto Milenio iHEALTH — IA aplicada en Salud",
-              profiles: "ml data investigacion",
-              bullets: [],
-              desc: "Seleccionado nacional mediante concurso competitivo cerrado para cursar la formación avanzada en <strong>análisis matricial médico de datos</strong>, redes profundas neuronales y neurociencia computacional."
-            },
-            {
-              title: "Rally Latinoamericano de Innovación — 3er Lugar Regional",
-              date: "Oct 2024",
-              org: "Comité Organizador Regional — Categoría Impacto Social",
-              profiles: "clinica",
-              bullets: [],
-              desc: "Galardón por el diseño de una infraestructura técnica de comunicación de emergencia y despliegue tecnológico ágil para la coordinación ante catástrofes y desastres geográficos."
-            },
-            {
-              title: "Datathon Make Health Latam",
-              date: "Ene 2023",
-              org: "CENS (Chile) & Massachusetts Institute of Technology (MIT)",
-              profiles: "data investigacion",
-              bullets: [],
-              desc: "Participante destacado en la competencia de <strong>minería de datos médicos</strong> orientada a proponer arquitecturas clínicas escalables ante problemáticas demográficas complejas en América Latina."
-            }
-          ],
-          courses: [
-            { title: "Copilot y GitHub", date: "Jun 2026", org: "Academia RED & Microsoft", profiles: "ml data software", desc: "Integración de herramientas de IA generativa para aceleración de software y control de versiones distribuido. Folio: 9095932737MG." },
-            { title: "ExperiencIA LATAM", date: "Jun 2026", org: "Academia RED & Microsoft", profiles: "ml", desc: "Impacto socioeconómico de la Inteligencia Artificial, despliegue en la nube y adopción de arquitecturas cognitivas. Folio: 3553359018MG." },
-            { title: "IA para Líderes de Proyecto", date: "Jun 2026", org: "Academia RED & Microsoft", profiles: "ml data pm", desc: "Gobernanza y dirección de proyectos ingenieriles complejos utilizando modelos predictivos inteligentes. Folio: 8334574810MG." },
-            { title: "IA para Ejecutivos de TI", date: "Jun 2026", org: "Academia RED & Microsoft", profiles: "ml data software", desc: "Modernización de infraestructuras tecnológicas, escalabilidad y orquestación de servicios cloud. Folio: 7866165207MG." },
-            { title: "IA para Directores de PYMES", date: "Jun 2026", org: "Academia RED & Microsoft", profiles: "data", desc: "Flujos ágiles de transformación digital e integración de herramientas analíticas predictivas operativas. Folio: 0877919322MG." },
-            { title: "Protección de Datos Personales", date: "Jun 2026", org: "Academia RED — Ciberseguridad", profiles: "clinica data", desc: "Marcos éticos y regulatorios aplicables a la gobernanza de datos clínicos e historiales médicos privados. Folio: 3078213461MG." },
-            { title: "Ciberseguridad en el Trabajo", date: "Jun 2026", org: "Academia RED — Ciberseguridad", profiles: "clinica data", desc: "Análisis preventivo de vectores de ataque informáticos y mitigación de riesgos perimetrales de red. Folio: 0391765378MG." },
-            { title: "IA para la Vida y el Trabajo", date: "Jun 2026", org: "Academia RED & Microsoft", profiles: "ml", desc: "Fundamentos computacionales de inteligencia artificial y optimización de flujos de valor cognitivos. Folio: 5744337648MG." },
-            { title: "IA para Marketing y Ventas", date: "Jun 2026", org: "Academia RED & Microsoft", profiles: "data", desc: "Análisis predictivo del comportamiento de datos comerciales y segmentación algorítmica de bases. Folio: 7265359589MG." },
-            { title: "IA para Recursos Humanos", date: "Jun 2026", org: "Academia RED & Microsoft", profiles: "data", desc: "Arquitecturas analíticas para gestión de talento, auditoría predictiva y diseño organizacional optimizado. Folio: 5206747675MG." },
-            { title: "IA para Docentes", date: "Jun 2026", org: "Academia RED & Microsoft", profiles: "ml investigacion", desc: "Diseño instruccional técnico, transferencia de conocimiento e ingeniería y talleres didácticos. Folio: 9394018456MG." },
-            { title: "Organización Moderna", date: "Jun 2026", org: "Academia RED — Ciberseguridad", profiles: "data software pm", desc: "Optimización sistémica de procesos informáticos, marcos ágiles e integración de pipelines de datos. Folio: 7010164484MG." }
-          ]
-        },
-        habilidades: {
-          title: "Tech Stack & Habilidades Técnicas",
-          items: [
-            { label: "Lenguajes Core", value: "Go, Python (DSP & Data Science), C/C++, SQL (PostgreSQL/MySQL), JavaScript, TypeScript, Arduino C++" },
-            { label: "Frameworks & Backend", value: "Django Web Framework, FastAPI, Flask, Next.js, React, Preact.js, SSE, WebSockets, REST APIs, HL7 FHIR R4" },
-            { label: "Ciencia de Datos & IA", value: "APIs LLM / IA Generativa (ChatGPT, Gemini), YOLOX / ONNX, OC-SORT, Prompt Engineering, Pandas, NumPy, Scikit-learn, OpenCV (Procesamiento Numérico y Visión), Power BI, Looker Studio" },
-            { label: "Hardware & Fabricación", value: "CNC, Impresión 3D FDM/SLA avanzada, Instrumentación Biomédica (EMG, ECG), Raspberry Pi, ATMega" },
-            { label: "Diseño CAD/CAM & DevOps", value: "Autodesk Fusion 360, SolidWorks, AutoCAD, Git/GitHub, Vercel Deployments, Docker & Compose" },
-            { label: "Competencias Idiomas", value: "Español (Nativo), Inglés (Intermedio B1-B2 fluido), Italiano (Intermedio B1 conversacional)" }
-          ]
-        },
-        adicional: {
-          title: "Información Adicional",
-          blocks: [
-            { label: "Disponibilidad Profesional", text: "Ingeniero Civil Biomédico titulado con disponibilidad para liderar o integrarse a proyectos de arquitectura de software clínico interoperable (HL7 FHIR), IA aplicada a salud, ingeniería clínica hospitalaria, laboratorios de I+D y desarrollo de dispositivos biomédicos inteligentes (IoMT)." },
-            { label: "Vectores de Interés Técnico", text: "Procesamiento avanzado de neuroimágenes de conectividad estructural, diseño modular de exoesqueletos y robótica de asistencia motora, arquitectura e ingeniería de datos de salud en la nube, y automatización de procesos de ingeniería clínica a nivel hospitalario." }
-          ]
-        }
-      },
-      en: {
-        skipLink: "Skip to main content",
-        brandRole: "Civil Biomedical Engineer<br>Founder, CEO & CTO — FlussoMed",
-        lblLocation: "Location",
-        lblPhone: "Phone",
-        copyEmail: "Copy Email",
-        copied: "Copied!",
-        footCopy: "Portfolio © 2026",
-        heroEyebrow: "Professional Portfolio",
-        heroSubtitle: "Civil Biomedical Engineer · Founder, CEO & CTO at FlussoMed · Industrial Electronics Technician",
-        heroLede: "Specialized at the intersection of advanced engineering, software architecture, and healthcare, with hands-on experience in functional neuroimaging analysis, digital fabrication, and intelligent biomedical systems deployment.",
-        filterLabel: "Filter Resume (Select one or multiple profiles simultaneously):",
-        menuOpen: "Menu",
-        menuClose: "Close",
-        viewDemo: "Demo",
-        viewCode: "Code",
-        viewDeploy: "Deploy",
-        viewRepo: "Repository",
-        viewReport: "Report (PDF)",
-        viewTool: "Access Tool",
-        viewCredential: "View online credential",
-        viewOriginalCred: "View original credential",
-        ui: {
-          indexLabel: "Index",
-          scrollHint: "Scroll",
-          contactTitle: "Direct <em>contact</em>",
-          networkLabel: "Networks",
-          mastAria: "Index",
-          filterAria: "Professional profile filters",
-          menuAriaOpen: "Open menu",
-          menuAriaClose: "Close menu",
-          mobileAria: "Mobile index",
-          brandAria: "Maximiliano Gaete — Home",
-          metaDesc: "Professional portfolio of Maximiliano Gaete Pizarro. Graduated Civil Biomedical Engineer and Founder, CEO & CTO of FlussoMed, specialized in AI applied to healthcare, clinical interoperability, neuroimaging, and medical software development."
-        },
-        nav: {
-          perfil: "Professional Profile",
-          experiencia: "Experience",
-          formacion: "Education",
-          certificaciones: "Certifications",
-          proyectos: "Featured Projects",
-          reconocimientos: "Awards & Honors",
-          habilidades: "Tech Stack & Skills",
-          adicional: "Additional Info"
-        },
-        filters: {
-          all: "View All",
-          data: "Data Science / BI",
-          ml: "Machine Learning & AI",
-          software: "Software / Backend",
-          clinica: "Clinical Engineering",
-          hardware: "Digital Fabrication",
-          investigacion: "Research / R&D",
-          pm: "Project Management / Product Owner"
-        },
-        profile: {
-          title: "Professional Profile",
-          text: "Specialized in the design and implementation of critical healthcare technologies, demonstrating advanced capabilities in:",
-          list: [
-            "Research in <strong>structural/functional neuroimaging</strong> and brain network connectivity.",
-            "<strong>Advanced digital fabrication</strong>, reverse engineering, and rapid prototyping within FabLab environments.",
-            "Development of medical robotics, biomedical instrumentation, telemetry, and computer vision.",
-            "Designing <strong>robust software architectures</strong> (ETL, REST APIs, Dashboards) using Go, Python, TypeScript, and SQL."
-          ],
-          tail: "Proactive approach focused on building highly scalable bio-engineering systems, algorithmic optimization, and delivering a profound social impact on clinical care and medical research."
-        },
-        profileLeads: {
-          all: "Graduated Civil Biomedical Engineer from the University of Valparaíso and Founder, CEO & CTO of FlussoMed, with prior training as an Industrial Electronics Technician and international specialization in AI applied to healthcare through an Erasmus+ stay at the Università di Bologna. A hybrid profile that integrates hardware, interoperable clinical software architecture, and AI to develop technology solutions with real impact on the healthcare sector.",
-          data: "Profile focused on Data Science and Business Intelligence for the healthcare sector: design and implementation of complex analytical pipelines (ETL), clinical database normalization, and interactive reporting that turns raw data into actionable insights for decision-making.",
-          ml: "International specialization in Artificial Intelligence and Machine Learning applied to medicine at the Università di Bologna, with experience in the automated preprocessing of massive neuroimaging datasets (fMRI, dTI) and the development of deep neural models for computer-aided medical diagnosis.",
-          software: "Development profile oriented toward software architecture for the healthcare sector: robust REST APIs, real-time synchronization via WebSockets, and secure integrations in distributed web environments, with proficiency in Python, TypeScript, and relational databases.",
-          clinica: "Oriented toward healthcare technology management: planning of preventive, predictive, and corrective maintenance for critical infrastructure, compliance with strict institutional safety protocols, and optimization of operational resources in hospital environments.",
-          hardware: "Specialized in medical hardware development, motor-assist robotics, and bioelectric instrumentation (EMG/ECG sensors), with command of advanced parametric CAD/CAM design workflows and digital fabrication in FabLab environments.",
-          investigacion: "Scientific, research-oriented profile focused on modeling complex bioengineering systems, analyzing structural and functional brain network connectivity, and applying reverse engineering to medical device design.",
-          pm: "Trained in technology project management and agile methodologies (Scrum), with Project Management coursework at the Università di Bologna and Google Project Management certification. Experienced in leading technical training programs, coordinating maintenance plans for critical infrastructure, and managing engineering tenders through public procurement platforms."
-        },
-        experiencia: {
-          title: "Work Experience",
-          items: [
-            {
-              title: "Founder, CEO & CTO — FlussoMed",
-              org: "Healthtech Startup · Hospital Provincial Marga Marga (Thesis), Hospital Dr. Gustavo Fricke & BioCast (Ing. 2030 UV)",
-              date: "May 2026 — Present",
-              profiles: "pm software ml clinica data investigacion",
-              bullets: [
-                "<strong>Hospital Provincial Marga Marga (HPMM / SSVQ) — Thesis (GESCA Integra):</strong> Designed and implemented a distributed bed management and emergency-law rescue platform (Law 19.650 / D.S. 37/2009) in <strong>Go 1.26</strong>, <strong>PostgreSQL 17</strong> (append-only Event Store with SHA-256 hash chaining), and <strong>React 19</strong>, featuring <strong>HL7 FHIR R4 (CL-Core)</strong> interoperability, <strong>Law 21.719</strong> compliance (ARCO+ crypto-shredding), <strong>GRD-FONASA</strong> analytics, 271 automated tests (~87.6% coverage), and operational validation with HPMM's Bed Management team.",
-                "<strong>Hospital Dr. Gustavo Fricke (HGF / SSVQ) — HGF Repuestos:</strong> Developed and deployed to production a predictive spare-parts inventory web system with QR traceability and automated DOCX/PDF request generation for the Biomedical Engineering Unit.",
-                "<strong>BioCast (Winning project · III Ingeniería 2030 Prototyping Contest UV):</strong> Executive and technical direction of a <em>scan-to-STL</em> cloud SaaS platform powered by <strong>generative AI, topology optimization, and FEA validation</strong> to automate patient-specific 3D-printed orthoses (&lt; 10 min) alongside strategic partner BIOQX SpA.",
-                "<strong>FlussoMed Vision (CCTV + AI):</strong> Architected and built a real-time medical equipment tracking MVP using computer vision (<strong>YOLOX/ONNX + OC-SORT</strong>), a <strong>FastAPI + WebSockets</strong> backend, and a command-center dashboard."
-              ]
-            },
-            {
-              title: "Software & Artificial Intelligence Developer",
-              org: "University of Valparaíso · Project UVA24991 — Educational Innovation in Electromedicine II",
-              date: "Jul 2026 — Dec 2026",
-              profiles: "software ml data investigacion",
-              bullets: [
-                "Full-stack MVP development of an <strong>adaptive web platform with generative AI</strong> for the Electromedicine II course (Biomedical Engineering), employing agile Scrum methodologies with Python (Django/Flask), React, and PostgreSQL.",
-                "Integration and orchestration of <strong>foundational LLM APIs</strong> (ChatGPT, Gemini, Copilot) powering Socratic pedagogical tutoring, assisted problem solving, and real-time formative conceptual feedback.",
-                "Designed and implemented a <strong>learning analytics and telemetry pipeline</strong> for automated tracking of user interaction metrics, session durations, navigation patterns, and academic progression.",
-                "Interdisciplinary collaboration in the <strong>techno-pedagogical design</strong> of active-learning modules engineered to prevent rote memorization and cultivate critical analytical reasoning in medical technology."
-              ]
-            },
-            {
-              title: "Research and Development Engineering Intern",
-              org: "iHEALTH Millennium Institute · Chile",
-              date: "Jan 2026 — Mar 2026",
-              profiles: "data ml investigacion",
-              bullets: [
-                "Research assistant in Stream 4: Assessing disruption of <strong>functional brain networks</strong> in oncological patients using advanced neuroimaging techniques (<strong>fMRI, dTI</strong>) and mathematical brain connectivity analysis.",
-                "Designed and implemented scripts and <strong>Machine Learning workflows</strong> for the automated preprocessing and cleaning of massive neuroimaging datasets."
-              ]
-            },
-            {
-              title: "Maintenance Operator — National Congress",
-              org: "SVA Workers Cooperative · Valparaíso, Chile",
-              date: "Jan 2025 — Feb 2025",
-              profiles: "clinica",
-              bullets: [
-                "Comprehensive management of preventive, predictive, and corrective maintenance for <strong>complex CCTV systems</strong>, early fire detection networks, and structured cabling within the critical infrastructure of the National Congress.",
-                "Advanced technical updates of electrical blueprints and network diagrams; real-time troubleshooting under strict institutional security protocols."
-              ]
-            },
-            {
-              title: "Laboratory Assistant",
-              org: "FabLab UV — University of Valparaíso · Chile",
-              date: "Mar 2023 — Dec 2026",
-              profiles: "hardware investigacion pm",
-              bullets: [
-                "Technical leadership of the <strong>full lifecycle of university projects</strong> for students and faculty: requirements gathering, design, prototyping, validation, and delivery.",
-                "Training and mentoring of students and academics in <strong>digital fabrication technologies</strong>: 3D printing (FDM/SLA), CNC milling, CO2 laser cutting, and parametric CAD/CAM design.",
-                "Coordination and <strong>leadership of multidisciplinary work teams</strong> in innovation projects, managing lab resources, deadlines, and safety standards.",
-                "Technical lead for corrective maintenance and <strong>micrometric calibration</strong> of the laboratory's industrial machinery.",
-                "Developed <strong>reverse engineering</strong> projects applied to designing enclosures, fixtures, and chassis for biomedical hardware."
-              ]
-            },
-            {
-              title: "Intern — Maintenance Department",
-              org: "Chamber of Deputies of Chile · Valparaíso, Chile",
-              date: "Aug 2024 — Sep 2024",
-              profiles: "clinica pm",
-              bullets: [
-                "Technical planning and supervision of preventive maintenance strategies applied to audiovisual and HVAC equipment in the primary legislative chambers.",
-                "Technical administrative management and bidding for engineering supplies via the official public procurement platform of the Chilean State (<strong>Mercado Público</strong>)."
-              ]
-            },
-            {
-              title: "Surveying Assistant & Equipment Maintenance",
-              org: "Incigeo SPA · Chile",
-              date: "2022 — 2023",
-              profiles: "data clinica",
-              bullets: [
-                "Field data processing and operational support in geodetic and topographical surveys for massive civil works.",
-                "Responsible for preventive calibration and inspection of total stations, GNSS receivers, and geographic positioning software."
-              ]
-            }
-          ]
-        },
-        formacion: {
-          title: "Education",
-          items: [
-            {
-              title: "Erasmus+ Exchange Student",
-              org: "Alma Mater Studiorum — Università di Bologna · Italy",
-              date: "Sep 2025 — Feb 2026",
-              bullets: [
-                "<b>Approved Graduate Courses:</b> Artificial Intelligence for Medicine, Bioimmagini e Ingegneria Clinica, Project Work in AI for Industry, Project Management and Soft Skills, Machine Learning and Data Mining.",
-                "<b>Area of Specialization:</b> Implementation of <strong>Convolutional Neural Networks (CNN)</strong> in medical image diagnosis, clinical Big Data management, and hospital predictive models."
-              ]
-            },
-            {
-              title: "Civil Biomedical Engineering (Graduated) · B.Sc. in Biomedical Engineering",
-              org: "University of Valparaíso · Chile",
-              date: "2021 — 2026",
-              bullets: [
-                "<b>Status:</b> Graduated Civil Biomedical Engineer. Focus on <strong>Advanced Bioinstrumentation</strong>, Healthcare Information Systems (HIS), clinical interoperability, and Digital Signal Processing (DSP).",
-                "<b>Capstone Thesis (HPMM / SSVQ):</b> <em>Design of a Platform for Emergency Law Patient Rescue and Patient Traceability: Integration of an Institutional Bed Control System</em> (GESCA Integra)."
-              ]
-            },
-            {
-              title: "Industrial Electronics Technician",
-              org: "Colegio Salesiano de Valparaíso · Chile",
-              date: "2017 — 2020",
-              bullets: [
-                "Specialized training in sequential automation, <strong>hardwired and programmed logic (PLC)</strong>, printed circuit board (PCB) design, and industrial electronic power control."
-              ]
-            }
-          ]
-        },
-        certificaciones: {
-          title: "Professional Certifications",
-          items: [
-            {
-              platform: "University of Valparaíso",
-              title: "Advanced Digital Fabrication (FAB-D)",
-              desc: "90 accredited hours in global FabLab methodologies. Parametric <strong>CAD/CAM environments</strong>, CNC optimization, and medical electronic hardware packaging.",
-              link: "https://drive.google.com/file/d/1evt4FpQzL9LuA9la4xAQsxKdmMFZgI60/view?usp=sharing",
-              type: "original",
-              profiles: "hardware investigacion"
-            },
-            {
-              platform: "Google — Coursera",
-              title: "Google Business Intelligence",
-              desc: "Designing data warehousing architectures, structuring <strong>complex analytical pipelines (ETL)</strong>, and large-scale dashboard optimization.",
-              link: "https://www.coursera.org/account/accomplishments/specialization/G8S1T4CKDO53",
-              type: "online",
-              profiles: "data software"
-            },
-            {
-              platform: "Google — Coursera",
-              title: "Google Data Analytics",
-              desc: "Full data analytics lifecycle. Advanced hands-on proficiency in relational databases (<strong>SQL</strong>), analytical programming in <strong>R Core</strong>, and structured mining.",
-              link: "https://www.coursera.org/account/accomplishments/specialization/96B4VBQYHBBP",
-              type: "online",
-              profiles: "data"
-            },
-            {
-              platform: "Google — Coursera",
-              title: "Data-Driven Decision Making",
-              desc: "Formulating robust analytical statistical hypotheses, data modeling, and governance across complex IT infrastructures and architectures.",
-              link: "https://www.coursera.org/account/accomplishments/specialization/WVEPE3UG3EEE",
-              type: "online",
-              profiles: "data ml"
-            },
-            {
-              platform: "Google — Coursera",
-              title: "Google AI Essentials",
-              desc: "Advanced application of Generative Artificial Intelligence, <strong>prompt engineering</strong>, and ethical deployment of foundational models.",
-              link: "https://www.coursera.org/account/accomplishments/specialization/Y62SPQVRY19Z",
-              type: "online",
-              profiles: "ml investigacion"
-            },
-            {
-              platform: "Google — Coursera",
-              title: "Google Advanced Data Analytics",
-              desc: "Advanced statistical analysis, predictive modeling, and <strong>applied machine learning in Python</strong>, with professional-grade data visualization.",
-              link: "https://www.coursera.org/account/accomplishments/specialization/J2EY5Q4FB43Q",
-              type: "online",
-              profiles: "data ml"
-            },
-            {
-              platform: "Google — Coursera",
-              title: "Google Digital Marketing & E-commerce",
-              desc: "Digital marketing strategies, <strong>SEO/SEM</strong>, e-commerce analytics, and campaign management with <strong>Google Ads and Analytics</strong>.",
-              link: "https://www.coursera.org/account/accomplishments/specialization/HZVHA6I550B2",
-              type: "online",
-              profiles: "data"
-            },
-            {
-              platform: "Google — Coursera",
-              title: "Google Project Management",
-              desc: "End-to-end project management under <strong>agile and traditional methodologies (Scrum)</strong>, strategic planning, and risk and stakeholder management.",
-              link: "https://www.coursera.org/account/accomplishments/specialization/AH11XPFNI02W",
-              type: "online",
-              profiles: "data software pm"
-            },
-            {
-              platform: "Google — Coursera",
-              title: "Google People Management Essentials",
-              desc: "Team leadership fundamentals, <strong>talent management</strong>, effective communication, and organizational development.",
-              link: "https://www.coursera.org/account/accomplishments/specialization/ZR4IS9LADJN4",
-              type: "online",
-              profiles: "software investigacion pm"
-            }
-          ]
-        },
-        proyectos: {
-          title: "Featured Projects",
-          items: [
-            {
-              title: "GESCA Integra — Bed Management & Emergency Law",
-              tag: "HPMM / SSVQ Thesis · FlussoMed",
-              profiles: "software clinica data pm",
-              stack: ["Go 1.26", "PostgreSQL 17", "React 19", "TypeScript", "HL7 FHIR R4", "SSE", "Docker"],
-              bullets: [
-                "Hospital platform built on <strong>append-only Event Sourcing</strong> (SHA-256 hash chaining), real-time SSE timers for Law 19.650 rescues, <strong>HL7 FHIR R4 / v2.5.1</strong> interoperability, <strong>GRD-FONASA</strong> analytics, and <strong>Law 21.719</strong> compliance via ARCO+ crypto-shredding.",
-                "Qualitatively validated with HPMM's Bed Management team alongside the <strong>ChileGen Clínico</strong> synthetic testbed: 44 REST endpoints, 271 automated tests (~87.6% coverage with <code>-race</code>), and 142 ms mean latency at 150 req/s."
-              ],
-              actions: []
-            },
-            {
-              title: "BioCast — Scan-to-STL Cloud SaaS for 3D Orthoses",
-              tag: "FlussoMed · Ing. 2030 UV Winner",
-              profiles: "ml software clinica hardware pm",
-              stack: ["Python", "FastAPI", "Next.js", "Three.js", "Open3D", "FEA / SIMP", "ONNX"],
-              bullets: [
-                "Automated <em>scan-to-STL</em> design of custom wrist and forearm orthoses in <strong>&lt; 10 minutes</strong>, combining <strong>GNN</strong> anatomical segmentation, AI-accelerated topology optimization (GNO surrogate), and structural <strong>FEA</strong> validation.",
-                "Monorepo architecture featuring an interactive 3D clinical QA viewer and edge pseudonymization compliant with <strong>Law 21.719</strong>."
-              ],
-              actions: []
-            },
-            {
-              title: "FlussoMed Vision — Medical Equipment Tracking (CCTV + AI)",
-              tag: "FlussoMed · Computer Vision",
-              profiles: "ml software clinica data",
-              stack: ["Python", "YOLOX / ONNX", "OC-SORT", "FastAPI", "WebSockets", "React"],
-              bullets: [
-                "Computer vision pipeline over CCTV feeds for detection (<strong>YOLOX/ONNX</strong>) and multi-object tracking with persistent IDs (<strong>OC-SORT</strong>), location state machine, and operational time accounting.",
-                "Real-time <strong>FastAPI + WebSockets</strong> backend, command-center dashboard, and 100% permissive open-source stack (MIT / Apache-2.0 / BSD)."
-              ],
-              actions: []
-            },
-            {
-              title: "Generative AI Adaptive Learning Platform",
-              tag: "Educational Innovation / UVA24991",
-              profiles: "software ml data investigacion",
-              stack: ["Python", "Django", "React", "LLM APIs", "PostgreSQL", "Learning Analytics"],
-              bullets: [
-                "Educational web platform powered by <strong>generative AI</strong> designed to support personalized adaptive learning and conceptual understanding in Electromedicine II.",
-                "Interactive AI-assisted tutoring module, real-time formative feedback, and automated <strong>learning analytics telemetry</strong>."
-              ],
-              actions: []
-            },
-            {
-              title: "Biomedical DSP — Processing Suite",
-              tag: "University Educational & SaaS",
-              profiles: "data clinica software",
-              stack: ["Python", "JavaScript", "TypeScript", "DSP Core", "Tailwind CSS"],
-              bullets: [
-                "Web-based <strong>university educational platform</strong> dedicated to Biomedical Digital Signal Processing (<strong>DSP</strong>) including ECG, EEG, and EMG.",
-                "Real-time analytical pipelines: <strong>IIR/FIR</strong> filters, adaptive noise canceling (Notch), and interactive <strong>FFT</strong> arrays."
-              ],
-              actions: [
-                { type: "deploy", url: "https://biomedical-dsp-uv.vercel.app/" },
-                { type: "code", label: "Backend", url: "https://github.com/MaximilianoAntonio/Biomedical-DSP" },
-                { type: "code", label: "Frontend", url: "https://github.com/MaximilianoAntonio/Biomedical-DSP-UV" }
-              ]
-            },
-            {
-              title: "HGF Repuestos — Predictive Inventory",
-              tag: "Hospital Production · HGF / FlussoMed",
-              profiles: "data software clinica",
-              stack: ["React", "TypeScript", "Node.js", "Supabase", "PostgreSQL", "Docker"],
-              bullets: [
-                "ERP system incorporating an analytical dashboard, transactional engineering, and a dynamic vector <strong>QR code</strong> generator.",
-                "Demand forecasting based on <strong>time-series</strong> algorithms and robust linear regression models."
-              ],
-              actions: [
-                { type: "deploy", label: "Production", url: "https://hgf-repuestos.onrender.com/" },
-                { type: "code", url: "https://github.com/MaximilianoAntonio/HGF_Repuestos" }
-              ]
-            },
-            {
-              title: "Self-Managed Fleet Tracking System",
-              tag: "Institutional Production",
-              profiles: "clinica software",
-              stack: ["Django REST", "Preact.js", "WebSockets", "HTML5/CSS3"],
-              bullets: [
-                "Distributed architecture deployed for SSVQ, automating critical public health vehicle management.",
-                "Built a fluid SPA synchronized via asynchronous bidirectional channels for real-time tracking control."
-              ],
-              actions: [
-                { type: "demo", url: "https://youtu.be/SWLqz3MG5k4" },
-                { type: "code", label: "Monolith", url: "https://github.com/MaximilianoAntonio/Asignacion-vehiculos" },
-                { type: "code", label: "Front", url: "https://github.com/MaximilianoAntonio/frontflota" }
-              ]
-            },
-            {
-              title: "GENCLA — Clinical Engineering Matcher",
-              tag: "Academic & BI",
-              profiles: "data clinica",
-              stack: ["Python", "Vercel Core", "BI Intelligence", "Data Engineering"],
-              bullets: [
-                "Unification, cleanup, and normalization of highly heterogeneous clinical databases parsed from legacy frameworks.",
-                "Business intelligence (BI) modules computing multi-dimensional <strong>medical device criticality rankings</strong>."
-              ],
-              actions: [
-                { type: "tool", url: "https://gencla.vercel.app/" }
-              ]
-            },
-            {
-              title: "PUCO — State Procurement Analyzer",
-              tag: "SaaS / Automation",
-              profiles: "data software",
-              stack: ["Python", "TypeScript", "REST API", "Web Scraping", "ETL Pipelines"],
-              bullets: [
-                "Strategic data ingestion, semantic filtering, and massive preprocessing of Chilean public tender bids.",
-                "Data plumbing pipelines (<strong>ETL</strong>) yielding financial metrics and commercial competitiveness indices."
-              ],
-              actions: [
-                { type: "deploy", url: "https://puco.onrender.com/" },
-                { type: "code", url: "https://github.com/MaximilianoAntonio/PuCo" }
-              ]
-            },
-            {
-              title: "3-DOF Robotic Arm with Computer Vision",
-              tag: "Robotics & Vision",
-              profiles: "ml hardware software",
-              stack: ["Python", "OpenCV", "Arduino", "Dynamixel AX-12A", "3D Printing"],
-              bullets: [
-                "Anthropomorphic manipulator driven by custom embedded hardware control loops and parametric kinematics compiled in Python.",
-                "<strong>Computer vision</strong> pipeline performing spatial segmentation, geometric extraction, and real-time indexing algorithms."
-              ],
-              actions: [
-                { type: "demo", url: "https://www.youtube.com/watch?v=Cd75hz88lqM" },
-                { type: "code", label: "Kinematics", url: "https://github.com/MaximilianoAntonio/ur3e" }
-              ]
-            },
-            {
-              title: "Continuum Biomedical Exploratory Robot",
-              tag: "Bioengineering / Hardware",
-              profiles: "clinica hardware investigacion",
-              stack: ["Arduino IDE", "EMG Sensors", "Mechanical CAD", "MATLAB"],
-              bullets: [
-                "Co-developed a highly redundant flexible platform built for minimally invasive surgical diagnostics or motor therapy systems.",
-                "Signal conditioning setup engineered for surface <strong>electromyographic (EMG) sensors</strong> bound to kinematic control scripts."
-              ],
-              actions: [
-                { type: "repo", label: "FabLab Repo", url: "https://github.com/FabLab-Projects/ProyectoRobotContinuo3" },
-                { type: "code", label: "Core", url: "https://github.com/Erj5/Continuum-Robot" }
-              ]
-            },
-            {
-              title: "HMI Workshop via Gesture Recognition",
-              tag: "Tech Transfer",
-              profiles: "ml investigacion",
-              stack: ["Python", "OpenCV Core", "Computer Vision", "Scientific Doc"],
-              bullets: [
-                "Designed non-invasive Human-Machine Interfaces (<strong>HMI</strong>) powered by computational vision frameworks.",
-                "Lightweight structural matrix algorithms processing vector streams and performing kinematic tracking of hand contours."
-              ],
-              actions: [
-                { type: "repo", label: "Official Repo", url: "https://github.com/fablab-UV/Taller-HMI-por-Gestos-FABLAB-UV-2026-" }
-              ]
-            },
-            {
-              title: "Neonatal Incubator Prototype via PID Loops",
-              tag: "Medical Hardware",
-              profiles: "clinica hardware software",
-              stack: ["Python", "Arduino Core", "PID Control", "MySQL", "IoT Architecture"],
-              bullets: [
-                "Assembled a closed thermo-regulated environment actively driven via compute-bound <strong>adaptive PID algorithms</strong>.",
-                "Biomedical telemetry sensor array engineering continuous firmware stack logging historic metabolic indexes."
-              ],
-              actions: [
-                { type: "report", url: "https://github.com/MaximilianoAntonio/incubator-prototype/blob/main/Reporte%20Final%20Incubadora.pdf" },
-                { type: "repo", url: "https://github.com/MaximilianoAntonio/incubator-prototype" }
-              ]
-            }
-          ]
-        },
-        reconocimientos: {
-          title: "Awards and Honors",
-          coursesTitle: "Specialization and Continuing Education",
-          items: [
-            {
-              title: "III Ingeniería 2030 Prototyping Contest — Winning Project",
-              date: "Aug 2026",
-              org: "University of Valparaíso — Ingeniería 2030 Program",
-              profiles: "clinica software ml",
-              bullets: [],
-              desc: "Awarded project funding as <strong>Deputy Project Director of BioCast</strong> (FlussoMed team) to build a cloud platform powered by <strong>generative AI and topology optimization</strong> that automates the design of patient-specific 3D-printed orthoses directly at the clinical point of care, alongside strategic partner BIOQX SpA."
-            },
-            {
-              title: "First iHEALTH Winter School",
-              date: "Jul 2025",
-              org: "iHEALTH Millennium Institute — AI applied to Healthcare",
-              profiles: "ml data investigacion",
-              bullets: [],
-              desc: "Selected nationally via a highly competitive and closed call to undergo advanced training in <strong>medical data matrix analysis</strong>, deep neural layers, and computational neuroscience."
-            },
-            {
-              title: "Latin American Innovation Rally — 3rd Regional Place",
-              date: "Oct 2024",
-              org: "Regional Organizing Committee — Social Impact Track",
-              profiles: "clinica",
-              bullets: [],
-              desc: "Awarded for designing an agile communications infrastructure and emergency response node orchestrated for swift disaster relief management."
-            },
-            {
-              title: "Datathon Make Health Latam",
-              date: "Jan 2023",
-              org: "CENS (Chile) & Massachusetts Institute of Technology (MIT)",
-              profiles: "data investigacion",
-              bullets: [],
-              desc: "Distinguished competitor in the <strong>clinical data mining</strong> hackathon, tasked with structuring scalable healthcare system blueprints confronting complex Latin American demographic models."
-            }
-          ],
-          courses: [
-            { title: "Copilot and GitHub", date: "Jun 2026", org: "RED Academy & Microsoft", profiles: "ml data software", desc: "Integrating generative AI engines for accelerated programming lifecycles and source code architecture loops. Id: 9095932737MG." },
-            { title: "ExperiencIA LATAM", date: "Jun 2026", org: "RED Academy & Microsoft", profiles: "ml", desc: "Socioeconomic disruptions of Artificial Intelligence engines, cloud scaling systems, and cognitive asset matrices. Id: 3553359018MG." },
-            { title: "AI for Project Managers", date: "Jun 2026", org: "RED Academy & Microsoft", profiles: "ml data pm", desc: "Project lifecycle governance and technical management of engineering structures using intelligent algorithms. Id: 8334574810MG." },
-            { title: "AI for IT Executives", date: "Jun 2026", org: "RED Academy & Microsoft", profiles: "ml data software", desc: "Modernizing corporate technical structures, computational scalability, and cloud microservices orchestration. Id: 7866165207MG." },
-            { title: "AI for SMB Directors", date: "Jun 2026", org: "RED Academy & Microsoft", profiles: "data", desc: "Agile digital transformation tracks and automated onboarding layouts parsing predictive asset fields. Id: 0877919322MG." },
-            { title: "Personal Data Protection", date: "Jun 2026", org: "RED Academy — Cybersecurity", profiles: "clinica data", desc: "Ethical frameworks, statutory directives, and compliance protocols governing clinical data structures and patient privacy. Id: 3078213461MG." },
-            { title: "Cybersecurity at the Workplace", date: "Jun 2026", org: "RED Academy — Cybersecurity", profiles: "clinica data", desc: "Preventive auditing of system threat vectors, defensive encryption, and edge infrastructure hazard mitigation. Id: 0391765378MG." },
-            { title: "AI for Life and Work", date: "Jun 2026", org: "RED Academy & Microsoft", profiles: "ml", desc: "Algorithmic properties of compute intelligence blocks and task management scaling loops. Id: 5744337648MG." },
-            { title: "AI for Marketing and Sales", date: "Jun 2026", org: "RED Academy & Microsoft", profiles: "data", desc: "Predictive modelling indexing commercial consumer metrics and database profiling matrices. Id: 7265359589MG." },
-            { title: "AI for Human Resources", date: "Jun 2026", org: "RED Academy & Microsoft", profiles: "data", desc: "Analytical frameworks modeling talent assessment structures, predictive analysis, and structural designs. Id: 5206747675MG." },
-            { title: "AI for Educators", date: "Jun 2026", org: "RED Academy & Microsoft", profiles: "ml investigacion", desc: "Technical instructional design layout, systemic knowledge transfer loops, and practical developer tracks. Id: 9394018456MG." },
-            { title: "The Modern Organization", date: "Jun 2026", org: "RED Academy — Cybersecurity", profiles: "data software pm", desc: "Systemic optimization workflows across IT networks, agile execution, and scalable data pipeline configurations. Id: 7010164484MG." }
-          ]
-        },
-        habilidades: {
-          title: "Tech Stack & Technical Skills",
-          items: [
-            { label: "Core Languages", value: "Go, Python (DSP & Data Science), C/C++, SQL (PostgreSQL/MySQL), JavaScript, TypeScript, Arduino C++" },
-            { label: "Frameworks & Backend", value: "Django Web Framework, FastAPI, Flask, Next.js, React, Preact.js, SSE, WebSockets, REST APIs, HL7 FHIR R4" },
-            { label: "Data Science & AI", value: "LLM APIs / Generative AI (ChatGPT, Gemini), YOLOX / ONNX, OC-SORT, Prompt Engineering, Pandas, NumPy, Scikit-learn, OpenCV (Matrix Processing & Vision), Power BI, Looker Studio" },
-            { label: "Hardware & Fabrication", value: "CNC, Advanced FDM/SLA 3D Printing, Biomedical Instrumentation (EMG, ECG), Raspberry Pi, ATMega" },
-            { label: "CAD/CAM & DevOps", value: "Autodesk Fusion 360, SolidWorks, AutoCAD, Git/GitHub, Vercel Deployments, Docker & Compose" },
-            { label: "Language Skills", value: "Spanish (Native), English (Intermediate B1-B2 Fluent), Italian (Intermediate B1 Conversational)" }
-          ]
-        },
-        adicional: {
-          title: "Additional Information",
-          blocks: [
-            { label: "Professional Availability", text: "Graduated Civil Biomedical Engineer available to lead or join projects in interoperable clinical software architecture (HL7 FHIR), healthcare AI, hospital clinical engineering, R&D laboratories, and intelligent biomedical devices (IoMT)." },
-            { label: "Technical Interest Vectors", text: "Advanced structural and functional brain connectivity neuroimaging pipelines, modular biomechanical exoskeleton engineering, cloud-based healthcare data architecture, and full hospital clinical infrastructure lifecycle automation." }
-          ]
-        }
-      }
-    };
-
-    let currentLang = "es";
-    let selectedProfiles = new Set(['all']);
-
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // --- OBSERVADOR DE REVEAL (declarado antes de los renders) ---
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.06 });
-
-    // --- RENDERIZADORES DE CONTENIDO INTERNACIONALIZADO ---
-    function renderStaticText(lang) {
-      const data = I18N_DATA[lang];
-      document.documentElement.lang = lang;
-      document.title = lang === "es" ? "Maximiliano Gaete — Portafolio" : "Maximiliano Gaete — Portfolio";
-
-      document.getElementById('txt-skip-link').innerText = data.skipLink;
-      document.getElementById('txt-brand-role').innerHTML = data.brandRole;
-      document.getElementById('txt-lbl-location').innerText = data.lblLocation;
-      document.getElementById('txt-lbl-phone').innerText = data.lblPhone;
-      document.getElementById('txt-copy-email-btn').innerText = data.copyEmail;
-      document.getElementById('txt-foot-copy').innerText = data.footCopy;
-
-      // Hero
-      document.getElementById('txt-hero-eyebrow').innerText = data.heroEyebrow;
-      document.getElementById('txt-hero-subtitle').innerText = data.heroSubtitle;
-      document.getElementById('txt-hero-lede').innerText = data.heroLede;
-      document.getElementById('txt-filter-label').innerText = data.filterLabel;
-
-      // Microcopy estructural
-      document.getElementById('txt-ui-index').innerText = data.ui.indexLabel;
-      document.getElementById('txt-ui-scroll').innerHTML = `<i class="ph ph-arrow-down" aria-hidden="true"></i> ${data.ui.scrollHint}`;
-      document.getElementById('txt-ui-contact').innerHTML = data.ui.contactTitle;
-      document.getElementById('txt-ui-network').innerText = data.ui.networkLabel;
-      document.getElementById('mast-nav').setAttribute('aria-label', data.ui.mastAria);
-      document.getElementById('mobile-nav').setAttribute('aria-label', data.ui.mobileAria);
-      document.querySelector('.brand').setAttribute('aria-label', data.ui.brandAria);
-      const metaDescTag = document.querySelector('meta[name="description"]');
-      if (metaDescTag) metaDescTag.setAttribute('content', data.ui.metaDesc);
-      const ogDescTag = document.querySelector('meta[property="og:description"]');
-      if (ogDescTag) ogDescTag.setAttribute('content', data.ui.metaDesc);
-      document.getElementById('filter-buttons-container').setAttribute('aria-label', data.ui.filterAria);
-
-      // Botón de menú (respeta estado abierto/cerrado)
-      updateMenuToggle();
-
-      // Enlaces de navegación (masthead + overlay móvil + rótulos de riel)
-      document.querySelectorAll('[data-navkey]').forEach(link => {
-        const key = link.getAttribute('data-navkey');
-        if (!data.nav[key]) return;
-        const num = link.querySelector('.mm-num');
-        link.innerText = data.nav[key];
-        if (num) link.prepend(num);
-      });
-      document.querySelectorAll('[data-rail]').forEach(rail => {
-        const key = rail.getAttribute('data-rail');
-        if (data.nav[key]) rail.innerText = data.nav[key];
-      });
-
-      // Sección Perfil (estáticos)
-      document.getElementById('perfil-title').innerText = data.profile.title;
-      document.getElementById('txt-profile-text').innerText = data.profile.text;
-      document.getElementById('txt-profile-tail').innerText = data.profile.tail;
-
-      const pList = document.getElementById('txt-profile-list');
-      pList.innerHTML = "";
-      data.profile.list.forEach(item => {
-        const li = document.createElement('li');
-        li.innerHTML = item;
-        pList.appendChild(li);
-      });
-
-      // Estado del selector de idioma
-      document.querySelectorAll('.lang-option').forEach(opt => {
-        const isActive = opt.getAttribute('data-lang') === lang;
-        opt.classList.toggle('active', isActive);
-        opt.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-      });
-    }
-
-    function renderExperiencia(lang) {
-      const container = document.getElementById('experiencia-container');
-      container.innerHTML = "";
-      const data = I18N_DATA[lang].experiencia;
-      document.getElementById('exp-title').innerText = data.title;
-
-      data.items.forEach(item => {
-        const block = document.createElement('article');
-        block.className = "exp-entry reveal";
-        block.setAttribute('data-profile', item.profiles);
-
-        let bulletsHtml = "";
-        item.bullets.forEach(b => { bulletsHtml += `<li>${b}</li>`; });
-
-        block.innerHTML = `
-          <h3 class="exp-title">${item.title}</h3>
-          <time class="entry-date">${item.date}</time>
-          <div class="entry-org">${item.org}</div>
-          <ul class="content-list">${bulletsHtml}</ul>
-        `;
-        container.appendChild(block);
-      });
-    }
-
-    function renderFormacion(lang) {
-      const container = document.getElementById('formacion-container');
-      container.innerHTML = "";
-      const data = I18N_DATA[lang].formacion;
-      document.getElementById('form-title').innerText = data.title;
-
-      const numerals = ["I", "II", "III", "IV", "V", "VI"];
-
-      data.items.forEach((item, idx) => {
-        const block = document.createElement('article');
-        block.className = "edu-entry reveal";
-
-        let bulletsHtml = "";
-        item.bullets.forEach(b => { bulletsHtml += `<li>${b}</li>`; });
-
-        block.innerHTML = `
-          <span class="edu-numeral" aria-hidden="true">${numerals[idx] || (idx + 1)}</span>
-          <div>
-            <div class="edu-head">
-              <h3 class="edu-title">${item.title}</h3>
-              <span class="edu-leader" aria-hidden="true"></span>
-              <time class="entry-date">${item.date}</time>
-            </div>
-            <div class="entry-org">${item.org}</div>
-            <ul class="content-list">${bulletsHtml}</ul>
-          </div>
-        `;
-        container.appendChild(block);
-      });
-    }
-
-    function renderCertificaciones(lang) {
-      const container = document.getElementById('certificaciones-container');
-      container.innerHTML = "";
-      const current = I18N_DATA[lang];
-      document.getElementById('cert-title').innerText = current.certificaciones.title;
-
-      current.certificaciones.items.forEach(item => {
-        const block = document.createElement('article');
-        block.className = "cert-card reveal";
-        block.setAttribute('data-profile', item.profiles);
-
-        const labelLink = item.type === "original" ? current.viewOriginalCred : current.viewCredential;
-
-        block.innerHTML = `
-          <span class="cert-platform">${item.platform}</span>
-          <h3 class="cert-title">${item.title}</h3>
-          <p class="cert-desc">${item.desc}</p>
-          <a class="t-link" href="${item.link}" target="_blank" rel="noopener noreferrer">
-            <span>${labelLink}</span><i class="ph ph-arrow-up-right" aria-hidden="true"></i>
-          </a>
-        `;
-        container.appendChild(block);
-      });
-    }
-
-    function renderProyectos(lang) {
-      const container = document.getElementById('proyectos-container');
-      container.innerHTML = "";
-      const current = I18N_DATA[lang];
-      document.getElementById('proj-title').innerText = current.proyectos.title;
-
-      current.proyectos.items.forEach((item, idx) => {
-        const block = document.createElement('article');
-        block.className = "proj-entry reveal";
-        block.setAttribute('data-profile', item.profiles);
-
-        let stackHtml = "";
-        item.stack.forEach(s => { stackHtml += `<span class="tech-badge">${s}</span>`; });
-
-        let bulletsHtml = "";
-        item.bullets.forEach(b => { bulletsHtml += `<li>${b}</li>`; });
-
-        let actionsHtml = "";
-        item.actions.forEach(act => {
-          let lbl = "";
-          if (act.label) {
-            lbl = act.label;
-          } else {
-            if (act.type === "deploy") lbl = current.viewDeploy;
-            if (act.type === "code") lbl = current.viewCode;
-            if (act.type === "demo") lbl = current.viewDemo;
-            if (act.type === "tool") lbl = current.viewTool;
-            if (act.type === "repo") lbl = current.viewRepo;
-            if (act.type === "report") lbl = current.viewReport;
-          }
-          actionsHtml += `
-            <a class="t-link" href="${act.url}" target="_blank" rel="noopener noreferrer">
-              <span>${lbl}</span><i class="ph ph-arrow-up-right" aria-hidden="true"></i>
-            </a>`;
-        });
-
-        const num = String(idx + 1).padStart(2, '0');
-
-        block.innerHTML = `
-          <span class="proj-num" aria-hidden="true">${num}</span>
-          <div>
-            <div class="proj-head">
-              <h3 class="proj-title">${item.title}</h3>
-              <span class="proj-tag">${item.tag}</span>
-            </div>
-            <div class="proj-stack">${stackHtml}</div>
-            <ul class="content-list">${bulletsHtml}</ul>
-            <div class="proj-actions">${actionsHtml}</div>
-          </div>
-        `;
-        container.appendChild(block);
-      });
-    }
-
-    function renderReconocimientos(lang) {
-      const container = document.getElementById('reconocimientos-container');
-      container.innerHTML = "";
-      const current = I18N_DATA[lang].reconocimientos;
-      document.getElementById('rec-title').innerText = current.title;
-      document.getElementById('courses-title').innerText = current.coursesTitle;
-
-      current.items.forEach(item => {
-        const block = document.createElement('article');
-        block.className = "award-entry reveal";
-        block.setAttribute('data-profile', item.profiles);
-        block.innerHTML = `
-          <time class="award-date">${item.date}</time>
-          <div>
-            <h3 class="award-title">${item.title}</h3>
-            <div class="award-org">${item.org}</div>
-            <p class="award-desc">${item.desc}</p>
-          </div>
-        `;
-        container.appendChild(block);
-      });
-
-      const coursesContainer = document.getElementById('courses-container');
-      coursesContainer.innerHTML = "";
-      current.courses.forEach((c, idx) => {
-        const card = document.createElement('article');
-        card.className = "course-card reveal";
-        card.setAttribute('data-profile', c.profiles);
-        const num = String(idx + 1).padStart(2, '0');
-        card.innerHTML = `
-          <span class="course-idx" aria-hidden="true">C.${num}</span>
-          <h4 class="course-title">${c.title}</h4>
-          <div class="course-meta">${c.date} — ${c.org}</div>
-          <p class="course-desc">${c.desc}</p>
-        `;
-        coursesContainer.appendChild(card);
-      });
-    }
-
-    function renderHabilidades(lang) {
-      const container = document.getElementById('skills-container');
-      container.innerHTML = "";
-      const data = I18N_DATA[lang].habilidades;
-      document.getElementById('skills-title').innerText = data.title;
-
-      data.items.forEach(item => {
-        const row = document.createElement('div');
-        row.className = "skill-row reveal";
-        row.innerHTML = `
-          <div class="skill-label">${item.label}</div>
-          <div class="skill-value">${item.value}</div>
-        `;
-        container.appendChild(row);
-      });
-    }
-
-    function renderAdicional(lang) {
-      const container = document.getElementById('adicional-container');
-      container.innerHTML = "";
-      const data = I18N_DATA[lang].adicional;
-      document.getElementById('add-title').innerText = data.title;
-
-      data.blocks.forEach(b => {
-        const block = document.createElement('div');
-        block.className = "reveal";
-        block.innerHTML = `
-          <h3 class="add-label">${b.label}</h3>
-          <p class="add-text">${b.text}</p>
-        `;
-        container.appendChild(block);
-      });
-    }
-
-    function renderFiltersBar(lang) {
-      const container = document.getElementById('filter-buttons-container');
-      container.innerHTML = "";
-      const labels = I18N_DATA[lang].filters;
-
-      for (const [key, label] of Object.entries(labels)) {
-        const btn = document.createElement('button');
-        btn.type = "button";
-        btn.className = "filter-btn";
-        if (selectedProfiles.has(key)) btn.classList.add('active');
-        btn.setAttribute('data-target', key);
-        btn.setAttribute('aria-pressed', selectedProfiles.has(key) ? 'true' : 'false');
-        btn.innerHTML = `<span>${label}</span> <span class="filter-count">0</span>`;
-        btn.addEventListener('click', () => { handleFilterClick(key, btn); });
-        container.appendChild(btn);
-      }
-    }
-
-    // --- TRADUCCIÓN COMPLETA + RE-INICIALIZACIÓN ---
-    function translateEntireDOM(lang) {
-      renderStaticText(lang);
-      renderExperiencia(lang);
-      renderFormacion(lang);
-      renderCertificaciones(lang);
-      renderProyectos(lang);
-      renderReconocimientos(lang);
-      renderHabilidades(lang);
-      renderAdicional(lang);
-      renderFiltersBar(lang);
-
-      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
-
-      initFilterCounters();
-      applyFilters();
-    }
-
-    // --- MOTOR DE FILTRADO MULTI-SELECCIÓN ---
-    function handleFilterClick(target, button) {
-      if (target === 'all') {
-        selectedProfiles.clear();
-        selectedProfiles.add('all');
-      } else {
-        if (selectedProfiles.has('all')) {
-          selectedProfiles.delete('all');
-          const allBtn = document.querySelector('.filter-btn[data-target="all"]');
-          if (allBtn) { allBtn.classList.remove('active'); allBtn.setAttribute('aria-pressed', 'false'); }
-        }
-        if (selectedProfiles.has(target)) {
-          selectedProfiles.delete(target);
-          button.classList.remove('active');
-          button.setAttribute('aria-pressed', 'false');
-        } else {
-          selectedProfiles.add(target);
-          button.classList.add('active');
-          button.setAttribute('aria-pressed', 'true');
-        }
-      }
-      applyFilters();
-    }
-
-    function initFilterCounters() {
-      const filterButtons = document.querySelectorAll('.filter-btn');
-      const blocks = document.querySelectorAll('[data-profile]');
-
-      filterButtons.forEach(button => {
-        const target = button.getAttribute('data-target');
-        const badge = button.querySelector('.filter-count');
-        if (!badge) return;
-
-        if (target === 'all') {
-          badge.innerText = blocks.length;
-        } else {
-          let count = 0;
-          blocks.forEach(block => {
-            const blockProfiles = block.getAttribute('data-profile') ? block.getAttribute('data-profile').split(' ') : [];
-            if (blockProfiles.includes(target)) count++;
-          });
-          badge.innerText = count;
-        }
-      });
-    }
-
-    function applyFilters() {
-      const filterButtons = document.querySelectorAll('.filter-btn');
-      const blocks = document.querySelectorAll('[data-profile]');
-      const profileLead = document.getElementById('txt-profile-lead');
-      const coursesTitle = document.getElementById('courses-title');
-
-      if (selectedProfiles.size === 0 || selectedProfiles.has('all')) {
-        selectedProfiles.clear();
-        selectedProfiles.add('all');
-        filterButtons.forEach(btn => {
-          const isAll = btn.getAttribute('data-target') === 'all';
-          btn.classList.toggle('active', isAll);
-          btn.setAttribute('aria-pressed', isAll ? 'true' : 'false');
-        });
-      }
-
-      const currentArray = Array.from(selectedProfiles);
-      const lastSelected = currentArray[currentArray.length - 1];
-      if (profileLead && I18N_DATA[currentLang].profileLeads[lastSelected]) {
-        profileLead.style.opacity = '0';
-        setTimeout(() => {
-          profileLead.innerHTML = I18N_DATA[currentLang].profileLeads[lastSelected];
-          profileLead.style.opacity = '1';
-        }, reduceMotion ? 0 : 180);
-      }
-
-      let visibleIndex = 0;
-      let visibleCoursesCount = 0;
-
-      blocks.forEach(block => {
-        const blockProfiles = block.getAttribute('data-profile') ? block.getAttribute('data-profile').split(' ') : [];
-        const isMatch = selectedProfiles.has('all') || blockProfiles.some(p => selectedProfiles.has(p));
-
-        if (isMatch) {
-          block.classList.remove('is-filtered-out');
-          if (block.classList.contains('course-card')) visibleCoursesCount++;
-          block.style.transitionDelay = `${Math.min(visibleIndex * 0.02, 0.3)}s`;
-          visibleIndex++;
-        } else {
-          block.classList.add('is-filtered-out');
-          block.style.transitionDelay = '0s';
-        }
-      });
-
-      if (coursesTitle) {
-        coursesTitle.classList.toggle('is-filtered-out', visibleCoursesCount === 0 && !selectedProfiles.has('all'));
-      }
-    }
-
-    // --- BARRA DE PROGRESO DE SCROLL ---
-    const progress = document.getElementById('scroll-progress');
-    window.addEventListener('scroll', () => {
-      const scrollTop = document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      progress.style.width = (height > 0 ? (scrollTop / height) * 100 : 0) + '%';
-    }, { passive: true });
-
-    // --- SCROLL-SPY (NAVEGACIÓN ACTIVA) ---
-    const spyObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const id = entry.target.getAttribute('id');
-          document.querySelectorAll('[data-navkey]').forEach(link => {
-            link.classList.toggle('active', link.getAttribute('data-navkey') === id);
-          });
-        }
-      });
-    }, { rootMargin: "-30% 0px -60% 0px" });
-    document.querySelectorAll('main section.section').forEach(sec => spyObserver.observe(sec));
-    // Hero y contacto limpiar el estado activo cuando no hay sección visible
-    ['top', 'contacto'].forEach(extraId => {
-      const extraEl = document.getElementById(extraId);
-      if (extraEl) spyObserver.observe(extraEl);
-    });
-
-    // --- COPIAR EMAIL CON FEEDBACK ---
-    const emailBtn = document.getElementById('copy-email');
-    if (emailBtn) {
-      emailBtn.addEventListener('click', () => {
-        const email = "maximilianogaetepizza@gmail.com";
-        const showFeedback = () => {
-          const label = document.getElementById('txt-copy-email-btn');
-          const icon = emailBtn.querySelector('i');
-          emailBtn.classList.add('copied');
-          label.innerText = I18N_DATA[currentLang].copied;
-          if (icon) icon.className = "ph ph-check";
-          setTimeout(() => {
-            emailBtn.classList.remove('copied');
-            label.innerText = I18N_DATA[currentLang].copyEmail;
-            if (icon) icon.className = "ph ph-copy";
-          }, 1600);
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(email).then(showFeedback).catch(() => {
-            window.location.href = "mailto:" + email;
-          });
-        } else {
-          window.location.href = "mailto:" + email;
-        }
-      });
-    }
-
-    // --- MENÚ MÓVIL ---
-    const menuToggle = document.getElementById('menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-
-    function updateMenuToggle() {
-      if (!menuToggle) return;
-      const isOpen = mobileMenu.classList.contains('open');
-      const icon = menuToggle.querySelector('i');
-      const text = document.getElementById('txt-menu-toggle');
-      const data = I18N_DATA[currentLang];
-      if (isOpen) {
-        if (icon) icon.className = "ph ph-x";
-        text.innerText = data.menuClose;
-        menuToggle.setAttribute('aria-label', data.ui.menuAriaClose);
-      } else {
-        if (icon) icon.className = "ph ph-list";
-        text.innerText = data.menuOpen;
-        menuToggle.setAttribute('aria-label', data.ui.menuAriaOpen);
-      }
-      menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    }
-
-    const mainContent = document.getElementById('main-content');
-    const siteFooter = document.querySelector('.site-footer');
-
-    function setMenuOpen(open) {
-      const hadFocusInside = mobileMenu.contains(document.activeElement);
-      mobileMenu.classList.toggle('open', open);
-      mobileMenu.setAttribute('aria-hidden', open ? 'false' : 'true');
-      document.body.style.overflow = open ? 'hidden' : '';
-      [mainContent, siteFooter].forEach(el => { if (el) el.toggleAttribute('inert', open); });
-      if (open) {
-        const firstLink = mobileMenu.querySelector('nav a');
-        if (firstLink) firstLink.focus();
-      } else if (hadFocusInside && menuToggle) {
-        menuToggle.focus();
-      }
-      updateMenuToggle();
-    }
-
-    if (menuToggle && mobileMenu) {
-      menuToggle.addEventListener('click', () => {
-        setMenuOpen(!mobileMenu.classList.contains('open'));
-      });
-      mobileMenu.querySelectorAll('a[href^="#"]').forEach(link => {
-        link.addEventListener('click', () => setMenuOpen(false));
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && mobileMenu.classList.contains('open')) setMenuOpen(false);
-      });
-    }
-
-    // Cerrar el menú si el viewport vuelve a desktop (nav visible sin toggle)
-    const desktopMq = window.matchMedia('(min-width: 1561px)');
-    desktopMq.addEventListener('change', (e) => { if (e.matches) setMenuOpen(false); });
-
-    // --- SELECTOR DE IDIOMA ---
-    document.querySelectorAll('.lang-option').forEach(option => {
-      option.addEventListener('click', () => {
-        const selectedLang = option.getAttribute('data-lang');
-        if (selectedLang !== currentLang) {
-          currentLang = selectedLang;
-          translateEntireDOM(currentLang);
-        }
-      });
-    });
-
-    // --- CARGA INICIAL ---
-    document.addEventListener('DOMContentLoaded', () => {
-      translateEntireDOM(currentLang);
-    });
-
-  })();
-</script>
-
+    <footer class="creator-footer">
+      <p id="unsaved-guard" class="unsaved-guard">Tienes cambios sin guardar en el formulario. Pulsa Descartar para cerrar igualmente.</p>
+      <div class="creator-footer-actions">
+        <button type="button" id="btn-creator-discard" class="btn btn-danger btn-sm" hidden aria-describedby="unsaved-guard">
+          Descartar y cerrar
+        </button>
+        <button type="button" id="btn-creator-done" class="btn btn-subtle btn-sm">Cerrar panel</button>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Respaldo inicial cifrado para lectura offline -->
+  <script id="vault-bootstrap" type="application/json">
+{
+  "version": 1,
+  "encrypted": true,
+  "publicTitle": "Nosotros",
+  "hint": "La palabra de ocho letras que nos nombra a los dos (clave inicial: nosotros)",
+  "updatedAt": "2026-12-16T10:04:55.810Z",
+  "kdf": {
+    "salt": "pplFLBx/aWauUgtFoTkFaA==",
+    "iterations": 150000
+  },
+  "iv": "EAGWDcasjCgsi7R8",
+  "ciphertext": "psW9ZWZlk49fKoxDNxGDjVDg6879fIllZD7xPPLLxHJ+NF6VUpoZ0SbHmMk9Nq2EFYmzz+kPFyOJZc1resfp1D4hLEPIst8QBvQshZcKZ1abkO3qIQshy47muqajZgVsLGSlYo+te+9a3n3BfOS9fXeQhzSkm5X5oqrZaejhzP1gjtq06vmpUzTeqZ/8l2GWdsvQV61pmyesoqvkXkm3uFEs89G4/G6b4yr9BZnxHxkV/Mi1b4O61yApCBAHUNY2Hoelqu6rXZGzaPAa8wyRVNue2/TSB/BSjXp79+NwIeOJOiRpnaT7ICjW76YHLOlo7JjKqktbaSsvLb+DMLQVj/VBnNfb/RhIrtBBBwJzcjASEiycM7rbaGwE8qhFYh82i4LbguSZN1aSwm1fT4iqU63Oq1TRS39TSgOOeY5mZo4AiKiONNU1YtwA3Vt0aOdEnCpZRixLpN4j4bSnR2JfKk+nIsRMnpG7FAmctunPHW/FP4KY2UVnhLcNYmh5Mk/YgYdfuA2VeRoTVpH8tgrWBSUF0DPodtFHHP5Y6u3GySSlVYr8aXYks2bmSs3mZp13l9cRQdjkNriR+78Kh8M/r3dI20O3pWhSns0pwRwYoZjC+TuF3hezMhrQ62m7+p4/CL8f3f+TDTOKlqj6zra/LtGymWh9HYc836MpMFZH2/QpZf5/oQnVqVwwPrI/CwQrcXMbUyDEIrF4nnudGyluXK8Ad5/x6Ut48fpwyy+yfpKP4rMKLOaj62ni+grn1Oycw5slJgCWfIlupKAXPwMyMDsHNwUmdpQh5/uHX82Xb9HyLgRt0JcrO0UFo+50BoZMBwmDDEZXe+YcY0IYrTLAmzwD34fPaH8FczJBrEjVZJ5kUIMTl8kcQFq5btMTG26wFziAQgFe0llt/LCSfYRjnPS17fxdYLlYETK706Vg/TVSQGxzgBsv/4A4NthNSvJHPTdo4tmynxecfpcsbQRmpNAdRGbD+0DnEpoFI7qIN/okxO9hFU76w39T1AJObqVsNAsl4V8U7aYHZwEWD17pDj9bNtcSRfakTzHSL0dYYNax30KJFSMjxLwrvWI3XyzQPQiaKCyilWhTmDS5yNZVezVKp0idoGYA3YtDFeq66UBILMYflAYiZviB2i20qbB/RpK9qJtzO7fEw7ntwSM4Y6T/SAbs4AOiCb3T6bmzYSmhC19g3woO1+RniWe9BL2mXCzlVV6U2l3TNy5L4HJVSIz5j2tPy5D2C5A+5kASyQyzecbXdnFAtRJ5HT+srL0wVgHO1wMsAxdoKewFSgRSvlCgcLi2GKx7ncMI0F0MZ8sdctaW8XSfCEvKq+TRT7R0EptxgQliMndcbAun/tEDcAh6OMrBDrHSQNJMfjRMPcJWS/I994mSXyv/IMayrg9/qYivr3zJZktoyhCuVeSasPxsxdSptV39C/gDhVpaX1rI7SIGj5mj8DJgclQ5BVWHeTWLDT228LbLOzByXz5P4akpsabDm+Yc90kL8ij2PEzwCpQV3K0p5rgvNyw0hZcC1Y8aHwQ1Oi95zicuAwZao3mBnXId+f10W1ygGfUWEdDvbJ1M3U3sQkJbDV+fdVqmjdPYdCp7FVyYwnclPUrWXk/4+fTRmHpbiix3gCTfyCRAd+ygTK7FYt0kDXMPUpRi0GxVi71bCsj4ReIQbwfkGyme3re7KkVtWkcec+XciAlNHRU+d8Y5fYouir7MHfEgJs9p2HfoDgAAsCLCievCCCzC6MJ89l/SDcMRTsIe8TWGfGjcIX8nkvfFRLmBH/fKsc4fBBCVwvEpN9SvnfPsusMRyj23p8lZOTNpNQjv0KvC58ncYTGHfTWCcc9TOozSboYPXec7IZhkLC/vtWjjqVy+GH25i/6S1AQhBx6MAn8kPGR85VAiec9t8sKoQFRILJdp8AalWKxAnX95xTOH4ApKUQEGEHan6FrQv2cb68LZX/1m/Xmk/dAjaJ0MjQauGqoAOoHCsaHVpSpTSk1U1GP42oY2tKdYrEtsrfWGwKQemWXtTGxwxYZBofRO+Dt2Ej/0vyplW9T/zFlD4Q5hDSO1fX9Qow3/YcQv+RGflI6cU8+nYgGThBfh8hzUFlTHOuG15Tg1j4+uSIbrX9IxB6B+M1e31LuV4CTsXhTqsPl1XKlFsmRJYSkfxc93KdbZYqINWxJocC7gHFUQrsqCGKrjOOXRmL5kqEYj9/hBIZvTZGbiCoM4Cup4KDvjcRNZDXltu9wb3XN6175kgsd43Ko50czw3LeCh4il6lnepavlGXtu6vAeNw7SoJe2uvWC5dy5QzgfL3KRAy8y7KpL/RmwZViR0M43NuznhnKGDYU/DVbIuHMV1PJdq5hPEMSdh+cR3Vh+853J8W5k83Bh2kV4c6KtqZbjqCqas4ZBxrYbr0UdwcIeOJLrO4vQqrS8hyMs33RPWn03Tx9GU/U+NQphLV35Usi9lz6aIfn6GRLUK58HPTF5Gr6bTLJ/Sm/iVNVGZUlUsVH1SXUWhXtwCgP2enNcXdimvG26b8WayE7FYqwt52/F/MS0w9QnWYTvGKUYnX0rVLhuCBlzawJjLxL0fwEyFLWOz+FacfXC8kKX88NL7U0ay23pZAOhYGw0lXUstejrhG/KNdpnWv7IXTZY1WJ0es9ZTqz0OPs54UX6EcRFE4KTrTpLm82gXSw3ur2EX+yNqpGnmam1yI+osakYwjhm8D9MJBrZrX3jJzNTgfEdRby6gOg5GMJ4PU5mqLRx8GuxnJg3LvHsgp58qvlqgSlK1shcRqitp5gMmec15KExRtP5UQ26tk0RgKU4CD82u7I4Rf5djix7+c0Q3SBUGHhnd9V6UcdDpxHvCtw09FSRkGGRC7GStEydLNw63/tSd0rmv6ciy0FGvMLJIffkr0XYI2Kh7qVVzBjaXhqn6MvY4C7Tkj++IgEs9xFAy/Ozo9acJCZG23F2EMPd3oUvYixTGtq4jnsvCXnYZQE5PAQUS5pivK8XwRZ6DyyaVo49SdWu5M8/EErO+VZjRl3w/Gb85feM9n50OxdodaujVD9NlBmI+5acPGzsQaUTt0t9+hss7bfIPttm1h5BCoVMTTEVV7gx8GZxEqQaI7h8DE+kO5LeU0sNxiHj+dh/BxRAQIIqkEwqfhhpA3g5UkV99dUkgnyouYKHATmWHaNEhnqgg1/Xtxcfwlf9atPsbq+52mKs5VqoWtcAMYPxfjtcMtnMJda4wu0LGN0apGwQ92SsrfQ9FZPOYKbi2B2WaB4hEIPWMaL5pLE3pjpNDL9wW3MciBSBAwbcdP0O1sPTL5SVfU5/Dxegyz6r32Ip0clmORXUyJE0qdBh+4PybwelwLyp5DSKE3z87N1XeGGR1j+D2/eewSNHkTRc9eaLED6RGgfdBzwrW+3XZTa4w0vpR8l8Cv4AaBmDLa2JAG4t4t6lxez/CNOWdr1rVEmq9Ss+yboP9VSg2h2L8N6N9FavEGksd7tAaSoMuK2q/E+xhVLBKO8kiOJNfkbol9AJ0PiGKZ270FhZ5lNVxgGjODDwvYDk+CiZ4PtiIqDapmE9uIBzNxoeelaxf2FsWKNrnIf5HWSvMnftyL6iUe2ybHh9t4FgHx3wSAKsBwF3ngHMBigmab8vm17B7lTZodmzpFncm0npn5Murc7MQlR6/AIJIrJj+TCEwBJx+4/0FILRfaF+fq3Iq3HicbxScOiZIbAZuhFW/Aiztz5J5kiIz07xVTwf5pUVziipY2lg4dr+UW13VV8NHL2GbFXEbonZzIWMzLVhEJNDN9LXzpclPfpr19OU7EqowyV57M4fT/xsMHerY4ssLr9Z6MZwFeOLgUYXBusHd5+2lVQzt0F28XZe1uCK7SVIq43f/JoCRLFcawZcLhbfWqiipyk0VyrMHC6LCX5ljGF3VOp3ITw2Ue6iImvjKnTurmNysnJ2bunnMVmdoxGDu9QSNJeDHjEUtzVqUK1tl/CN2i4Ol+MXkoljmV77zryxKn+mnWp9Ps7roeHXd4aw1zQaZDGMacS6iEHju7u2N+hw5ot18ce76zsEXiAzokv/PbOg+lVPAK1O696dETz+Y2zgO6LgZ9BKd1Pe9xUVM7dfVsevsk/BvV2/H9eyd/tAQi7pnKdRRYzHUo1y15uFLqk40XlNvDDOPqKCWOY2EDlYERVmcTAdgJPRDbr4WjJcpuRMfacoIryxsjAtwpRyWSwoU9jTQh9ZF03ehNRWRJPyCHU3syCCyJ3Oc7JVroxG/ud8PT9zowHp/ARvVEjtYPsA6v4vFQgaR9xCOsog2CwWhS6CJkBmPIDnSYn+D4cPN9FivkjvgnBgJM9aEUlr9nn+59Quvn7635w81b0/MKCmVlPB/qKZnMnA+EL5w4U1qtCZ4JTIBHLR2xaT6xFa3fVuxvg5oSxDXX47d7Xpi/UxDalx4FREGH8Eq6AKMqRgB6oIgxMrn9TrEK1avU4jYCxClgcOwet5LpRTtsG7JAnOFVFCkgHRVXgIV/ondzvNpuwuxqeM2z0TGXNxeGK972/dBa+ykOSToV0rkpnBM2mdhjhe8DPXBUYicEac3SBcp93E7ic1T0AV3C4lDmDGTXq/hvYA/B0MRyEXh7My7MD6o2+fJbtO15toCMbtjg+Pwi8uQ5DcnxmHDh/oa4TB2Hx0v2sESHmYTtU8uekEVW4CSYdvUg2HhOadvQPwPQXLcbjfoxlJsCtVX8Zn75HQwbdKrdUi0zi8EXCAdre3IkN9vcjgoXJvpcpNoxPpCx599sOHwyCweZWNX/9awaGuj0hNWrvxu/YLHI03e4F5RbwK3LoDCVLpp7QoaF6+N9Pa60C5JNDR+5V2/80fhhW+huHbbRd9xaT0xQu3PeawARxQGUG/hsZo9GHe2MaYcciJO4WRbuEQ9T7K62VfBpokO9cR0nr4yi7XcQ3lPLldOBKLmY4lXFNips7JF4rrDeWTwMTPLrRx9oUOqjiNC3GnandgauorBwjDVBgdXRxJS7hUMLbD534hsRKp/M4TEI+zu2TBTrrglGb4NF35z6Qk69SQYiHT6To/Kn+3q4OPYNS7tTWTri5oQPTGZ33RpGCIcTttxAMaZ5RhINABn7JJC9Um1W4l9/ulPJNXE+xpriK3zc8wKwbYgbAbDI+tBuSWukRtZ1EusfxyafiYq5LKqo03Nvx3J3k+2BmG0MhyfL4MaJfyohHpKRvrCSipws5G4t814OXIL66bFVgtf+qrbNmNP0ZuSEVIcOU5Cvgtqw5f5lHPaTkrkvPwejVZT2nymT2NLrG+fWQXtzLvLZwHYgGQgYp/4z/8FU9ETsVR0AP/lse7OmkxpbkNcVrpHbTZo5iudooe2T3kpcJGE/ylOqd/djZOx1+fcHwmZTgeDlrhAcI2EkbJSxuQJ1Lt/OqWEgZOCJv69pxQoIjlmh9Yv0DA02k1vBp8ZZfn/R4YxVdC1OCHwVkRJRQtaxtja/6O1Ryk29v5/qz5d3ld5bFeDsoU0JBD/DgPlztlSHHEPn7CGi9USSyWkA7ALKCnB/dokh9YEeavMpj4Wk6mRT6wNK7B+HJhvMI/YRdq6HdRHcEnPNe9OBwgup21m3WOvKPfqp0K0mK1yIUBw9yETCaEmQj1Wsg48tEiIBA14RZWeTDZmsbE4XrRQipJIXtFS0oRW682f19zT9IlwTP3IPX5LSE16fzLBMUDmAfQXgH/Dn+RskpknnpT6y1UQP9BC9FWBG7/t8nLxRZIaM4owG5D0dKGwksccVBDX21gYcknxtzYEYvQcu7Vjw7eT02WV+l6H2MDosZ/MSfIt+iSv4tiSlYjBN5eM1+gdJf3sHwz4F4R3hTIJHSRowwhIbhGMt665uhZVuJbDlXjW8xzveWd1cGKZMBLIwHnoSIMNDCw0mM0c+mtSEBnOBLZ1wsqD9Sh6nvIYxhZz7tlJxCf4xpEF9UM2qlMelr3+xPmXRzngg0gAoR6454sVId5Qz8lCCTluAnQy++PPSJWBEiEIQrcbPpmEJdLVjLsDcclw8soNewjFUZ4US6LlkazVMrvcdQda0wFYRRg+Zjbt1Wi/Mix7Ks2JsKStfi1LImhE3Au9TvK3d2xXggitKkafj4t9tx1ddbhZYV1blmDScjDkuUHi0iF/pMG8oW5jttDQsxivRFOeI6ljsh0zuQ6tk0btjG2nhKCIU+ADlseJBQr1fQ="
+}
+  </script>
+
+  <script type="module" src="./scripts/app.js"></script>
 </body>
 </html>
