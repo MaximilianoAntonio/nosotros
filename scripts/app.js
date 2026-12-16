@@ -100,6 +100,7 @@ async function loadData() {
 
   const local = loadLocalBackup();
   if (local && Array.isArray(local.entries)) {
+    local.entries = local.entries.filter((e) => e.id !== 'primera-carta');
     if (remote && Array.isArray(remote.entries)) {
       const localIds = new Set(local.entries.map((e) => e.id));
       const missingFromLocal = remote.entries.filter((e) => !localIds.has(e.id));
