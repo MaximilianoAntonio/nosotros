@@ -35,6 +35,7 @@ const state = {
   activeAudio: null,
   draftImages: [],
   draftAudio: null,
+  draftPdf: null,
   pendingFiles: [],
   recorder: new SimpleVoiceRecorder(),
   recording: false
@@ -82,23 +83,35 @@ function showToast(msg) {
 /* ==================== CARGA DE DATOS ==================== */
 
 async function loadData() {
-  const local = loadLocalBackup();
-  if (local && Array.isArray(local.entries)) {
-    return local;
-  }
-
+  let remote = null;
   try {
     const res = await fetch(`./data/entries.json?v=${Date.now()}`, { cache: 'no-cache' });
-    if (res.ok) return await res.json();
+    if (res.ok) remote = await res.json();
   } catch {
     // fallback inline
   }
 
-  const boot = $('#entries-bootstrap');
-  if (boot && boot.textContent.trim()) {
-    return JSON.parse(boot.textContent);
+  if (!remote) {
+    const boot = $('#entries-bootstrap');
+    if (boot && boot.textContent.trim()) {
+      remote = JSON.parse(boot.textContent);
+    }
   }
-  return {
+
+  const local = loadLocalBackup();
+  if (local && Array.isArray(local.entries)) {
+    if (remote && Array.isArray(remote.entries)) {
+      const localIds = new Set(local.entries.map((e) => e.id));
+      const missingFromLocal = remote.entries.filter((e) => !localIds.has(e.id));
+      if (missingFromLocal.length > 0) {
+        const alasFirst = local.entries[0]?.id === 'alas' ? 1 : 0;
+        local.entries.splice(alasFirst, 0, ...missingFromLocal);
+      }
+    }
+    return local;
+  }
+
+  return remote || {
     message: 'Para que lo nuestro perdure, siempre va a estar en la nube',
     entries: []
   };
@@ -124,6 +137,7 @@ function renderLetters() {
       if (entry.images && entry.images.length > 0) {
         tags.push(entry.images.length === 1 ? 'foto' : `${entry.images.length} fotos`);
       }
+      if (entry.pdf) tags.push('pdf');
       if (entry.audio) tags.push('audio');
       const excerpt = entry.excerpt || (entry.body || '').split('\n')[0] || '';
       const seal = entry.kind === 'alas'
@@ -200,6 +214,93 @@ function stopReaderAudio() {
   }
 }
 
+let pdfjsPromise = null;
+async function loadPdfJs() {
+  if (!pdfjsPromise) {
+    pdfjsPromise = import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.8.69/build/pdf.min.mjs')
+      .then((mod) => {
+        mod.GlobalWorkerOptions.workerSrc =
+          'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.8.69/build/pdf.worker.min.mjs';
+        return mod;
+      });
+  }
+  return pdfjsPromise;
+}
+
+function mountPdfDeck(container, pdfObj) {
+  const src = pdfObj.previewUrl || pdfObj.path;
+  const deck = document.createElement('div');
+  deck.className = 'pdf-deck';
+  deck.innerHTML = `
+    <div class="pdf-stage" id="pdf-stage">
+      <canvas id="pdf-canvas" aria-label="${escapeHtml(pdfObj.title || 'Presentacion')}"></canvas>
+    </div>
+    <div class="pdf-bar">
+      <div class="pdf-nav">
+        <button type="button" class="btn btn-secondary" id="pdf-prev" disabled>Anterior</button>
+        <span class="pdf-counter" id="pdf-counter">Cargando...</span>
+        <button type="button" class="btn btn-secondary" id="pdf-next" disabled>Siguiente</button>
+      </div>
+      <a class="btn btn-ghost" href="${escapeHtml(src)}" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
+    </div>
+  `;
+  container.appendChild(deck);
+
+  const stage = $('#pdf-stage', deck);
+  const canvas = $('#pdf-canvas', deck);
+  const prevBtn = $('#pdf-prev', deck);
+  const nextBtn = $('#pdf-next', deck);
+  const counter = $('#pdf-counter', deck);
+
+  (async () => {
+    try {
+      const pdfjs = await loadPdfJs();
+      const doc = await pdfjs.getDocument(src).promise;
+      let pageNum = 1;
+      const total = doc.numPages;
+
+      const renderPage = async (num) => {
+        const page = await doc.getPage(num);
+        const baseViewport = page.getViewport({ scale: 1 });
+        const targetWidth = Math.max(320, Math.min(760, stage.clientWidth || 540));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const scale = (targetWidth / baseViewport.width) * dpr;
+        const viewport = page.getViewport({ scale });
+
+        canvas.width = Math.round(viewport.width);
+        canvas.height = Math.round(viewport.height);
+        const ctx = canvas.getContext('2d');
+        await page.render({ canvasContext: ctx, viewport }).promise;
+
+        counter.textContent = `${num} / ${total}`;
+        prevBtn.disabled = num <= 1;
+        nextBtn.disabled = num >= total;
+      };
+
+      prevBtn.addEventListener('click', () => {
+        if (pageNum > 1) {
+          pageNum -= 1;
+          renderPage(pageNum);
+        }
+      });
+
+      nextBtn.addEventListener('click', () => {
+        if (pageNum < total) {
+          pageNum += 1;
+          renderPage(pageNum);
+        }
+      });
+
+      await renderPage(1);
+    } catch {
+      stage.innerHTML = `<iframe class="pdf-fallback-frame" src="${escapeHtml(src)}" title="${escapeHtml(pdfObj.title || 'Documento PDF')}"></iframe>`;
+      counter.textContent = pdfObj.title || 'Documento PDF';
+      prevBtn.hidden = true;
+      nextBtn.hidden = true;
+    }
+  })();
+}
+
 function openLetter(entry) {
   stopReaderAudio();
   state.currentId = entry.id;
@@ -274,6 +375,11 @@ function openLetter(entry) {
       stack.appendChild(item);
     });
     content.appendChild(stack);
+  }
+
+  // 2.5 Presentacion o documento PDF (visor de laminas en canvas con fallback)
+  if (entry.pdf && (entry.pdf.previewUrl || entry.pdf.path)) {
+    mountPdfDeck(content, entry.pdf);
   }
 
   // 3. Audio minimalista
@@ -364,6 +470,15 @@ function renderAttachments() {
     `);
   });
 
+  if (state.draftPdf) {
+    chips.push(`
+      <span class="attach-chip">
+        <span>pdf</span>
+        <button type="button" id="btn-rm-pdf" aria-label="Quitar PDF">x</button>
+      </span>
+    `);
+  }
+
   if (state.draftAudio) {
     chips.push(`
       <span class="attach-chip">
@@ -379,6 +494,10 @@ function renderAttachments() {
       state.draftImages.splice(Number(btn.dataset.rmImg), 1);
       renderAttachments();
     });
+  });
+  $('#btn-rm-pdf', wrap)?.addEventListener('click', () => {
+    state.draftPdf = null;
+    renderAttachments();
   });
   $('#btn-rm-audio', wrap)?.addEventListener('click', () => {
     state.draftAudio = null;
@@ -396,6 +515,7 @@ function openWriteDialog(entryToEdit = null) {
 
   state.draftImages = [];
   state.draftAudio = null;
+  state.draftPdf = null;
   state.pendingFiles = [];
   $('#write-status').textContent = '';
 
@@ -407,6 +527,7 @@ function openWriteDialog(entryToEdit = null) {
     $('#w-body').value = entryToEdit.body || '';
     state.draftImages = (entryToEdit.images || []).map((i) => ({ ...i }));
     state.draftAudio = entryToEdit.audio ? { ...entryToEdit.audio } : null;
+    state.draftPdf = entryToEdit.pdf ? { ...entryToEdit.pdf } : null;
   } else {
     $('#write-title').textContent = 'Nueva carta';
     $('#w-id').value = '';
@@ -517,6 +638,23 @@ function wireEvents() {
     renderAttachments();
   });
 
+  // PDF archivo
+  $('#w-pdf').addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const repoPath = `media/doc-${Date.now()}.pdf`;
+    const previewUrl = URL.createObjectURL(file);
+    state.pendingFiles.push({ repoPath, bytes });
+    state.draftPdf = {
+      path: `./${repoPath}`,
+      title: file.name.replace(/\.pdf$/i, ''),
+      previewUrl
+    };
+    e.target.value = '';
+    renderAttachments();
+  });
+
   // Audio archivo
   $('#w-audio').addEventListener('change', async (e) => {
     const file = e.target.files?.[0];
@@ -588,6 +726,12 @@ function wireEvents() {
           return rest;
         })()
       : null;
+    const cleanPdf = state.draftPdf
+      ? (() => {
+          const { previewUrl, ...rest } = state.draftPdf;
+          return rest;
+        })()
+      : null;
 
     const entryForJson = {
       id: existingId || `carta-${Date.now().toString(36)}`,
@@ -597,12 +741,14 @@ function wireEvents() {
       excerpt: firstLine.slice(0, 90),
       body,
       images: cleanImages,
+      pdf: cleanPdf,
       audio: cleanAudio
     };
 
     const entryForLocalView = {
       ...entryForJson,
       images: state.draftImages.map((i) => ({ ...i })),
+      pdf: state.draftPdf ? { ...state.draftPdf } : null,
       audio: state.draftAudio ? { ...state.draftAudio } : null
     };
 
@@ -620,6 +766,12 @@ function wireEvents() {
       entries: state.data.entries.map((item) => ({
         ...item,
         images: (item.images || []).map(({ previewUrl, ...rest }) => rest),
+        pdf: item.pdf
+          ? (() => {
+              const { previewUrl, ...rest } = item.pdf;
+              return rest;
+            })()
+          : null,
         audio: item.audio
           ? (() => {
               const { previewUrl, ...rest } = item.audio;

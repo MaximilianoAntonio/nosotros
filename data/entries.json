@@ -13,6 +13,25 @@
       "audio": null
     },
     {
+      "id": "primera-salida",
+      "title": "Nuestra primera salida y la primera vez que nos vimos",
+      "date": "2026-12-10",
+      "kind": "carta",
+      "excerpt": "10/12 · Nuestra primera salida y la invitacion",
+      "body": "",
+      "images": [
+        {
+          "path": "./media/primera-salida.jpg",
+          "caption": "La primera vez que nos vimos"
+        }
+      ],
+      "pdf": {
+        "path": "./media/invitacion-10-12.pdf",
+        "title": "Invitacion 10/12"
+      },
+      "audio": null
+    },
+    {
       "id": "primera-carta",
       "title": "Un lugar solo nuestro",
       "date": "2026-12-16",

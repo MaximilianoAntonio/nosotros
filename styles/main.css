@@ -626,6 +626,62 @@ dialog::backdrop {
   color: var(--text-2);
 }
 
+/* Visor de laminas PDF dentro de una carta */
+.pdf-deck {
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-card);
+  background: var(--bg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.pdf-stage {
+  position: relative;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  min-height: 240px;
+}
+
+.pdf-stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pdf-fallback-frame {
+  width: 100%;
+  height: min(56dvh, 440px);
+  border: none;
+  display: block;
+  background: var(--bg);
+}
+
+.pdf-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--hairline);
+  background: var(--card);
+}
+
+.pdf-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pdf-counter {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-3);
+}
+
 /* Audio minimalista */
 .audio-strip {
   display: flex;
