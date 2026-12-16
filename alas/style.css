@@ -1,0 +1,257 @@
+/* ========================================================
+   SISTEMA VISUAL CHIAROSCURO - ALAS EN MOVIMIENTO
+   ======================================================== */
+:root {
+  --bg-obsidian: #030205;
+  --bg-radial: radial-gradient(circle at 50% 48%, #140406 0%, #040103 62%, #010002 100%);
+  --accent-ember: #ff4518;
+  --accent-amber: #ffaa1d;
+  --focus-ring: #ff6b2b;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-obsidian);
+  background-image: var(--bg-radial);
+  font-family: var(--font-sans);
+  color: #ffffff;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* ========================================================
+   ESCENARIO PRINCIPAL Y CANVAS
+   ======================================================== */
+.stage-container {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  content-visibility: auto;
+  contain-intrinsic-size: 100vw 100vh;
+}
+
+#main-stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 10;
+  display: block;
+  touch-action: none;
+}
+
+/* ========================================================
+   PANTALLA DE APERTURA MINIMALISTA
+   ======================================================== */
+#intro-screen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 50;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3, 2, 5, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  cursor: pointer;
+  transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1), visibility 1.1s;
+}
+
+#intro-screen.screen-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#intro-screen:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -8px;
+}
+
+.minimal-prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .minimal-prompt {
+    animation: minimal-float 3.5s ease-in-out infinite alternate;
+  }
+}
+
+.minimal-glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 69, 24, 0.28) 0%, rgba(255, 170, 29, 0.1) 45%, transparent 72%);
+}
+
+.wing-svg {
+  width: 34px;
+  height: 26px;
+  color: #ffe2b0;
+  filter: drop-shadow(0 0 8px rgba(255, 170, 29, 0.9)) drop-shadow(0 0 18px rgba(255, 50, 12, 0.75));
+}
+
+.minimal-text {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 300;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.76);
+  margin-top: 18px;
+  transition: color 0.3s ease;
+}
+
+.minimal-line {
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 170, 29, 0.55), transparent);
+  margin-top: 14px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .minimal-line {
+    animation: line-pulse 2.8s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes minimal-float {
+  0% { transform: translateY(0); opacity: 0.86; }
+  100% { transform: translateY(-6px); opacity: 1; }
+}
+
+@keyframes line-pulse {
+  0% { width: 16px; opacity: 0.25; }
+  100% { width: 38px; opacity: 0.68; }
+}
+
+/* ========================================================
+   BARRA DE CONTROLES FLOTANTE (DOCK)
+   ======================================================== */
+#control-dock {
+  position: fixed;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(12, 5, 8, 0.78);
+  border: 1px solid rgba(255, 170, 29, 0.16);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 22px rgba(255, 69, 24, 0.14);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#control-dock.dock-hidden {
+  opacity: 0;
+  transform: translate(-50%, 25px);
+  pointer-events: none;
+}
+
+.dock-btn {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dock-btn:hover {
+  transform: scale(1.08);
+  color: #ffffff;
+  border-color: rgba(255, 107, 43, 0.55);
+  background: rgba(255, 69, 24, 0.18);
+  box-shadow: 0 0 16px rgba(255, 69, 24, 0.38);
+}
+
+.dock-btn:active {
+  transform: scale(0.92);
+}
+
+.dock-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ========================================================
+   NOTIFICACION GUIA SUTIL
+   ======================================================== */
+#gesture-hint {
+  position: fixed;
+  bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 35;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: rgba(12, 4, 6, 0.84);
+  border: 1px solid rgba(255, 107, 43, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+#gesture-hint.hint-hidden {
+  opacity: 0;
+  transform: translate(-50%, 15px);
+}

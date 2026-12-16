@@ -1,0 +1,26 @@
+{
+  "message": "Para que lo nuestro perdure, siempre va a estar en la nube",
+  "entries": [
+    {
+      "id": "alas",
+      "title": "Alas",
+      "date": "2026-12-16",
+      "kind": "alas",
+      "excerpt": "Toca la pantalla para mover las alas",
+      "embedUrl": "./alas/index.html",
+      "body": "Para ti. Puedes tocar y arrastrar las alas, o cambiar sus colores.",
+      "images": [],
+      "audio": null
+    },
+    {
+      "id": "primera-carta",
+      "title": "Un lugar solo nuestro",
+      "date": "2026-12-16",
+      "kind": "carta",
+      "excerpt": "Un baul sencillo para ir dejando nuestras cartas, fotos y recuerdos",
+      "body": "Hice este rincon para ir guardando cartas para ti, fotos tuyas y cosas que vayamos viviendo juntos.\n\nSin ruido ni vueltas raras. Solo un baul oscuro en la nube para que puedas entrar a abrir cada recuerdo uno por uno cuando quieras.",
+      "images": [],
+      "audio": null
+    }
+  ]
+}

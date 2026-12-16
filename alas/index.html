@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Alas en Movimiento</title>
+  <meta name="theme-color" content="#030205">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage-container">
+    <h1 class="visually-hidden">Figura surrealista con alas luminosas en movimiento</h1>
+    <canvas id="main-stage" role="img" aria-label="Arte ASCII interactivo de una figura monocromática con alas luminosas de color carmesí y ámbar batiendo suavemente"></canvas>
+  </main>
+
+  <button type="button" id="intro-screen">
+    <span class="minimal-prompt">
+      <span class="minimal-glyph" aria-hidden="true">
+        <svg class="wing-svg" viewBox="0 0 36 28" fill="currentColor" aria-hidden="true">
+          <path d="M16.5 14.5C12.5 9.2 5.2 5.2 1.8 6.4C0.3 7 0.7 10.7 3.6 14.2C6.4 17.5 11.8 18.8 16.5 16.8V14.5ZM19.5 14.5C23.5 9.2 30.8 5.2 34.2 6.4C35.7 7 35.3 10.7 32.4 14.2C29.6 17.5 24.2 18.8 19.5 16.8V14.5ZM16.5 17.8C12.8 18.5 7.4 19.4 6.2 21.8C5.4 23.4 8 25.1 11.4 23.6C14.1 22.4 15.8 20.1 16.5 18.7V17.8ZM19.5 17.8C23.2 18.5 28.6 19.4 29.8 21.8C30.6 23.4 28 25.1 24.6 23.6C21.9 22.4 20.2 20.1 19.5 18.7V17.8Z"/>
+        </svg>
+      </span>
+      <span class="minimal-text">toca la pantalla</span>
+      <span class="minimal-line" aria-hidden="true"></span>
+    </span>
+  </button>
+
+  <nav id="control-dock" class="dock-hidden" inert aria-label="Controles">
+    <button type="button" id="pause-btn" class="dock-btn" title="Pausar o reanudar alas" aria-label="Pausar movimiento de alas">
+      <svg id="icon-pause" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="6" y="4" width="4" height="16" rx="1"/>
+        <rect x="14" y="4" width="4" height="16" rx="1"/>
+      </svg>
+      <svg id="icon-play" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <polygon points="7 4 20 12 7 20 7 4"/>
+      </svg>
+    </button>
+    <button type="button" id="theme-btn" class="dock-btn" title="Cambiar paleta de colores" aria-label="Cambiar paleta de colores">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 3a9 9 0 0 1 9 9 9 9 0 0 1-9 9V3z"/>
+      </svg>
+    </button>
+    <button type="button" id="reset-btn" class="dock-btn" title="Centrar vista" aria-label="Centrar vista">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+      </svg>
+    </button>
+    <button type="button" id="audio-btn" class="dock-btn" title="Silenciar o activar sonido" aria-label="Silenciar sonido">
+      <svg id="icon-audio-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+      </svg>
+      <svg id="icon-audio-off" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <line x1="23" y1="9" x2="17" y2="15"/>
+        <line x1="17" y1="9" x2="23" y2="15"/>
+      </svg>
+    </button>
+  </nav>
+
+  <div id="gesture-hint" class="hint-hidden" aria-hidden="true">
+    <span>Toca para impulsar las alas · Arrastra · Pellizca</span>
+  </div>
+
+  <script src="art.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -3,525 +3,161 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nosotros · Herbario Digital Nocturno</title>
-  <meta name="description" content="Para que lo nuestro perdure, siempre va a estar en la nube. Biblioteca privada de cartas, poemas, retratos, audios e historia.">
-  <meta name="theme-color" content="#0B110E">
+  <title>Nosotros</title>
+  <meta name="description" content="Para que lo nuestro perdure, siempre va a estar en la nube">
+  <meta name="theme-color" content="#000000">
 
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%230B110E'/><circle cx='8' cy='8' r='4.5' fill='none' stroke='%239CC4B2' stroke-width='1.4'/><circle cx='8' cy='8' r='1.4' fill='%239CC4B2'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23000000'/><text x='8' y='12' text-anchor='middle' font-family='monospace' font-size='11' fill='%23ededed'>*</text></svg>">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <script src="https://unpkg.com/@phosphor-icons/web"></script>
   <link rel="stylesheet" href="./styles/main.css">
 </head>
 <body>
-  <div class="film-grain" aria-hidden="true"></div>
-  <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+  <!-- Figuras ASCII flotantes sobre negro puro -->
+  <canvas id="ascii-bg" class="ascii-bg" aria-hidden="true"></canvas>
 
-  <!-- ==================== 1. UMBRAL / PUERTA SECRETA ==================== -->
-  <section id="threshold-view" class="threshold-view" aria-labelledby="threshold-title">
-    <div class="threshold-card" id="threshold-card">
-      <div class="threshold-seal-wrap">
-        <img src="./assets/art/gate-seal.jpg" alt="Sello botanico plateado de polilla lunar y helechos sobre fondo oscuro">
-      </div>
-      <h1 id="threshold-title" class="threshold-title">Nosotros</h1>
-      <p id="threshold-hint" class="threshold-hint">Cargando la cerradura del herbario...</p>
-
-      <form id="threshold-form" class="threshold-form" novalidate>
-        <div class="field">
-          <label for="gate-key-input">Palabra clave secreta</label>
-          <div class="gate-input-row">
-            <input
-              id="gate-key-input"
-              class="input"
-              type="password"
-              autocomplete="current-password"
-              placeholder="Escribe nuestra llave"
-              required
-            >
-            <button
-              type="button"
-              id="gate-toggle-vis"
-              class="gate-toggle-vis"
-              aria-label="Mostrar u ocultar llave"
-              aria-pressed="false"
-            >
-              <i class="ph ph-eye" aria-hidden="true"></i>
-            </button>
-          </div>
-          <p id="gate-error" class="field-error" role="alert" aria-live="assertive"></p>
-        </div>
-        <button type="submit" id="gate-submit" class="btn btn-primary">
-          <i class="ph ph-key" aria-hidden="true"></i>
-          <span>Abrir el herbario</span>
-        </button>
-      </form>
-
-      <p class="threshold-foot">Archivo cifrado con AES-256 en tu navegador</p>
-    </div>
-  </section>
-
-  <!-- ==================== 2. BIBLIOTECA DIGITAL ==================== -->
-  <div id="library-view" class="library-view" hidden>
-    <header class="masthead">
-      <div class="masthead-inner">
-        <a href="#top" class="brand" aria-label="Inicio de Nosotros">
-          <span class="brand-wordmark" id="brand-title">Nosotros</span>
-          <span class="brand-for" id="brand-for"></span>
-        </a>
-
-        <div class="mast-controls">
-          <button
-            type="button"
-            id="btn-ambient"
-            class="btn btn-subtle btn-sm btn-ambient"
-            aria-pressed="false"
-            aria-label="Activar sonido ambiental nocturno"
-          >
-            <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-            <span class="mast-btn-label" id="btn-ambient-label">Ambiente</span>
-          </button>
-
-          <button
-            type="button"
-            id="btn-particles"
-            class="btn btn-subtle btn-sm"
-            aria-label="Pausar esporas flotantes"
-          >
-            <i class="ph ph-sparkle" aria-hidden="true"></i>
-            <span class="mast-btn-label" id="btn-particles-label">Pausar esporas</span>
-          </button>
-
-          <button type="button" id="btn-creator" class="btn btn-ghost btn-sm">
-            <i class="ph ph-feather" aria-hidden="true"></i>
-            <span class="mast-btn-label">Modo Creador</span>
-            <span id="dirty-badge" class="dirty-badge" hidden>Sin subir</span>
-          </button>
-
-          <button
-            type="button"
-            id="btn-lock"
-            class="btn btn-subtle btn-sm btn-icon-only"
-            aria-label="Cerrar llave y bloquear archivo"
-            title="Cerrar llave"
-          >
-            <i class="ph ph-lock-key" aria-hidden="true"></i>
-          </button>
-        </div>
-      </div>
+  <main class="shell">
+    <header class="intro">
+      <div class="intro-mark" aria-hidden="true">.:*  nosotros  *:.</div>
+      <h1 id="main-message" class="intro-message">Para que lo nuestro perdure, siempre va a estar en la nube</h1>
     </header>
 
-    <main id="top">
-      <!-- HERO ASIMETRICO (Unico eyebrow de la pagina) -->
-      <section class="hero" aria-labelledby="hero-headline">
-        <div class="hero-copy">
-          <p id="hero-eyebrow" class="hero-eyebrow">HERBARIO NOCTURNO · ARCHIVO VIVO</p>
-          <h1 id="hero-headline" class="hero-headline" tabindex="-1">
-            Para que lo nuestro <em>perdure</em>, siempre va a estar en la <em>nube</em>.
-          </h1>
-          <p id="hero-subtext" class="hero-subtext">
-            Un jardin oculto donde guardo tus retratos, nuestras cartas, poemas y voces para abrirlos uno por uno.
-          </p>
-          <div class="hero-actions">
-            <a href="#herbario" class="btn btn-primary">
-              <i class="ph ph-book-open-text" aria-hidden="true"></i>
-              <span>Explorar herbario</span>
-            </a>
-            <button type="button" id="btn-random-memory" class="btn btn-ghost">
-              <i class="ph ph-shuffle" aria-hidden="true"></i>
-              <span>Abrir al azar</span>
-            </button>
-          </div>
-        </div>
+    <section id="letters-list" class="letters-list" aria-label="Cartas y recuerdos"></section>
 
-        <div class="hero-plate-wrap">
-          <div class="hero-plate-frame">
-            <img
-              src="./assets/art/hero-botanical.jpg"
-              alt="Lamina botanica nocturna de flor lunar en plata vieja y terciopelo oscuro"
-            >
-          </div>
-        </div>
-      </section>
-
-      <!-- REGISTRO CRONOMETRICO Y FASE LUNAR -->
-      <section class="ledger-strip" aria-label="Tiempo juntos y fase lunar">
-        <div class="ledger-inner">
-          <div class="ledger-cell">
-            <span class="ledger-label">Tiempo tejido juntos</span>
-            <p id="chrono-readout" class="chrono-readout" aria-live="off">0d 00h 00m 00s</p>
-            <p id="chrono-note" class="chrono-note"></p>
-          </div>
-
-          <div class="ledger-cell">
-            <span class="ledger-label">Luna de esta noche</span>
-            <div class="lunar-row">
-              <span class="moon-disc" aria-hidden="true">
-                <span id="moon-disc-lit" class="moon-disc-lit"></span>
-              </span>
-              <div>
-                <p id="lunar-name" class="lunar-name">Luna creciente</p>
-                <p id="lunar-illum" class="lunar-illum">Iluminacion 50%</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="ledger-cell">
-            <span class="ledger-label">Piezas custodiadas</span>
-            <p id="tally-num" class="tally-num">0</p>
-            <p class="chrono-note">En esta biblioteca viva</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ARCHIVO / HERBARIO DE RECUERDOS -->
-      <section id="herbario" class="archive-section" aria-labelledby="archive-title">
-        <div class="archive-header">
-          <h2 id="archive-title" class="archive-title">El Herbario de Nuestra Historia</h2>
-          <p class="archive-desc">
-            Cada pieza permanece sellada hasta que decides entrar. Recorrelas a tu ritmo, una por una.
-          </p>
-        </div>
-
-        <div class="archive-toolbar">
-          <div id="filter-strip" class="filter-strip" role="group" aria-label="Filtrar recuerdos por categoria"></div>
-          <div class="toolbar-right">
-            <button type="button" id="btn-only-favs" class="btn btn-subtle btn-sm" aria-pressed="false">
-              <i class="ph ph-heart" aria-hidden="true"></i>
-              <span>Guardados</span>
-            </button>
-            <button type="button" id="btn-sort" class="btn btn-subtle btn-sm">
-              <i class="ph ph-arrows-down-up" aria-hidden="true"></i>
-              <span id="btn-sort-label">Mas recientes</span>
-            </button>
-          </div>
-        </div>
-
-        <div id="specimen-grid" class="specimen-grid" aria-live="polite"></div>
-      </section>
-    </main>
-
-    <footer class="colophon">
-      <div class="colophon-inner">
-        <p id="colophon-sig" class="colophon-sig">Con todo mi amor, Maxi</p>
-        <p id="colophon-meta" class="colophon-meta">Custodiado en la nube · Cifrado de extremo a extremo</p>
-      </div>
+    <footer class="quiet-foot">
+      <button type="button" id="btn-open-write" class="quiet-link">+ escribir</button>
+      <button type="button" id="btn-toggle-float" class="quiet-link">pausar fondo</button>
     </footer>
-  </div>
+  </main>
 
-  <!-- ==================== 3. DIALOGO RITUAL DE LECTURA ==================== -->
-  <dialog id="ritual-dialog" class="ritual-dialog" closedby="any" aria-labelledby="ritual-title">
-    <canvas id="ritual-atmosphere" class="ritual-atmosphere-canvas" aria-hidden="true"></canvas>
-
-    <header class="ritual-header">
-      <span id="ritual-meta-line" class="ritual-meta-line">ESP · 001</span>
-      <form method="dialog">
-        <button type="submit" class="btn btn-subtle btn-sm" autofocus>
-          <i class="ph ph-x" aria-hidden="true"></i>
-          <span>Cerrar</span>
-        </button>
-      </form>
+  <!-- ==================== LECTOR DE CARTAS Y ALAS ==================== -->
+  <dialog id="letter-dialog" class="sheet" closedby="any" aria-labelledby="sheet-title">
+    <header class="sheet-head">
+      <span id="sheet-date" class="sheet-date"></span>
+      <div class="sheet-head-actions">
+        <button type="button" id="btn-edit-entry" class="btn btn-ghost" hidden>Editar</button>
+        <button type="button" id="btn-delete-entry" class="btn btn-danger" hidden>Borrar</button>
+        <form method="dialog">
+          <button type="submit" class="btn btn-ghost" autofocus>Cerrar</button>
+        </form>
+      </div>
     </header>
 
-    <div id="ritual-scroll" class="ritual-scroll">
-      <h1 id="ritual-title" class="ritual-heading"></h1>
-      <p id="ritual-submeta" class="ritual-submeta"></p>
-      <div id="ritual-stage"></div>
+    <div id="sheet-body" class="sheet-body">
+      <h1 id="sheet-title" class="sheet-title"></h1>
+      <div id="sheet-content"></div>
     </div>
 
-    <footer class="ritual-footer">
-      <button type="button" id="btn-ritual-fav" class="btn btn-subtle btn-sm" aria-pressed="false">
-        <i class="ph ph-heart" aria-hidden="true"></i>
-        <span>Guardar junto al corazon</span>
-      </button>
-
-      <div class="ritual-nav-group">
-        <button type="button" id="btn-ritual-prev" class="btn btn-ghost btn-sm">
-          <i class="ph ph-arrow-left" aria-hidden="true"></i>
-          <span>Anterior</span>
-        </button>
-        <button type="button" id="btn-ritual-next" class="btn btn-ghost btn-sm">
-          <span>Siguiente</span>
-          <i class="ph ph-arrow-right" aria-hidden="true"></i>
-        </button>
-      </div>
+    <footer class="sheet-foot">
+      <button type="button" id="btn-prev-letter" class="btn btn-ghost">Anterior</button>
+      <button type="button" id="btn-next-letter" class="btn btn-ghost">Siguiente</button>
     </footer>
   </dialog>
 
-  <!-- ==================== 4. DIALOGO MODO CREADOR ==================== -->
-  <dialog id="creator-dialog" class="creator-dialog" closedby="none" aria-labelledby="creator-title">
-    <header class="creator-header">
-      <h1 id="creator-title" class="creator-title">Modo Creador del Herbario</h1>
-      <button type="button" id="btn-creator-close" class="btn btn-subtle btn-sm">
-        <i class="ph ph-x" aria-hidden="true"></i>
-        <span>Salir</span>
-      </button>
+  <!-- ==================== ESCRIBIR NUEVA CARTA ==================== -->
+  <dialog id="write-dialog" class="sheet" closedby="any" aria-labelledby="write-title">
+    <header class="sheet-head">
+      <h1 id="write-title" class="sheet-date">Nueva carta</h1>
+      <form method="dialog">
+        <button type="submit" class="btn btn-ghost">Cerrar</button>
+      </form>
     </header>
 
-    <div class="creator-tabs" role="tablist" aria-label="Secciones de Modo Creador">
-      <button type="button" class="creator-tab" role="tab" id="tab-compose" aria-controls="panel-compose" aria-selected="true">
-        Crear o editar pieza
-      </button>
-      <button type="button" class="creator-tab" role="tab" id="tab-manage" aria-controls="panel-manage" aria-selected="false">
-        Piezas y ajustes
-      </button>
-      <button type="button" class="creator-tab" role="tab" id="tab-cloud" aria-controls="panel-cloud" aria-selected="false">
-        Nube (GitHub)
-      </button>
-    </div>
+    <div class="sheet-body">
+      <form id="write-form" class="form-stack" novalidate>
+        <input type="hidden" id="w-id" value="">
 
-    <div class="creator-body">
-      <!-- TAB 1: COMPOSITOR -->
-      <div id="panel-compose" role="tabpanel" aria-labelledby="tab-compose">
-        <form id="compose-form" class="creator-grid" novalidate>
-          <input type="hidden" id="c-id" value="">
-
+        <div class="form-row-2">
           <div class="field">
-            <label for="c-type">Categoria</label>
-            <select id="c-type" class="select">
-              <option value="carta">Carta</option>
-              <option value="poema">Poema</option>
-              <option value="retrato">Retrato de ella</option>
-              <option value="historia">Historia</option>
-              <option value="audio">Audio</option>
-            </select>
+            <label for="w-title">Titulo</label>
+            <input id="w-title" class="input" type="text" placeholder="Nombre de la carta" required>
           </div>
-
           <div class="field">
-            <label for="c-date">Fecha del recuerdo</label>
-            <input id="c-date" class="input" type="date" required>
+            <label for="w-date">Fecha</label>
+            <input id="w-date" class="input" type="date" required>
           </div>
+        </div>
 
-          <div class="field span-2">
-            <label for="c-title">Titulo de la pieza</label>
-            <input id="c-title" class="input" type="text" placeholder="Ej. La noche que caminamos bajo la lluvia" required>
-          </div>
+        <div class="field">
+          <label for="w-body">Texto</label>
+          <textarea id="w-body" class="textarea" placeholder="Escribe aqui tu carta, poema o recuerdo"></textarea>
+        </div>
 
-          <div class="field">
-            <label for="c-place">Lugar o nota breve</label>
-            <input id="c-place" class="input" type="text" placeholder="Ej. Valparaiso, invierno">
-          </div>
+        <div class="attach-bar">
+          <label class="btn btn-secondary" for="w-photos">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+            <span>Agregar fotos</span>
+          </label>
+          <input id="w-photos" type="file" accept="image/*" multiple hidden>
 
-          <div class="field">
-            <label for="c-teaser">Susurro en portada (antes de abrir)</label>
-            <input id="c-teaser" class="input" type="text" placeholder="Una linea corta que la invite a abrir">
-          </div>
+          <label class="btn btn-secondary" for="w-audio">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <span>Subir audio</span>
+          </label>
+          <input id="w-audio" type="file" accept="audio/*" hidden>
 
-          <div class="field">
-            <label for="c-ritual">Ritual al abrir</label>
-            <select id="c-ritual" class="select">
-              <option value="envelope">Sobre sellado (romper sello)</option>
-              <option value="verses">Poema verso a verso</option>
-              <option value="darkroom">Revelado en cuarto oscuro</option>
-              <option value="waveform">Onda sonora</option>
-              <option value="dream">Aparicion onirica</option>
-            </select>
-          </div>
+          <button type="button" id="btn-record" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+            <span id="btn-record-label">Grabar voz</span>
+          </button>
+        </div>
 
-          <div class="field">
-            <label for="c-atmosphere">Animacion atmosferica</label>
-            <select id="c-atmosphere" class="select">
-              <option value="spores">Esporas de luz y luciernagas</option>
-              <option value="petals">Petalos nocturnos</option>
-              <option value="rain">Lluvia en el cristal</option>
-              <option value="stardust">Polvo estelar</option>
-              <option value="heartbeat">Latido tenue</option>
-              <option value="none">Quietud sin particulas</option>
-            </select>
-          </div>
+        <div id="w-attachments" class="attach-previews"></div>
 
-          <div class="field span-2">
-            <label for="c-body">Texto, carta o poema</label>
-            <textarea id="c-body" class="textarea" placeholder="Escribe aqui. Puedes usar *asteriscos* para cursiva. En poemas, separa estrofas con una linea en blanco."></textarea>
-          </div>
-
-          <!-- FOTOS -->
-          <div class="creator-section-box span-2">
-            <h3>Fotos de la pieza (se cifran automaticamente)</h3>
+        <details id="connect-details" class="connect-details">
+          <summary id="connect-summary">Conectar con GitHub para publicar en la nube</summary>
+          <div class="connect-box">
             <div class="field">
-              <label for="c-images">Subir una o varias imagenes</label>
-              <input id="c-images" class="input" type="file" accept="image/*" multiple>
-              <span class="field-hint">Las fotos grandes se optimizan a 1920px WebP/JPEG y se cifran con AES-256 antes de guardarse.</span>
+              <label for="gh-token">Token personal de GitHub (MaximilianoAntonio/nosotros · Contents write)</label>
+              <input id="gh-token" class="input" type="password" placeholder="github_pat_...">
             </div>
-            <div id="c-images-preview" class="media-preview-list"></div>
+            <p style="font-size:12px; color:var(--text-3);">
+              Se guarda solo en tu navegador. Puedes crear uno en <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; color:var(--text-2);">github.com/settings/personal-access-tokens/new</a>.
+            </p>
           </div>
+        </details>
 
-          <!-- AUDIO -->
-          <div class="creator-section-box span-2">
-            <h3>Nota de voz o audio adjunto (opcional, cifrado)</h3>
-            <div class="creator-grid">
-              <div class="field">
-                <label for="c-audio-file">Subir archivo de audio</label>
-                <input id="c-audio-file" class="input" type="file" accept="audio/*">
-              </div>
-              <div class="field">
-                <label for="c-audio-title">Titulo del audio</label>
-                <input id="c-audio-title" class="input" type="text" placeholder="Ej. Nota de voz para ti">
-              </div>
-            </div>
-            <div class="recorder-bar">
-              <button type="button" id="btn-rec-toggle" class="btn btn-ghost btn-sm">
-                <i class="ph ph-microphone" aria-hidden="true"></i>
-                <span id="btn-rec-label">Grabar nota de voz</span>
-              </button>
-              <span id="rec-timer" class="rec-timer"></span>
-              <button type="button" id="btn-audio-clear" class="btn btn-danger btn-sm" hidden>Quitar audio</button>
-            </div>
-            <p id="c-audio-status" class="field-hint"></p>
-            <audio id="c-audio-preview" controls hidden style="width:100%;"></audio>
-          </div>
+        <p id="write-status" class="form-status" role="status" aria-live="polite"></p>
 
-          <div class="span-2" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
-            <label class="checkbox-row">
-              <input type="checkbox" id="c-featured">
-              <span>Destacar esta pieza en tamano ancho dentro del herbario</span>
-            </label>
-
-            <div style="display:flex; flex-wrap:wrap; gap:0.55rem;">
-              <button type="button" id="btn-compose-reset" class="btn btn-subtle btn-sm">Limpiar formulario</button>
-              <button type="button" id="btn-compose-preview" class="btn btn-ghost btn-sm">Probar ritual</button>
-              <button type="submit" id="btn-compose-save" class="btn btn-primary btn-sm">Guardar pieza</button>
-            </div>
-          </div>
-        </form>
-      </div>
-
-      <!-- TAB 2: GESTION Y AJUSTES -->
-      <div id="panel-manage" role="tabpanel" aria-labelledby="tab-manage" hidden>
-        <div style="display:flex; flex-direction:column; gap:1.5rem;">
-          <div class="creator-section-box">
-            <h3>Piezas en el herbario</h3>
-            <div id="manage-list" class="manage-list"></div>
-          </div>
-
-          <form id="settings-form" class="creator-section-box" novalidate>
-            <h3>Ajustes de Nosotros y Puerta Secreta</h3>
-            <div class="creator-grid">
-              <div class="field">
-                <label for="s-her-name">Apodo o nombre de ella</label>
-                <input id="s-her-name" class="input" type="text">
-              </div>
-              <div class="field">
-                <label for="s-signature">Tu firma en el colofon</label>
-                <input id="s-signature" class="input" type="text">
-              </div>
-              <div class="field span-2">
-                <label for="s-headline">Frase principal arriba (usa *asteriscos* para cursiva)</label>
-                <input id="s-headline" class="input" type="text">
-              </div>
-              <div class="field span-2">
-                <label for="s-subtext">Subtitulo del herbario</label>
-                <input id="s-subtext" class="input" type="text">
-              </div>
-              <div class="field">
-                <label for="s-start-date">Fecha de inicio de nuestra historia</label>
-                <input id="s-start-date" class="input" type="datetime-local">
-              </div>
-              <div class="field">
-                <label for="s-chrono-note">Nota bajo el contador</label>
-                <input id="s-chrono-note" class="input" type="text">
-              </div>
-              <div class="field span-2">
-                <label for="s-gate-hint">Pista o acertijo en la puerta secreta (visible antes de entrar)</label>
-                <input id="s-gate-hint" class="input" type="text">
-              </div>
-              <div class="field">
-                <label for="s-new-pass">Nueva palabra clave secreta (dejar vacio para mantener actual)</label>
-                <input id="s-new-pass" class="input" type="password" placeholder="Nueva llave secreta">
-              </div>
-              <div class="field">
-                <label for="s-ambient-file">Cancion ambiental propia (opcional, MP3/M4A cifrado)</label>
-                <input id="s-ambient-file" class="input" type="file" accept="audio/*">
-                <span id="s-ambient-status" class="field-hint">Actualmente usando paisaje nocturno generativo.</span>
-              </div>
-            </div>
-            <div style="display:flex; justify-content:flex-end; gap:0.6rem;">
-              <button type="button" id="btn-ambient-reset" class="btn btn-subtle btn-sm">Volver a ambiente generativo</button>
-              <button type="submit" class="btn btn-primary btn-sm">Guardar ajustes</button>
-            </div>
-          </form>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" id="btn-write-cancel" class="btn btn-ghost">Cancelar</button>
+          <button type="submit" id="btn-write-submit" class="btn btn-primary">Publicar carta</button>
         </div>
-      </div>
-
-      <!-- TAB 3: NUBE GITHUB -->
-      <div id="panel-cloud" role="tabpanel" aria-labelledby="tab-cloud" hidden>
-        <div style="display:flex; flex-direction:column; gap:1.35rem;">
-          <div class="creator-section-box">
-            <h3>Publicar directo en tu GitHub (gratis y eterno)</h3>
-            <ol class="sync-steps">
-              <li>
-                Abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub Fine-Grained Personal Access Tokens</a>.
-              </li>
-              <li>
-                Elige <strong>Only select repositories</strong> y selecciona <code>MaximilianoAntonio/nosotros</code>.
-              </li>
-              <li>
-                En <strong>Repository permissions</strong> activa <strong>Contents: Read and write</strong>, genera el token y pegalo abajo. Solo se guarda en tu navegador.
-              </li>
-            </ol>
-
-            <form id="github-form" class="creator-grid" novalidate>
-              <div class="field">
-                <label for="gh-owner">Usuario GitHub</label>
-                <input id="gh-owner" class="input" type="text" required>
-              </div>
-              <div class="field">
-                <label for="gh-repo">Repositorio</label>
-                <input id="gh-repo" class="input" type="text" required>
-              </div>
-              <div class="field">
-                <label for="gh-branch">Rama</label>
-                <input id="gh-branch" class="input" type="text" required>
-              </div>
-              <div class="field">
-                <label for="gh-token">Token personal de GitHub</label>
-                <input id="gh-token" class="input" type="password" placeholder="github_pat_...">
-              </div>
-              <div class="span-2" style="display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center;">
-                <button type="button" id="btn-gh-test" class="btn btn-ghost btn-sm">Probar conexion</button>
-                <button type="button" id="btn-gh-publish" class="btn btn-primary btn-sm">
-                  <i class="ph ph-cloud-arrow-up" aria-hidden="true"></i>
-                  <span>Publicar cambios en la nube</span>
-                </button>
-                <button type="button" id="btn-export-backup" class="btn btn-subtle btn-sm">Descargar respaldo (.json)</button>
-              </div>
-            </form>
-
-            <p id="gh-progress" class="sync-progress" role="status" aria-live="polite"></p>
-          </div>
-        </div>
-      </div>
+      </form>
     </div>
-
-    <footer class="creator-footer">
-      <p id="unsaved-guard" class="unsaved-guard">Tienes cambios sin guardar en el formulario. Pulsa Descartar para cerrar igualmente.</p>
-      <div class="creator-footer-actions">
-        <button type="button" id="btn-creator-discard" class="btn btn-danger btn-sm" hidden aria-describedby="unsaved-guard">
-          Descartar y cerrar
-        </button>
-        <button type="button" id="btn-creator-done" class="btn btn-subtle btn-sm">Cerrar panel</button>
-      </div>
-    </footer>
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <!-- Respaldo inicial cifrado para lectura offline -->
-  <script id="vault-bootstrap" type="application/json">
+  <script id="entries-bootstrap" type="application/json">
 {
-  "version": 1,
-  "encrypted": true,
-  "publicTitle": "Nosotros",
-  "hint": "La palabra de ocho letras que nos nombra a los dos (clave inicial: nosotros)",
-  "updatedAt": "2026-12-16T10:04:55.810Z",
-  "kdf": {
-    "salt": "pplFLBx/aWauUgtFoTkFaA==",
-    "iterations": 150000
-  },
-  "iv": "EAGWDcasjCgsi7R8",
-  "ciphertext": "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"
+  "message": "Para que lo nuestro perdure, siempre va a estar en la nube",
+  "entries": [
+    {
+      "id": "alas",
+      "title": "Alas",
+      "date": "2026-12-16",
+      "kind": "alas",
+      "excerpt": "Toca la pantalla para mover las alas",
+      "embedUrl": "./alas/index.html",
+      "body": "Para ti. Puedes tocar y arrastrar las alas, o cambiar sus colores.",
+      "images": [],
+      "audio": null
+    },
+    {
+      "id": "primera-carta",
+      "title": "Un lugar solo nuestro",
+      "date": "2026-12-16",
+      "kind": "carta",
+      "excerpt": "Un baul sencillo para ir dejando nuestras cartas, fotos y recuerdos",
+      "body": "Hice este rincon para ir guardando cartas para ti, fotos tuyas y cosas que vayamos viviendo juntos.\n\nSin ruido ni vueltas raras. Solo un baul oscuro en la nube para que puedas entrar a abrir cada recuerdo uno por uno cuando quieras.",
+      "images": [],
+      "audio": null
+    }
+  ]
 }
   </script>
 
