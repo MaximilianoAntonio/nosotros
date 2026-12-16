@@ -443,7 +443,7 @@ dialog::backdrop {
 .alas-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 12px;
   font-family: var(--mono);
   font-size: 12px;

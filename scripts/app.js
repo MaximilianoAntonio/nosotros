@@ -184,7 +184,6 @@ function openLetter(entry) {
     wrap.innerHTML = `
       <iframe class="alas-frame" src="${escapeHtml(entry.embedUrl)}" title="${escapeHtml(entry.title)}" allow="autoplay"></iframe>
       <div class="alas-bar">
-        <span>Toca dentro para impulsar las alas</span>
         <a href="${escapeHtml(entry.embedUrl)}" target="_blank" rel="noopener noreferrer">Abrir en pantalla completa</a>
       </div>
     `;
