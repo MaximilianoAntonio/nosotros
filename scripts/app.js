@@ -77,7 +77,15 @@ function showToast(msg) {
   }, 3200);
 }
 
-/* ==================== CARGA DE DATOS ==================== */
+/* ==================== CARGA Y ORDEN DE DATOS ==================== */
+
+function sortEntriesNewestFirst(entries) {
+  return [...(entries || [])].sort((a, b) => {
+    const da = a.date || '';
+    const db = b.date || '';
+    return db.localeCompare(da);
+  });
+}
 
 async function loadData() {
   let remote = null;
@@ -102,28 +110,30 @@ async function loadData() {
     // Conservar solo borradores nuevos creados localmente que no existan en remoto
     const extraLocal = local.entries.filter((e) => e.id !== 'primera-carta' && !remoteById.has(e.id));
     if (extraLocal.length > 0 && remoteList.length > 0) {
-      const merged = [...remoteList];
-      const insertAt = merged[0]?.id === 'alas' ? 1 : 0;
-      merged.splice(insertAt, 0, ...extraLocal);
-      return { ...remote, entries: merged };
+      return {
+        ...remote,
+        entries: sortEntriesNewestFirst([...extraLocal, ...remoteList])
+      };
     }
     if (remoteList.length > 0) {
-      return remote;
+      return { ...remote, entries: sortEntriesNewestFirst(remoteList) };
     }
-    return local;
+    return { ...local, entries: sortEntriesNewestFirst(local.entries) };
   }
 
-  return remote || {
+  const fallback = remote || {
     message: 'Para que lo nuestro perdure, siempre va a estar en la nube',
     entries: []
   };
+  return { ...fallback, entries: sortEntriesNewestFirst(fallback.entries) };
 }
 
 /* ==================== RENDER DE LISTA DE CARTAS ==================== */
 
 function renderLetters() {
   const list = $('#letters-list');
-  const entries = state.data.entries || [];
+  state.data.entries = sortEntriesNewestFirst(state.data.entries || []);
+  const entries = state.data.entries;
   $('#main-message').textContent =
     state.data.message || 'Para que lo nuestro perdure, siempre va a estar en la nube';
 
@@ -272,7 +282,8 @@ function mountPdfDeck(container, pdfObj) {
       const renderPage = async (num) => {
         const page = await doc.getPage(num);
         const baseViewport = page.getViewport({ scale: 1 });
-        const targetWidth = Math.max(320, Math.min(760, stage.clientWidth || 540));
+        const measured = stage.clientWidth || Math.min(window.innerWidth - 48, 540);
+        const targetWidth = Math.max(260, Math.min(760, measured));
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const scale = (targetWidth / baseViewport.width) * dpr;
         const viewport = page.getViewport({ scale });
@@ -287,20 +298,29 @@ function mountPdfDeck(container, pdfObj) {
         nextBtn.disabled = num >= total;
       };
 
-      prevBtn.addEventListener('click', () => {
-        if (pageNum > 1) {
-          pageNum -= 1;
+      const goDelta = (delta) => {
+        const next = pageNum + delta;
+        if (next >= 1 && next <= total) {
+          pageNum = next;
           renderPage(pageNum);
         }
-      });
+      };
 
-      nextBtn.addEventListener('click', () => {
-        if (pageNum < total) {
-          pageNum += 1;
-          renderPage(pageNum);
-        }
-      });
+      prevBtn.addEventListener('click', () => goDelta(-1));
+      nextBtn.addEventListener('click', () => goDelta(1));
 
+      // Gesto swipe tactil en telefono para cambiar laminas
+      let touchStartX = 0;
+      stage.addEventListener('touchstart', (e) => {
+        touchStartX = e.touches[0]?.clientX || 0;
+      }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        const endX = e.changedTouches[0]?.clientX || 0;
+        const diff = endX - touchStartX;
+        if (Math.abs(diff) > 42) goDelta(diff < 0 ? 1 : -1);
+      }, { passive: true });
+
+      await new Promise((r) => requestAnimationFrame(r));
       await renderPage(1);
     } catch {
       stage.innerHTML = `<iframe class="pdf-fallback-frame" src="${escapeHtml(src)}" title="${escapeHtml(pdfObj.title || 'Documento PDF')}"></iframe>`;
@@ -597,9 +617,19 @@ function setupDialogFallbacks() {
     $('#write-dialog').returnValue = '';
     if (state.asciiWorld && !state.floatPaused) state.asciiWorld.setPaused(false);
   });
+
+  $('#explicacion-dialog').addEventListener('close', () => {
+    $('#explicacion-dialog').returnValue = '';
+    if (state.asciiWorld && !state.floatPaused) state.asciiWorld.setPaused(false);
+  });
 }
 
 function wireEvents() {
+  $('#btn-explicacion').addEventListener('click', () => {
+    if (state.asciiWorld) state.asciiWorld.setPaused(true);
+    $('#explicacion-dialog').showModal();
+  });
+
   $('#btn-toggle-float').addEventListener('click', (e) => {
     state.floatPaused = !state.floatPaused;
     if (state.asciiWorld) state.asciiWorld.setPaused(state.floatPaused);
@@ -782,10 +812,9 @@ function wireEvents() {
     if (existingIdx >= 0) {
       state.data.entries[existingIdx] = entryForLocalView;
     } else {
-      // Mantener "Alas" siempre como primera entrada e insertar nuevas cartas justo despues
-      const insertAt = state.data.entries[0]?.id === 'alas' ? 1 : 0;
-      state.data.entries.splice(insertAt, 0, entryForLocalView);
+      state.data.entries.unshift(entryForLocalView);
     }
+    state.data.entries = sortEntriesNewestFirst(state.data.entries);
 
     const cleanDataForCloud = {
       ...state.data,

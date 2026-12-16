@@ -566,8 +566,9 @@ export function initAsciiWorld(canvas) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, width, height);
 
-    const isNarrow = width < 1024;
-    const baseAlpha = isNarrow ? 0.3 : 0.78;
+    const isPhone = width < 760;
+    const isWide = width >= 1280;
+    const baseAlpha = isPhone ? 0.24 : isWide ? 0.76 : 0.36;
 
     // 1. Polvo de glifos de color
     ctx.font = `400 11px ${FONT_FAMILY}`;
@@ -582,7 +583,7 @@ export function initAsciiWorld(canvas) {
         if (d.x < -12) d.x = width + 12;
         if (d.x > width + 12) d.x = -12;
       }
-      const alpha = (isNarrow ? 0.18 : 0.34) + (Math.sin(d.phase) * 0.5 + 0.5) * 0.28;
+      const alpha = (isPhone ? 0.14 : 0.32) + (Math.sin(d.phase) * 0.5 + 0.5) * 0.24;
       ctx.globalAlpha = alpha;
       ctx.fillStyle = d.color;
       ctx.fillText(d.ch, d.x, d.y);
@@ -598,9 +599,9 @@ export function initAsciiWorld(canvas) {
         const padX = item.baked.width * 0.5;
         const padY = item.baked.height * 0.5;
 
-        if (!isNarrow) {
-          const minX = item.lane === 'left' ? padX * 0.45 : width * 0.74;
-          const maxX = item.lane === 'left' ? width * 0.26 : width - padX * 0.45;
+        if (isWide) {
+          const minX = item.lane === 'left' ? padX * 0.4 : width * 0.82;
+          const maxX = item.lane === 'left' ? width * 0.18 : width - padX * 0.4;
           if (item.x < minX) { item.x = minX; item.vx = Math.abs(item.vx); }
           if (item.x > maxX) { item.x = maxX; item.vx = -Math.abs(item.vx); }
         } else {
@@ -613,7 +614,7 @@ export function initAsciiWorld(canvas) {
       }
 
       const dist = Math.hypot(pointerX - item.x, pointerY - item.y);
-      const targetHover = !isNarrow && dist < Math.max(item.baked.width, item.baked.height) * 0.6 ? 1 : 0;
+      const targetHover = isWide && dist < Math.max(item.baked.width, item.baked.height) * 0.6 ? 1 : 0;
       item.hoverMix += (targetHover - item.hoverMix) * 0.1;
 
       ctx.save();

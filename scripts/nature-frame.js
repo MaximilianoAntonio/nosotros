@@ -139,9 +139,11 @@ export function renderEnvelopeNature(cardEl, seedIndex = 0) {
   const shellEl = cardEl.querySelector('.envelope-shell');
   if (!backCanvas || !frontCanvas || !shellEl) return;
 
-  const pad = 34;
-  const ew = shellEl.offsetWidth || 460;
-  const eh = shellEl.offsetHeight || 260;
+  const isMobile = window.innerWidth < 760;
+  const pad = isMobile ? 20 : 26;
+  const sc = isMobile ? 0.8 : 0.92;
+  const ew = shellEl.offsetWidth || (isMobile ? 310 : 410);
+  const eh = shellEl.offsetHeight || (isMobile ? 232 : 248);
   const W = ew + pad * 2;
   const H = eh + pad * 2;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -151,6 +153,8 @@ export function renderEnvelopeNature(cardEl, seedIndex = 0) {
     c.height = Math.round(H * dpr);
     c.style.width = `${W}px`;
     c.style.height = `${H}px`;
+    c.style.top = `${-pad}px`;
+    c.style.left = `${-pad}px`;
   }
 
   const bctx = backCanvas.getContext('2d');
@@ -169,42 +173,43 @@ export function renderEnvelopeNature(cardEl, seedIndex = 0) {
   // 1. Frondas de helecho saliendo desde detras de las esquinas
   const flip = seedIndex % 2 === 1;
   if (!flip) {
-    drawFernFrond(bctx, ex0 + 18, ey0 + 28, -2.55, 58, -14);
-    drawFernFrond(bctx, ex1 - 24, ey1 - 22, 0.52, 62, 16);
-    drawFernFrond(bctx, ex0 + 36, ey1 - 10, 2.58, 48, 12);
-    drawFernFrond(bctx, ex1 - 18, ey0 + 22, -0.58, 50, -12);
+    drawFernFrond(bctx, ex0 + 18, ey0 + 26, -2.55, 52 * sc, -12 * sc);
+    drawFernFrond(bctx, ex1 - 22, ey1 - 20, 0.52, 54 * sc, 13 * sc);
+    drawFernFrond(bctx, ex0 + 34, ey1 - 10, 2.58, 44 * sc, 10 * sc);
+    drawFernFrond(bctx, ex1 - 16, ey0 + 20, -0.58, 46 * sc, -10 * sc);
   } else {
-    drawFernFrond(bctx, ex1 - 20, ey0 + 26, -0.62, 60, -14);
-    drawFernFrond(bctx, ex0 + 20, ey1 - 22, 2.6, 60, 14);
-    drawFernFrond(bctx, ex0 + 22, ey0 + 18, -2.45, 48, -10);
-    drawFernFrond(bctx, ex1 - 30, ey1 - 12, 0.42, 50, 12);
+    drawFernFrond(bctx, ex1 - 18, ey0 + 24, -0.62, 52 * sc, -12 * sc);
+    drawFernFrond(bctx, ex0 + 18, ey1 - 20, 2.6, 52 * sc, 12 * sc);
+    drawFernFrond(bctx, ex0 + 20, ey0 + 16, -2.45, 44 * sc, -9 * sc);
+    drawFernFrond(bctx, ex1 - 28, ey1 - 12, 0.42, 46 * sc, 10 * sc);
   }
 
   // 2. Tallos curvos suaves rodeando el perimetro del sobre
+  const reach = pad * 0.65;
   const vines = [
-    [[ex0 + 28, ey1 + 6], [ex0 - 20, ey1 - 24], [ex0 - 18, ey0 + 30], [ex0 + 54, ey0 - 14]],
-    [[ex1 - 44, ey0 - 12], [ex1 + 20, ey0 + 18], [ex1 + 22, ey1 - 28], [ex1 - 48, ey1 + 14]],
-    [[ex0 + 68, ey1 + 10], [ex0 + ew * 0.34, ey1 + 18], [ex0 + ew * 0.62, ey1 + 6], [ex1 - 80, ey1 + 12]],
-    [[ex0 + 95, ey0 - 8], [ex0 + ew * 0.42, ey0 - 18], [ex0 + ew * 0.7, ey0 - 6], [ex1 - 76, ey0 - 12]]
+    [[ex0 + 26, ey1 + 5], [ex0 - reach, ey1 - 22], [ex0 - reach, ey0 + 28], [ex0 + 48, ey0 - 10]],
+    [[ex1 - 40, ey0 - 10], [ex1 + reach, ey0 + 16], [ex1 + reach, ey1 - 26], [ex1 - 44, ey1 + 10]],
+    [[ex0 + 56, ey1 + 8], [ex0 + ew * 0.34, ey1 + reach * 0.85], [ex0 + ew * 0.62, ey1 + 5], [ex1 - 68, ey1 + 9]],
+    [[ex0 + 80, ey0 - 7], [ex0 + ew * 0.42, ey0 - reach * 0.85], [ex0 + ew * 0.7, ey0 - 5], [ex1 - 64, ey0 - 9]]
   ];
 
   vines.forEach((pts, vIdx) => {
     const [p0, p1, p2, p3] = pts;
     bctx.strokeStyle = vIdx < 2 ? 'rgba(54, 114, 68, 0.88)' : 'rgba(46, 98, 60, 0.72)';
-    bctx.lineWidth = vIdx < 2 ? 2.1 : 1.5;
+    bctx.lineWidth = vIdx < 2 ? 2.0 : 1.4;
     bctx.lineCap = 'round';
     bctx.beginPath();
     bctx.moveTo(p0[0], p0[1]);
     bctx.bezierCurveTo(p1[0], p1[1], p2[0], p2[1], p3[0], p3[1]);
     bctx.stroke();
 
-    const leafCount = vIdx < 2 ? 9 : 6;
+    const leafCount = vIdx < 2 ? 8 : 6;
     for (let i = 1; i <= leafCount; i += 1) {
       const t = i / (leafCount + 1);
       const { x, y, angle } = sampleCubic(p0, p1, p2, p3, t);
       const side = i % 2 === 0 ? 1 : -1;
       const leafAng = angle + side * (0.55 + rng() * 0.45);
-      const len = 14 + rng() * 11;
+      const len = (13 + rng() * 9) * sc;
       const wid = len * (0.32 + rng() * 0.12);
       const darks = ['#245435', '#2d6640', '#38764b'];
       const lights = ['#63a872', '#7cc088', '#90d098'];
@@ -212,9 +217,9 @@ export function renderEnvelopeNature(cardEl, seedIndex = 0) {
       drawLeaf(bctx, x, y, leafAng, len, wid, darks[ci], lights[ci]);
 
       if (rng() > 0.78) {
-        drawTendril(bctx, x, y, angle - side * 0.7, 0.65 + rng() * 0.35);
+        drawTendril(bctx, x, y, angle - side * 0.7, (0.6 + rng() * 0.3) * sc);
       }
-      if (rng() > 0.72) {
+      if (rng() > 0.74) {
         drawBud(bctx, x + Math.cos(leafAng) * (len * 0.7), y + Math.sin(leafAng) * (len * 0.7), '#e9e4f8');
       }
     }
@@ -235,17 +240,16 @@ export function renderEnvelopeNature(cardEl, seedIndex = 0) {
 
   for (const corner of corners) {
     const [c1, c2] = FLOWER_TONES[(corner.tone + seedIndex) % FLOWER_TONES.length];
-    // Par de hojas pequenas que se apoyan sobre la esquina del sobre
     const a1 = rng() * Math.PI * 2;
-    drawLeaf(fctx, corner.x, corner.y, a1, 18, 6.2, '#2d6640', '#7cc088');
-    drawLeaf(fctx, corner.x, corner.y, a1 + 1.8, 15, 5.2, '#255636', '#67ae76');
+    drawLeaf(fctx, corner.x, corner.y, a1, 16 * sc, 5.6 * sc, '#2d6640', '#7cc088');
+    drawLeaf(fctx, corner.x, corner.y, a1 + 1.8, 14 * sc, 4.8 * sc, '#255636', '#67ae76');
 
     for (let k = 0; k < corner.count; k += 1) {
       const ang = (k / corner.count) * Math.PI * 2 + rng() * 0.6;
-      const dist = k === 0 ? 0 : 7 + rng() * 5;
+      const dist = k === 0 ? 0 : (6.5 + rng() * 4.5) * sc;
       const fx = corner.x + Math.cos(ang) * dist;
       const fy = corner.y + Math.sin(ang) * dist;
-      drawHydrangeaFloret(fctx, fx, fy, 6.2 + rng() * 2.2, c1, c2, rng);
+      drawHydrangeaFloret(fctx, fx, fy, (5.8 + rng() * 2.0) * sc, c1, c2, rng);
     }
   }
 }
